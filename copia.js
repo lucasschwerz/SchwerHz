@@ -4,7 +4,7 @@ const V = 1, APP = 'luquinhas-boost', obj = x => x && typeof x === 'object' && !
 const KEY = /^([a-z0-9`\-=[\]',./\\]|f([1-9]|1[0-9]|2[0-4])|mouse[1-5]|mwheel(up|down)|space|tab|capslock|enter|backspace|(up|down|left|right)arrow|del|ins|home|end|pgup|pgdn|r?shift|r?ctrl|r?alt|semicolon)$/, HEX = /^#[0-9a-f]{6}$/i;
 const BINDS = ['console', 'molotov', 'he', 'smoke', 'flash', 'radar', 'voice', 'jumpup', 'jumpdown'], TB = ['noclip', 'rethrow', 'timescale'];
 const keys = (o, ids) => { const r = {}; for (const k of ids) if (typeof obj(o)[k] === 'string' && KEY.test(o[k])) r[k] = o[k]; return r; }, flags = (o, ids) => { const r = {}; for (const k of ids) if (typeof obj(o)[k] === 'boolean') r[k] = o[k]; return r; };
-const Fechar = require('./fechar'), NV = require('./nvidia'), pct = x => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x < 1e5 ? Math.round(x * 10) / 10 : null;
+const NV = require('./nvidia'), pct = x => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x < 1e5 ? Math.round(x * 10) / 10 : null;
 const exe = e => typeof e === 'string' && /^[^\\/:*?"<>|]{1,80}\.exe$/i.test(e);
 
 function clean(d, { tweaks, launch }) {
@@ -20,7 +20,7 @@ function clean(d, { tweaks, launch }) {
   const known = l => [...new Set(arr(l).filter(i => typeof i === 'string' && tweaks.includes(i)))];
   r.presets = arr(d.presets).map(x => ({ n: txt(obj(x).n, 40), d: txt(obj(x).d, 120), ids: known(obj(x).ids) })).filter(x => x.n && x.ids.length).slice(0, 50);
   r.tweaks = known(d.tweaks);
-  if (d.game) r.game = { ...flags(g, ['auto', 'power', 'bg', 'search', 'update', 'report']), extra: arr(g.extra).filter(x => x && exe(x.exe)).map(x => ({ exe: x.exe, n: txt(x.n, 60) || x.exe })).slice(0, 30), ...(Array.isArray(g.close) ? { close: Fechar.clean(arr(g.close).filter(x => x && exe(x.exe)).map(x => ({ exe: x.exe, n: txt(x.n, 60) || x.exe, back: x.back !== false, force: x.force === true }))) } : {}) }; // arquivo antigo não traz a lista: a que já está no PC fica
+  if (d.game) r.game = { ...flags(g, ['report']), extra: arr(g.extra).filter(x => x && exe(x.exe)).map(x => ({ exe: x.exe, n: txt(x.n, 60) || x.exe })).slice(0, 30) }; // backups até a 1.5.0 traziam o Modo Jogo, que saiu
   if (d.auto) r.auto = { freq: ['never', 'daily', 'd3', 'weekly', 'd15'].includes(a.freq) ? a.freq : 'never', items: arr(a.items).filter(i => ['temp', 'wer', 'dopt'].includes(i)), ...flags(a, ['background']) }; // a Lixeira automática não volta: cada PC autoriza a sua
   if (Array.isArray(d.nv)) { const l = NV.ALL.filter(k => d.nv.includes(k)); if (l.length) r.nv = l; }
   // guias marcados e comparações do Antes e depois

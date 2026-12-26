@@ -3,7 +3,7 @@ const { app, ipcMain, dialog, shell, net } = require('electron'), fs = require('
 const Bios = require('./bios'), Jogos = require('./jogos'), Limpeza = require('./limpeza');
 const { readScript, parseRead, restoreArgs } = require('./undo');
 
-module.exports = function ({ fala, game, gameSend, restartExplorer, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin, win, act }) {
+module.exports = function ({ fala, game, restartExplorer, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin, win, act }) {
   const LAD = process.env.LOCALAPPDATA || '', APPD = process.env.APPDATA || '', PD = process.env.ProgramData || 'C:\\ProgramData', WD = process.env.SystemRoot || 'C:\\Windows';
   const enc = c => Buffer.from(c, 'utf16le').toString('base64');
   const psx = (c, ms = 60000) => new Promise(r => execFile('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', enc("$ProgressPreference='SilentlyContinue';" + c)], { windowsHide: true, timeout: ms, maxBuffer: 1 << 24 }, (e, o) => r({ ok: !e, out: String(o || '').trim() })));
@@ -35,7 +35,7 @@ module.exports = function ({ fala, game, gameSend, restartExplorer, run, runx, p
     const st = await twState(games.filter(g => g.exe).map(g => g.exe));
     return games.map(({ dir, img, uri, ...g }) => ({ ...g, know: !!(g.exe && !NOEXE.test(path.basename(g.exe)) && !game.isOff(path.basename(g.exe))), drive: /^[a-z]:/i.test(dir) ? dir[0].toUpperCase() : '', st: g.exe ? st[g.exe] || null : null }));
   });
-  // acha o .exe dos jogos que a loja não informa, um por vez, e ensina todos ao Modo Jogo
+  // acha o .exe dos jogos que a loja não informa, um por vez, para o programa reconhecer todos quando abrirem
   async function findExes() {
     const l = games, add = {}; for (const g of l) if (!g.exe) { await new Promise(r => setTimeout(r, 60)); const e = Jogos.mainExe(g.dir); if (e) { g.exe = e; if (!g.vol) add[g.key] = e; } }
     const lib = {}; for (const g of l) if (g.exe) { const b = path.basename(g.exe).toLowerCase(); if (!NOEXE.test(b)) lib[b] = g.n; }
@@ -73,7 +73,7 @@ const riotClient = () => { try { const j = JSON.parse(fs.readFileSync(path.join(
     const h = path.join(g.dir, 'gamelaunchhelper.exe'), e = s === 'xbox' && fs.existsSync(h) ? h : g.exe; if (!e) return { ok: false, err: 'Escolha o .exe do jogo primeiro.' };
     const r = await shell.openPath(e); return r ? { ok: false, err: 'O Windows não conseguiu abrir o jogo.' } : { ok: true };
   };
-  on('lib:play', async (key, boost) => { const g = gameOf(key); if (!g) return { ok: false }; if (boost) { await game.start({ name: g.n, wait: true }); gameSend(); } const r = await openGame(g); if (!r.ok && boost) { await game.end(); gameSend(); } if (r.ok) act('games', `Abriu "${g.n}"${boost ? ' com o Modo Jogo' : ''}`); return r; });
+  on('lib:play', async key => { const g = gameOf(key); if (!g) return { ok: false }; const r = await openGame(g); if (r.ok) act('games', `Abriu "${g.n}"`); return r; });
 
   // ---------- Limpeza avançada, memória e histórico ----------
   const items = () => Limpeza({ local: LAD, roaming: APPD, win: WD, data: PD });

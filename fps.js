@@ -26,16 +26,15 @@
     x3d2: 'O seu Ryzen tem dois chips, e só um deles tem a memória extra que os jogos adoram. O plano Equilibrado é o que deixa o Windows pôr o jogo no chip certo.',
     duo: 'O seu Ryzen tem dois chips. A AMD indica o plano Equilibrado para o Windows manter o jogo inteiro em um só.',
     hyb: 'O seu Intel tem núcleos rápidos e núcleos econômicos. A própria Intel indica o plano Equilibrado com o modo "Melhor desempenho", que manda o jogo para os rápidos.',
-    lap: 'Em notebook, o plano mais agressivo esquenta, e com calor o processador baixa o clock. Este modo rende mais com o carregador ligado.',
-    uni: 'Os núcleos do seu processador são todos iguais, então o plano mais agressivo não atrapalha.',
+    lap: 'Em notebook, o plano de Alto desempenho esquenta, e com calor o processador baixa o clock. Este modo rende mais com o carregador ligado.',
+    uni: 'Os núcleos do seu processador são todos iguais, então o Alto desempenho não atrapalha.',
   };
   function pack(p) {
     const ids = [p.power], why = { [p.power]: p.lap && p.kind === 'uni' ? WP.lap : WP[p.kind] }, out = [];
     if (p.gv === 'nv') { ids.push('nvidia'); why.nvidia = 'A sua placa é NVIDIA. O driver para de economizar energia no meio da partida.'; }
     ids.push('bgrec'); why.bgrec = 'Gravar o tempo todo é um dos maiores ladrões de FPS. O Win+G continua funcionando.';
     ids.push('gamemode'); why.gamemode = plain(p.kind) ? 'No seu Ryzen, ele é obrigatório: sem ele o jogo pode cair no chip errado.' : 'Impede o Windows Update de trabalhar no meio do jogo.';
-    if (p.vram && p.vram <= 4) out.push({ id: 'hags', why: 'Usa um pouco de memória de vídeo, e a sua placa tem pouca.' });
-    else { ids.push('hags'); why.hags = 'Tira do processador o trabalho de organizar a fila da placa de vídeo. O ganho é pequeno.'; }
+    out.push({ id: 'hags', why: p.vram && p.vram <= 4 ? 'Usa um pouco de memória de vídeo, e a sua placa tem pouca.' : 'Em um PC ajuda, em outro tira FPS. Se quiser testar, ele está na aba Hardware. A geração de quadros do DLSS precisa dele ligado.' });
     if (p.ram && p.ram <= 16) { ids.push('storebg'); why.storebg = 'Com até 16 GB de RAM, cada app a menos sobra para o jogo.'; }
     else out.push({ id: 'storebg', why: 'Com a sua quantidade de RAM, não muda o FPS.' });
     if (p.kind === 'x3d2') out.push({ id: 'dvr', why: 'Neste processador, a Game Bar precisa ficar ligada para o jogo ir para o chip certo.' });
@@ -93,9 +92,9 @@
     const m = f.mem || {};
     if (m.rated && m.run && m.run < m.rated * .97) add('xmp', 'bad', ['A memória roda a {0} MHz, mas foi feita para {1} MHz', m.run, m.rated], 'Em jogo que depende do processador, como CS2 e VALORANT, a diferença aparece, principalmente nos piores momentos.', 'Ligue o perfil XMP ou EXPO na BIOS. A aba BIOS mostra o caminho.', { k: 'go', id: 'bios', t: 'Ver como ligar' });
     if (m.mods === 1 && !p.lap) add('chan', 'warn', 'Só um pente de memória', 'Com dois pentes iguais, a memória trabalha em dobro. Dependendo do processador, isso rende até 25%.', 'Se for comprar, pegue um igual ao que você tem e use os slots que o manual da placa-mãe indica, normalmente o segundo e o quarto.');
-    if (f.ram && f.ram.pct >= 85) add('ram', 'bad', ['A RAM está {0}% cheia', f.ram.pct], f.ram.top && f.ram.top.length ? ['Quando enche, o Windows usa o disco e o jogo engasga. Quem mais usa agora: {0}.', f.ram.top.map(x => `${x.n} (${x.mb >= 1024 ? (x.mb / 1024).toFixed(1) + ' GB' : x.mb + ' MB'})`).join(', ')] : 'Quando enche, o Windows usa o disco e o jogo engasga.', null, { k: 'close' });
+    if (f.ram && f.ram.pct >= 85) add('ram', 'bad', ['A RAM está {0}% cheia', f.ram.pct], f.ram.top && f.ram.top.length ? ['Quando enche, o Windows usa o disco e o jogo engasga. Quem mais usa agora: {0}.', f.ram.top.map(x => `${x.n} (${x.mb >= 1024 ? (x.mb / 1024).toFixed(1) + ' GB' : x.mb + ' MB'})`).join(', ')] : 'Quando enche, o Windows usa o disco e o jogo engasga.', 'Feche o que você não vai usar antes de abrir o jogo.');
     else if (f.ram) add('ram', 'ok', ['RAM com folga ({0}% em uso)', f.ram.pct], null);
-    const hot = [].concat(f.cpu || []).filter(x => x.p >= 4); if (hot.length) add('cpu', hot.reduce((s, x) => s + x.p, 0) >= 12 ? 'bad' : 'warn', hot.length === 1 ? ['{0} está usando o processador agora', hot[0].n] : ['{0} programas estão usando o processador agora', hot.length], ['Medido por alguns segundos: {0}. Se continuar durante o jogo, ele perde essa parte.', hot.slice(0, 4).map(x => `${x.n} (${x.p}%)`).join(', ')], null, { k: 'close' });
+    const hot = [].concat(f.cpu || []).filter(x => x.p >= 4); if (hot.length) add('cpu', hot.reduce((s, x) => s + x.p, 0) >= 12 ? 'bad' : 'warn', hot.length === 1 ? ['{0} está usando o processador agora', hot[0].n] : ['{0} programas estão usando o processador agora', hot.length], ['Medido por alguns segundos: {0}. Se continuar durante o jogo, ele perde essa parte.', hot.slice(0, 4).map(x => `${x.n} (${x.p}%)`).join(', ')], 'Feche o que você não vai usar antes de abrir o jogo.');
     else if (f.cpu) add('cpu', 'ok', 'Nenhum programa pesando no processador agora', null);
     // placa no slot errado
     const w = f.pcie; if (w && !p.lap && w.max >= 8 && w.cur > 0 && w.cur <= w.max / 2) add('pcie', w.cur <= 4 ? 'bad' : 'warn', ['A placa de vídeo usa {0} das {1} vias que aceita', w.cur, w.max], w.cur <= 4 ? 'Com tão poucas vias, a placa espera pelos dados e o jogo perde quadros.' : 'A perda costuma ser pequena, mas pode ser sinal de placa mal encaixada ou no slot errado.', 'Com o PC desligado da tomada, encaixe de novo a placa no slot mais perto do processador. Em algumas placas-mãe, um SSD M.2 divide as vias com ela: veja no manual.');

@@ -29,10 +29,10 @@ const WANT = {
   0x0064B541: 1,      // Taxa de atualização preferida: a maior disponível
   0x10835002: 0,      // Taxa máxima de quadros: desligada
   0x007BA09E: 0, 0x10835000: 0, 0x0005F543: 0, // Modo de latência baixa: desligado (as três partes dele)
-  0x00AC8497: 0x2800, // Cache de shader: 10 GB
 };
-// As seis escolhas que a pessoa vê, e as opções do driver que cada uma muda
-const OPTS = { pow: [0x1057EB71], tex: [0x00CE2691], hz: [0x0064B541], cap: [0x10835002], lat: [0x007BA09E, 0x10835000, 0x0005F543], cache: [0x00AC8497] }, ALL = Object.keys(OPTS);
+// O cache de shader fica no padrão do driver: 10 GB não mudou nada nos testes de CS2.
+// As cinco escolhas que a pessoa vê, e as opções do driver que cada uma muda
+const OPTS = { pow: [0x1057EB71], tex: [0x00CE2691], hz: [0x0064B541], cap: [0x10835002], lat: [0x007BA09E, 0x10835000, 0x0005F543] }, ALL = Object.keys(OPTS);
 const sel = l => { const r = Array.isArray(l) ? ALL.filter(k => l.includes(k)) : ALL; return r.length ? r : ALL; }; // sem escolha guardada, valem todas
 const keys = l => sel(l).flatMap(k => OPTS[k].map(String)), only = (o, l) => { const k = keys(l); return Object.fromEntries(Object.entries(o).filter(([i]) => k.includes(i))); };
 const good = (v, x) => x === String(v) || (v === 0 && x === 'd');

@@ -114,7 +114,7 @@ document.addEventListener('click', async e => {
   if (el = c('#wachk')) return busy(el, async () => { const r = await api.watchCheck(); setWatch(r); toast(r.gone.length ? (r.gone.length === 1 ? '1 ajuste voltou ao normal' : tf('{0} ajustes voltaram ao normal', r.gone.length)) : 'Todos os seus ajustes continuam ligados'); });
   if (el = c('#lbre')) { S.gi = null; return busy(el, async () => { await libLoad(true); toast(S.lib.length === 1 ? '1 jogo encontrado' : tf('{0} jogos encontrados', S.lib.length)); }); }
   const k = gKey();
-  if (el = c('[data-gpl]')) { const b = el.dataset.gpl === '1'; return busy(el, async () => { const r = await api.libPlay(k, b); say(r, b ? 'PC pronto. Abrindo o jogo...' : 'Abrindo o jogo...'); }); }
+  if (el = c('[data-gpl]')) return busy(el, async () => { say(await api.libPlay(k), 'Abrindo o jogo...'); });
   if (c('#gexe')) { const x = gOf(k), r = await api.libExe(k, true); if (r.ok) { x.exe = r.exe; x.st = r.st || {}; S.gi = null; return go('games'); } if (r.err) toast(r.err, 'err'); return; }
   if (el = c('[data-gt]')) { if (el.classList.contains('ld')) return; const x = gOf(k), i = el.dataset.gt; el.classList.add('ld'); const r = await api.libTweak(k, i, !(x.st && x.st[i])); if (r.st) x.st = r.st; if (r.ok) toast(x.st[i] ? 'Ajuste ativado' : 'Ajuste desativado'); else toast(r.err || 'Não foi possível aplicar.', 'err'); return redraw('games'); }
   if (el = c('[data-sts]')) return el.classList.contains('ld') ? 0 : staSet(el.dataset.sts, el); if (c('#stgo')) return staMany(); if (el = c('#stre')) return busy(el, () => staLoad(true));

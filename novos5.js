@@ -1,10 +1,9 @@
-// novos5.js - 1.4.8 no processo principal: leitura dos ladrões de FPS e lista de programas para o Modo Jogo fechar. Só lê: quem fecha é o game.js.
-const { app, ipcMain, shell, powerMonitor } = require('electron'), fs = require('fs'), os = require('os'), path = require('path');
-const Fechar = require('./fechar'), Energia = require('./energia'), Ladroes = require('./ladroes'), Saidas = require('./saidas');
+// novos5.js - 1.4.8 no processo principal: leitura dos ladrões de FPS. Só lê.
+const { ipcMain, shell, powerMonitor } = require('electron'), fs = require('fs'), os = require('os'), path = require('path');
+const Energia = require('./energia'), Ladroes = require('./ladroes'), Saidas = require('./saidas');
 module.exports = function ({ psx, out, regGet, sys, plan, steamPath, load, log }) {
   const on = (ch, f) => ipcMain.handle(ch, async (_e, ...a) => { try { return await f(...a); } catch (e) { log(ch + ': ' + e.message); return { ok: false, err: 'Algo falhou. Veja o log do programa.' }; } });
-  const WIN = process.env.SystemRoot || 'C:\\Windows', SMI = ['nvidia-smi', 'C:\\Windows\\System32\\nvidia-smi.exe'];
-  on('close:list', async () => { const l = Fechar.parse((await psx(Fechar.LIST)).out, WIN); if (!l) return { ok: false, err: 'O Windows não informou os programas abertos.' }; const top = l.slice(0, 60); for (const x of top) try { const i = await app.getFileIcon(x.path, { size: 'normal' }); if (!i.isEmpty()) x.ic = i.toDataURL(); } catch {} return { ok: true, list: top.map(({ path: _p, ...x }) => x) }; });
+  const SMI = ['nvidia-smi', 'C:\\Windows\\System32\\nvidia-smi.exe'];
   const outs = async () => { try { const r = await psx(Saidas.SCRIPT, 45000), l = Saidas.parse(r.out); if (!l) { log('saídas de vídeo: sem resposta ' + String(r.out || r.err || '').slice(0, 200)); return null; } return Saidas.real(l); } catch (e) { log('saídas de vídeo: ' + e.message); return null; } };
   on('fps:scan', async () => {
     const s = await sys(), nv = /nvidia|geforce|rtx|gtx/i.test(s.gpu || ''), [r, pl, ov, st, w, sd] = await Promise.all([

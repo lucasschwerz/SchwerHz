@@ -46,7 +46,7 @@ module.exports = function ({ T, psx, load, save, log, act, win, game, repo, fetc
   const opt = () => ({ tweaks: T.map(t => t.id), launch }); let last = null;
   on('bk:save', async d => {
     const day = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), { filePath } = await dialog.showSaveDialog({ defaultPath: `backup-luquinhas-boost-${day}.json`, filters: [{ name: 'Backup do Luquinhas Boost', extensions: ['json'] }] }); if (!filePath) return { ok: false, cancel: true };
-    const c = load(), g = game.state().conf, a = c.auto || {}; fs.writeFileSync(filePath, Copia.pack({ ...d, tweaks: (c.applied || []).filter(i => T.some(t => t.id === i)), nv: c.nvSel, game: { auto: g.auto, power: g.power, bg: g.bg, search: g.search, update: g.update, report: g.report, extra: g.extra, close: g.close.map(({ exe, n, back, force }) => ({ exe, n, back, force })) }, auto: { freq: a.freq, items: a.items, background: a.background } }, ver, Date.now()));
+    const c = load(), g = game.state().conf, a = c.auto || {}; fs.writeFileSync(filePath, Copia.pack({ ...d, tweaks: (c.applied || []).filter(i => T.some(t => t.id === i)), nv: c.nvSel, game: { report: g.report, extra: g.extra }, auto: { freq: a.freq, items: a.items, background: a.background } }, ver, Date.now()));
     act('cfg', 'Salvou um backup do programa'); return { ok: true, file: path.basename(filePath) };
   });
   on('bk:open', async () => {
@@ -55,7 +55,7 @@ module.exports = function ({ T, psx, load, save, log, act, win, game, repo, fetc
     const r = Copia.open(fs.readFileSync(filePaths[0], 'utf8'), opt()); last = r.ok ? r.data : null; return r;
   });
   on('bk:nv', () => { if (last && last.nv) upd(c => { if (!(c.applied || []).includes('nvidia')) c.nvSel = last.nv; }); return { ok: true }; }); // com o perfil já ligado, a escolha deste PC fica
-  on('bk:game', () => { if (!last || !last.game) return { ok: false }; game.set(last.game); act('cfg', 'Trouxe o Modo Jogo de um backup'); return { ok: true, auto: last.auto || null }; }); // usa o que foi conferido aqui, não o que a tela mandar
+  on('bk:game', () => { if (!last || !last.game) return { ok: false }; game.set(last.game); act('cfg', 'Trouxe os jogos de um backup'); return { ok: true, auto: last.auto || null }; }); // usa o que foi conferido aqui, não o que a tela mandar
 
   return { monitors: () => mons ? Promise.resolve(mons) : seq(readMons), miras: () => { first(); return pub(); }, start() {
     setTimeout(() => sync().catch(() => {}), 6000); setInterval(() => sync().catch(() => {}), HOUR).unref();

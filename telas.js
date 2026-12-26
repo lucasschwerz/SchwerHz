@@ -14,10 +14,10 @@ const say = (r, ok) => { toast(r && r.ok ? ok : (r && r.err) || 'Não foi possí
 // ---------- menu ----------
 const MENU = [
   ['GERAL', [['home', 'Início', 'home'], ['health', 'Análise do PC', 'heart'], ['cs2', 'CS2', 'cs'], ['val', 'VALORANT', 'va']]],
-  ['DESEMPENHO', [['opt', 'Ajustes', 'bolt'], ['hw', 'Hardware', 'mon'], ['bios', 'BIOS', 'chip'], ['clean', 'Limpeza', 'trash'], ['games', 'Modo Jogo', 'game']]],
+  ['DESEMPENHO', [['opt', 'Ajustes', 'bolt'], ['hw', 'Hardware', 'mon'], ['bios', 'BIOS', 'chip'], ['clean', 'Limpeza', 'trash'], ['games', 'FPS e Jogos', 'game']]],
   ['FERRAMENTAS', [['drivers', 'Drivers', 'refresh'], ['rest', 'Restaurar', 'undo'], ['start', 'Inicialização', 'power'], ['net', 'Conexão', 'wifi'], ['utils', 'Utilitários', 'tool'], ['apps', 'Aplicativos', 'grid4']]]];
 renderNav = function () {
-  const b = ([p, l, i]) => `<button class="nv" data-p="${p}">${i === 'cs' ? '<span class="cs2i"></span>' : i === 'va' ? '<span class="cs2i vali"></span>' : ico(i)}<span class="nl">${l}</span>${p === 'games' ? `<i class="nd" ${S.gm && S.gm.session ? '' : 'hidden'}></i>` : ''}</button>`;
+  const b = ([p, l, i]) => `<button class="nv" data-p="${p}">${i === 'cs' ? '<span class="cs2i"></span>' : i === 'va' ? '<span class="cs2i vali"></span>' : ico(i)}<span class="nl">${l}</span></button>`;
   $('#nav').innerHTML = '<span id="pill"></span><span id="ind"></span>' + MENU.map(([t, l]) => `<span class="ng">${t}</span>` + l.map(b).join('')).join('') + `<div class="nbot">${b(['cfg', 'Configurações', 'sl'])}</div>`; i18n($('#nav'));
 };
 
@@ -39,7 +39,7 @@ const rgc = (p, inner) => `<div class="rgc" style="--p:${p / 100}"><svg viewBox=
 
 // ---------- Início ----------
 PG.home = () => {
-  const s = S.sys || {}, L = liveS(), la = L.last || {}, ram = Math.round(parseFloat(s.ram) || 0), sc = score(), g = S.gm, ses = g && g.session, ls0 = lvlSet(), n = ls0.filter(t => S.tst && S.tst[t.id] !== true).length, F = found(), fn = F ? F.todo.length : 0;
+  const s = S.sys || {}, L = liveS(), la = L.last || {}, ram = Math.round(parseFloat(s.ram) || 0), sc = score(), ls0 = lvlSet(), n = ls0.filter(t => S.tst && S.tst[t.id] !== true).length, F = found(), fn = F ? F.todo.length : 0;
   const cards = [['cpu', 'chip', 'CPU', s.cpu || '—', s.pcores ? tf('{0} NÚCLEOS', s.pcores) : ''], ['gpu', 'gpu', 'GPU', s.gpu || '—', s.vram ? s.vram + ' GB' : ''], ['ram', 'ram', 'RAM', ram + ' GB' + (s.memMHz ? ' · ' + s.memMHz + ' MHz' : ''), s.memType || ''], ['disk', 'disk', 'DISCO', s.disk || '—', (s.dtype || '').toUpperCase()]];
   const lc = S.lastClean ? new Date(S.lastClean).toLocaleDateString(LOC()) : null;
   return `<div class="opH st"><div><h1><span>E aí,</span> <span class="gr">${esc(S.nick || S.user)}</span></h1><p class="mu">Escolha por onde começar. Nada muda sem você confirmar.</p></div>${tg(S.admin ? 'Administrador' : 'Modo padrão', S.admin ? 'g' : 'n', 'shield')}</div>
@@ -47,7 +47,7 @@ ${stepCard()}<div class="a3"><div class="card bl act st">${rgc(lvl(), `<span cla
 <div class="card bl act st"><div class="big1"><span class="ptile">${ico('trash')}</span></div><h3>Limpar o PC</h3><p class="sub1">${lc ? tf('Última limpeza em {0}.', lc) : 'Libere espaço apagando temporários e caches.'}</p><button class="btn" data-go="clean">Escolher o que limpar</button></div>
 <div class="card bl act st">${gauge(sc)}<h3>Análise do PC</h3><p class="sub1">${F ? (fn ? `<span>${fn === 1 ? '1 coisa para melhorar.' : tf('{0} coisas para melhorar.', fn)}</span> <span>${TX(F.todo[0].t)}.</span>` : 'Nada para melhorar.') : 'Uma análise só: Windows, hardware, BIOS e o que rouba FPS.'}</p>${S.hscan ? `<button class="btn" data-go="health">Analisando...</button>` : F ? '<button class="btn" data-go="health">Ver a lista</button>' : '<button class="btn" id="gohealth">Analisar agora</button>'}</div></div>
 <div class="mgrid">${cards.map(([k, ic, t, name, tag]) => `<div class="card st mc" style="--mc:${LV_COL[k]}"><div class="mh"><span class="mk">${ico(ic)}${t}</span><b class="mv" data-lv="${k}">${la[k] != null ? la[k] : 0}%</b></div><div class="mrow"><div class="mnm" title="${esc(name)}">${esc(name)}</div>${tag ? `<span class="mt">${esc(tag)}</span>` : ''}</div><svg class="spk" viewBox="0 0 240 40" preserveAspectRatio="none"><path data-sp="${k}" d="${sparkD(L[k])}"/></svg></div>`).join('')}</div>
-<div class="card bl strip st"><span class="ptile">${ico('game')}</span><div><b>${ses ? (ses.name ? tf('Modo Jogo ligado: {0}', esc(ses.name)) : 'Modo Jogo ligado') : 'Modo Jogo'}</b><span class="sub1">${ses ? 'Tudo volta ao normal quando o jogo fechar.' : 'Prepara o PC quando o jogo abre e devolve tudo quando ele fecha.'}</span></div><span class="lab"><span>Ligar com o jogo</span>${swi(g && g.conf.auto, 'data-gk="auto"')}</span><button class="btn alt sm" data-go="games">Abrir</button></div>
+<div class="card bl strip st"><span class="ptile">${ico('gauge')}</span><div><b>Ladrões de FPS</b><span class="sub1">Uma leitura rápida do que tira quadros sem você ver. Não muda nada.</span></div><button class="btn sm" data-gv="det">Procurar</button><button class="btn alt sm" data-go="games">Abrir FPS e Jogos</button></div>
 <div class="card st hinf"><div><small>SISTEMA OPERACIONAL</small><b>${esc(s.os || 'Windows')}</b></div><div><small>VERSÃO</small><b>${esc(s.dver || s.ver || '—')}</b></div><div><small>TEMPO LIGADO</small><b id="upt">${fmtUp(upNow())}</b></div><div><small>ESPAÇO NO DISCO</small><b>${s.size ? s.size + ' GB' : '—'}</b></div></div>`;
 };
 paintLive = function () {
@@ -75,14 +75,12 @@ const VD = { full: ['Pronto para FACEIT e Gamers Club', 'Tudo que as duas plataf
 const biosLoad = async () => { S.bios = await api.biosGet(); if (!S.bios.items) S.bios = null; redraw('bios'); };
 
 // ---------- Jogos ----------
-const GI = [['power', 'bolt', 'Energia no máximo', 'O processador não baixa o clock durante a partida.', 'g', ''], ['bg', 'game', 'Dar a vez para o jogo', 'Navegadores, lojas e OneDrive ficam atrás do jogo. Nada é fechado; Discord e música não mudam.', 'g', ''], ['search', 'search', 'Pausar a busca', 'Evita leitura de disco. O menu Iniciar pode não achar arquivos novos até o jogo fechar.', 'y', 1], ['update', 'refresh', 'Pausar atualizações', 'O Windows Update espera você fechar o jogo.', 'y', 1]];
 async function libLoad(force) {
   if (S.libB) { await S.libB; if (!force) return; } const old = S.lib && !force; if (old && Date.now() - S.libT < (S.lib.length ? 60000 : 5000)) return; // relê de tempos em tempos: pode ter entrado um jogo novo
   let l; S.libB = api.libList().catch(() => null); l = await S.libB; S.libB = null; S.libT = Date.now(); if (old && (!Array.isArray(l) || JSON.stringify(l) === JSON.stringify(S.lib))) return; l = Array.isArray(l) ? l : []; S.lib = l; redraw('games'); redraw('val'); S.cov = S.cov || {};
   const k = S.lib.map(x => x.key).filter(x => !S.cov[x]); for (let i = 0; i < k.length; i += 8) { Object.assign(S.cov, await api.libCovers(k.slice(i, i + 8))); }  if (k.length) redraw('games'); // capas nos cartões da entrada
 }
 const LGT = [['fse', 'Tela cheia clássica', 'Desliga as "otimizações de tela inteira". Pode reduzir atraso em jogo antigo. No CS2 raramente muda algo, e o Alt+Tab fica mais lento.'], ['dpi', 'Ignorar a escala do Windows', 'O jogo desenha na resolução real quando o Windows usa 125% ou 150%. Se o texto ficar pequeno, desligue.'], ['gpu', 'Usar a placa mais forte', 'Força a placa dedicada em PCs que têm duas. Com uma só, não muda nada.']];
-let gameModal = async key => { const c = compOf(gOf(key) || {}); if (c) { S.gv = 'c:' + c.id; go('games'); } }; // guia de FPS do jogo
 
 // ---------- Limpeza ----------
 const HI = [['run', 'Executar', 'Comandos digitados em Win+R.'], ['typed', 'Endereços do Explorador', 'Caminhos digitados na barra do Explorador.'], ['search', 'Buscas no Explorador', 'Palavras pesquisadas nas pastas.'], ['dialogs', 'Janelas Abrir e Salvar', 'Últimas pastas usadas pelos programas.'], ['recent', 'Arquivos recentes', 'Lista de arquivos abertos. Os arquivos continuam no lugar.']];
@@ -101,11 +99,10 @@ const _go2 = go; go = function (p) {
   return r;
 };
 addEventListener('resize', () => moveInd(false));
-const lostT = g => { const l = !g.session && g.last && g.last.lost; if (l && l.length) toast(tf('Não consegui abrir de volta: {0}', l.join(', ')), 'err'); };
-const setGame = g => { if (!g || !g.conf) return; S.gm = g; const d = document.querySelector('.nd'); if (d) d.hidden = !g.session; redraw('games'); redraw('home'); };
+const setGame = g => { if (!g || !g.conf) return; S.gm = g; redraw('games'); };
 const _ui0 = ui2Init; ui2Init = async function () {
   Object.assign(RISK, S.risk || {});
-  api.onGame(g => { setGame(g); toast(g.session ? 'Modo Jogo ligado' : 'Modo Jogo desligado. Tudo voltou ao normal.'); lostT(g); });
+  api.onGame(setGame);
   api.gameGet().then(setGame).catch(() => {}); return _ui0();
 };
 document.addEventListener('keydown', e => {
@@ -119,9 +116,8 @@ document.addEventListener('click', async e => {
   if (el = c('#bire')) { S.bios = null; return go('bios'); }
   if (el = c('#bigo')) { if (!S.admin) return toast('Abra o programa como administrador para usar isto.', 'err'); if (!(await modal({ title: 'Reiniciar direto na BIOS', html: '<p>O PC reinicia em 5 segundos e abre a tela da BIOS. <b>Salve seus arquivos e feche os programas antes.</b></p><p>Se usa BitLocker, tenha a chave de recuperação à mão antes de mudar TPM ou Secure Boot.</p>', ok: 'Reiniciar agora', danger: true }))) return; return say(await api.biosReboot(), 'Reiniciando em 5 segundos...'); }
   if (el = c('[data-gk]')) { const k = el.dataset.gk; return setGame(await api.gameSet({ [k]: !(S.gm && S.gm.conf[k]) })); }
-  if (el = c('#gmgo')) { const on = !!(S.gm && S.gm.session); return busy(el, async () => { const r = await (on ? api.gameEnd() : api.gameStart()); if (on) toast(r.res && !r.res.ok ? 'Uma configuração não voltou. O programa vai tentar de novo; abrir como administrador ajuda.' : 'Modo Jogo desligado. Tudo voltou ao normal.', r.res && !r.res.ok ? 'err' : ''); else toast('Modo Jogo ligado'); setGame(r); if (on) lostT(r); }); }
   if (el = c('#gmbg')) { S.auto = await api.autoSet({ background: true }); return redraw('games'); }
-  if (el = c('#lbadd')) { const r = await api.libAdd(); if (r.ok) { const x = S.gm.conf.extra.filter(i => i.exe.toLowerCase() !== r.exe.toLowerCase()); setGame(await api.gameSet({ extra: [...x, { exe: r.exe, n: r.n }] })); await libLoad(true); toast('Jogo adicionado. O Modo Jogo também passa a reconhecer.'); } return; }
+  if (el = c('#lbadd')) { const r = await api.libAdd(); if (r.ok) { const x = S.gm.conf.extra.filter(i => i.exe.toLowerCase() !== r.exe.toLowerCase()); setGame(await api.gameSet({ extra: [...x, { exe: r.exe, n: r.n }] })); await libLoad(true); toast('Jogo adicionado'); } return; }
   if (el = c('[data-gu]')) return busy(el, async () => { if (say(await api.libUndo(el.dataset.gu), 'Ajustes do jogo desfeitos')) S.lib = null; S._rk = ''; await restLoad(); });
   if (el = c('[data-vu]')) return busy(el, async () => { say(await api.videoUndo(el.dataset.vu), 'Vídeo do CS2 de volta ao que era.'); S._rk = ''; await restLoad(); });
   if (el = c('[data-adv]')) { tog(S.advS, el.dataset.adv); return redraw('clean'); }

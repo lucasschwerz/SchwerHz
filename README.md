@@ -4,7 +4,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 
 ## O que ele faz
 
-- **Início:** guia de 3 passos para quem está começando, atalhos para otimizar, limpar e analisar o PC, uso ao vivo das peças e o Modo Jogo.
+- **Início:** guia de 3 passos para quem está começando, atalhos para otimizar, limpar e analisar o PC e uso ao vivo das peças.
 - **Análise do PC:** só lê. Olha Windows, hardware, BIOS e o que rouba FPS, dá uma nota e mostra uma lista do que mais pesa para o que menos pesa. O botão **Copiar relatório** monta um texto sem dados pessoais para pedir ajuda.
 - **CS2:** opções de inicialização explicadas, cada uma com a sua chave, 100 miras de jogadores profissionais desenhadas em escala, com favoritas e botão de copiar, e duas configs editáveis. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
 - **VALORANT:** 84 miras de jogadores de time para copiar, conversor de sensibilidade do CS2, dicas e o que o Vanguard pede no seu PC.
@@ -15,14 +15,14 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **BIOS:** análise, verificador da FACEIT, da Gamers Club e do Vanguard, os erros VAN explicados e passo a passo para a sua placa. O programa não altera a BIOS.
 - **Limpeza:** um clique, ou separada em Rápida, Avançada, RAM e Registro. Senhas, cookies, histórico do navegador e downloads nunca entram. O registro tem cópia para voltar.
 - **Mais FPS:** um botão que olha o processador, a placa e a memória e ativa só o que dá FPS naquele PC. Mostra antes o que cada item ganha, o que custa e o que ficou de fora. Em Ryzen de dois chips, Intel com dois tipos de núcleo e notebook, avisa quando um ajuste pode piorar.
-- **Modo Jogo:** quando o jogo abre, ajusta a energia, deixa os programas de fundo atrás dele e fecha os que você escolher. Quando o jogo fecha, tudo volta. A aba também tem os **Ladrões de FPS** (gravação ligada, cabo na placa-mãe, monitor abaixo da taxa, RAM cheia...), guias de FPS para sete jogos competitivos e o **Antes e depois**, que diz se a mudança rendeu ou se foi só variação. Reconhece jogos da Steam, Epic, EA, Ubisoft, Rockstar, Battle.net, GOG, Riot, Xbox e Roblox.
+- **FPS e Jogos:** os **Ladrões de FPS** (gravação ligada, cabo na placa-mãe, monitor abaixo da taxa, RAM cheia...), guias de FPS para sete jogos competitivos e o **Antes e depois**, que diz se a mudança rendeu ou se foi só variação. Reconhece jogos da Steam, Epic, EA, Ubisoft, Rockstar, Battle.net, GOG, Riot, Xbox e Roblox.
 - **Drivers:** compara com o Windows Update e com o site da NVIDIA. Só baixa ou instala quando você clica.
 - **Restaurar:** histórico de 30 dias, desfazer de cada item e pontos de restauração do Windows.
 - **Inicialização:** escolha o que abre junto com o Windows. É o mesmo interruptor do Gerenciador de Tarefas e não desinstala nada.
 - **Monitor:** avisa quando a tela está abaixo da taxa máxima e troca com um clique, voltando sozinho se você não confirmar em 15 segundos.
-- **Relatório da partida:** com o Modo Jogo ligado, lê a cada 10 segundos o uso e a temperatura da placa, o processador e a memória. No fim, diz o que limitou o FPS. Não mede FPS e não toca no jogo.
+- **Relatório da partida:** quando um jogo abre, lê a cada 10 segundos o uso e a temperatura da placa, o processador e a memória. No fim, diz o que limitou o FPS. Não mede FPS e não toca no jogo.
 - **O que muda por baixo:** cada ajuste mostra as chaves do registro, os serviços e os comandos, com o valor de antes e o de agora.
-- **Backup:** salva ajustes, presets, cores, miras favoritas, Modo Jogo, guias marcados, comparações e a config do CS2 em um arquivo. Na volta, os ajustes passam pela lista de avisos, e os arriscados não entram.
+- **Backup:** salva ajustes, presets, cores, miras favoritas, jogos adicionados, guias marcados, comparações e a config do CS2 em um arquivo. Na volta, os ajustes passam pela lista de avisos, e os arriscados não entram.
 - **Conexão:** mede ping, oscilação e perda até o roteador, a internet e os servidores do CS2, do VALORANT (estimativa, pela Amazon de São Paulo) e do Fortnite, e diz em que trecho está o problema.
 - **Utilitários:** consertos do Windows, plano de energia e DNS.
 - **Aplicativos:** instala programas pelo winget e desinstala os que você tem.

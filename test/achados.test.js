@@ -4,8 +4,8 @@ const it = (id, state, src = 'windows', x = {}) => ({ id, title: id, state, src,
 test('análise única: ordem por peso, sem repetir assunto', () => {
   const th = [{ id: 'nv', lv: 'warn', t: ['nv'] }, { id: 'plan', lv: 'bad', t: ['plano'], fix: { k: 'tw', id: 'ultimate' } }, { id: 'hz', lv: 'bad', t: ['hz'], fix: { k: 'go', id: 'mon' } }, { id: 'filter', lv: 'ask', t: ['f'] }, { id: 'ram', lv: 'ok', t: ['ram'] }];
   const health = [it('power', 'off'), it('refresh', 'off'), it('stability', 'off'), it('rebar', 'off'), it('pbo', 'unknown', 'bios'), it('xmp', 'on', 'estimate'), it('faststart', 'unknown')];
-  const r = ACH.merge({ th, health, tw: [{ id: 'ultimate', n: 'Plano' }, { id: 'hags', n: 'HAGS' }], gmAuto: false, bios: [{ need: 'all', state: 'bad', t: 'TPM 2.0' }, { need: 'part', state: 'bad', t: 'VBS' }] });
-  assert.deepEqual(r.todo.map(x => x.id), ['stability', 'hz', 'tw', 'rebar', 'nv', 'gm', 'ac']); assert.deepEqual(r.todo[2].t, ['{0} ajustes de FPS desligados', 2]); assert.deepEqual(r.todo[6].t, ['Falta para o anti-cheat: {0}', 'TPM 2.0']); assert.deepEqual(r.ask.map(x => x.id), ['filter']); assert.deepEqual(r.bios.map(x => x.id), ['pbo']); assert.deepEqual(r.ok.map(x => x.id), ['ram', 'xmp']);
+  const r = ACH.merge({ th, health, tw: [{ id: 'ultimate', n: 'Plano' }, { id: 'hags', n: 'HAGS' }], bios: [{ need: 'all', state: 'bad', t: 'TPM 2.0' }, { need: 'part', state: 'bad', t: 'VBS' }] });
+  assert.deepEqual(r.todo.map(x => x.id), ['stability', 'hz', 'tw', 'rebar', 'nv', 'ac']); assert.deepEqual(r.todo[2].t, ['{0} ajustes de FPS desligados', 2]); assert.deepEqual(r.todo[5].t, ['Falta para o anti-cheat: {0}', 'TPM 2.0']); assert.deepEqual(r.ask.map(x => x.id), ['filter']); assert.deepEqual(r.bios.map(x => x.id), ['pbo']); assert.deepEqual(r.ok.map(x => x.id), ['ram', 'xmp']);
   assert.deepEqual(ACH.merge({ th: [th[1]], health: [], tw: [] }).todo.map(x => x.id), ['plan']); assert.deepEqual(ACH.merge({}).todo, []); assert.equal(ACH.merge({ health: [it('secureboot', 'off')] }).todo[0].t[1], 'Secure Boot');
 });
 const mk = (n, f) => Array.from({ length: n }, (_, i) => ({ g: 97, gt: 70, vm: 60, c: 40, m: 60, p: 120, mhz: 4400, r: 50, ...f(i) })), sum = l => P.summary(l, { name: 'CS2', at: 0, end: 6e5 });
@@ -31,15 +31,15 @@ test('por baixo dos ajustes: lê dos próprios comandos', () => {
 test('NVIDIA: cada opção à parte, e trocar devolve o que saiu', () => {
   assert.deepEqual(NV.sel(null), NV.ALL); assert.deepEqual(NV.sel(['cap', 'x']), ['cap']); assert.deepEqual(NV.need({}, ['cap']), { 277041154: 0 }); assert.deepEqual(NV.need({ 277041154: 'd' }, ['cap']), {});
   assert.ok(NV.same({ 274197361: '1' }, ['pow'])); assert.ok(!NV.same({ 274197361: '1' }));
-  const r = NV.change({ 274197361: '1', 277041154: '237' }, { 274197361: '5' }, ['pow'], ['cap']); assert.deepEqual(r.write, { 274197361: '5', 277041154: 0 }); assert.equal(r.orig[277041154], '237'); assert.equal(Object.keys(NV.only(NV.WANT, NV.ALL)).length, 8);
+  const r = NV.change({ 274197361: '1', 277041154: '237' }, { 274197361: '5' }, ['pow'], ['cap']); assert.deepEqual(r.write, { 274197361: '5', 277041154: 0 }); assert.equal(r.orig[277041154], '237'); assert.equal(Object.keys(NV.only(NV.WANT, NV.ALL)).length, 7);
 });
 test('relatório de ajuda não leva nada pessoal', () => {
   const t = Rel.build({ ver: '1', user: 'Lucas', host: 'PC-LUCAS', sys: { cpu: 'Ryzen' }, log: ['C:\\Users\\Lucas\\x', 'a@b.com 203.0.113.7 76561197960266729', 'Lucasfilm 32.0.16.1086'], tweaks: ['Mouse'] }); assert.ok(!/Lucas\\|a@b|203\.0|7656|PC-LUCAS/.test(t)); assert.match(t, /Lucasfilm 32\.0\.16\.1086/); assert.match(t, /- Mouse/); assert.match(Rel.hide('eu', { user: 'eu' }), /eu/);
 });
-test('backup: lista de fechar, guias e comparações voltam conferidos', () => {
-  const o = { tweaks: ['a'], launch: [] }, c = d => Copia.clean(d, o); const r = c({ game: { close: [{ exe: 'chrome.exe', n: 'C' }, { exe: 'steam.exe' }, { exe: '..\\x.exe' }] }, guides: { cs2: { msaa: 1, 'x y': 1 }, '<b>': { a: 1 } }, cmp: { g: 'cs2', b: [{ avg: 300, low: 100 }, { avg: 'x' }], hist: [{ w: '<b>oi', g: 'cs2', t: 1, v: 'up', d: 5 }, { d: 'x' }] }, nv: ['cap', 'rm'], auto: { items: ['prefetch', 'temp'] } });
-  assert.deepEqual(r.game.close.map(x => x.exe), ['chrome.exe']); assert.deepEqual(r.guides, { cs2: { msaa: 1 } }); assert.equal(r.cmp.b.length, 1); assert.equal(r.cmp.hist.length, 1); assert.equal(r.cmp.hist[0].w, 'boi'); assert.deepEqual(r.nv, ['cap']); assert.deepEqual(r.auto.items, ['temp']);
-  assert.ok(!('close' in c({ game: { auto: true } }).game)); assert.ok(!c({}).guides && !c({}).cmp && !c({}).nv);
+test('backup: jogos adicionados, guias e comparações voltam conferidos', () => {
+  const o = { tweaks: ['a'], launch: [] }, c = d => Copia.clean(d, o); const r = c({ game: { auto: true, close: [{ exe: 'chrome.exe' }], report: false, extra: [{ exe: 'meu.exe', n: '<b>M' }, { exe: '..\\x.exe' }] }, guides: { cs2: { msaa: 1, 'x y': 1 }, '<b>': { a: 1 } }, cmp: { g: 'cs2', b: [{ avg: 300, low: 100 }, { avg: 'x' }], hist: [{ w: '<b>oi', g: 'cs2', t: 1, v: 'up', d: 5 }, { d: 'x' }] }, nv: ['cap', 'rm'], auto: { items: ['prefetch', 'temp'] } });
+  assert.deepEqual(r.game, { report: false, extra: [{ exe: 'meu.exe', n: 'bM' }] }); assert.deepEqual(r.guides, { cs2: { msaa: 1 } }); assert.equal(r.cmp.b.length, 1); assert.equal(r.cmp.hist.length, 1); assert.equal(r.cmp.hist[0].w, 'boi'); assert.deepEqual(r.nv, ['cap']); assert.deepEqual(r.auto.items, ['temp']);
+  assert.deepEqual(c({ game: { auto: true } }).game, { extra: [] }); assert.ok(!c({}).guides && !c({}).cmp && !c({}).nv);
 });
 test('drivers: componentes do Windows não contam como importantes', () => { const l = Drv.parseScan(JSON.stringify([{ n: 'Voice Clarity', c: 'SOFTWARECOMPONENT', v: '1.0.0.1' }, { n: 'AMD PCI', c: 'SYSTEM', v: '1.0' }, { n: 'RTX', c: 'DISPLAY', m: 'NVIDIA', v: '1.0' }])); assert.ok(!Drv.main(l.find(d => /Voice/.test(d.n)).cls)); assert.equal(l.filter(d => Drv.main(d.cls)).length, 2); });
 test('motor: dois pedidos ao mesmo tempo entram em fila', async () => {

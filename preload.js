@@ -25,7 +25,7 @@ contextBridge.exposeInMainWorld('api', {
   updInfo: () => r.invoke('update:info'), updInstall: () => r.invoke('update:install'), updApply: () => r.invoke('update:apply'), updCancel: () => r.invoke('update:cancel'), onUpd: f => r.on('upd:progress', (_e, d) => f(d)),
   iconsGet: ids => r.invoke('icons:get', ids),
   link: () => r.invoke('link'),
-  gameGet: () => r.invoke('game:get'), gameSet: p => r.invoke('game:set', p), gameStart: () => r.invoke('game:start'), gameEnd: () => r.invoke('game:end'), gameAdd: () => r.invoke('game:add'), onGame: f => r.on('game:change', (_e, d) => f(d)),
+  gameGet: () => r.invoke('game:get'), gameSet: p => r.invoke('game:set', p), onGame: f => r.on('game:change', (_e, d) => f(d)),
   videoList: () => r.invoke('video:list'), videoUndo: id => r.invoke('video:undo', id),
   biosGet: () => r.invoke('bios:get'), biosReboot: () => r.invoke('bios:reboot'),
   libList: () => r.invoke('lib:list'), libCovers: k => r.invoke('lib:covers', k), libExe: (k, p) => r.invoke('lib:exe', k, p), libTweak: (k, i, w) => r.invoke('lib:tweak', k, i, w), libMine: () => r.invoke('lib:mine'), libUndo: e => r.invoke('lib:undo', e), libAdd: () => r.invoke('lib:add'), libPlay: (k, b) => r.invoke('lib:play', k, b), libInfo: k => r.invoke('lib:info', k), libSize: k => r.invoke('lib:size', k), libFolder: k => r.invoke('lib:folder', k), libMode: (k, w) => r.invoke('lib:mode', k, w),
@@ -46,5 +46,5 @@ contextBridge.exposeInMainWorld('api', {
   tec: id => r.invoke('tec:get', id), nvGet: () => r.invoke('nv:get'), nvSet: l => r.invoke('nv:set', l), helpText: x => r.invoke('help:text', x),
   repList: () => r.invoke('rep:list'), repDel: at => r.invoke('rep:del', at), onRep: f => r.on('rep:new', (_e, d) => f(d)), goPend: () => r.invoke('go:pend'), onGoTo: f => r.on('go:to', (_e, d) => f(d)),
   hidList: () => r.invoke('hid:list'), hidOpen: id => r.invoke('hid:open', id), hidClose: id => r.invoke('hid:close', id), hidSet: (id, n, b) => r.invoke('hid:set', id, n, b), hidGet: (id, n) => r.invoke('hid:get', id, n), mouseProgs: () => r.invoke('mouse:progs'),
-  closeList: () => r.invoke('close:list'), fpsScan: () => r.invoke('fps:scan'), fpsOpen: k => r.invoke('fps:open', k),
+  fpsScan: () => r.invoke('fps:scan'), fpsOpen: k => r.invoke('fps:open', k),
 });

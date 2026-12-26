@@ -2,10 +2,10 @@
 // Só decide; não lê nem muda nada. Testado em test/.
 (function (g, f) { if (typeof module !== 'undefined') module.exports = f(); else g.ACH = f(); })(this, () => {
   // peso de cada achado: [quando é grave, quando é só para conferir]
-  const W = { stability: [100, 100], unplug: [97, 97], cable: [94, 60], hz: [90, 90], tw: [88, 88], xmp: [85, 85], pcie: [80, 45], plan: [78, 50], steam: [76, 76], dvr: [76, 76], ram: [74, 74], cpu: [70, 48], hybrid: [62, 62], mouse: [60, 46], chan: [58, 58], rebar: [44, 44], nv: [42, 42], gm: [40, 40], ac: [35, 35] };
+  const W = { stability: [100, 100], unplug: [97, 97], cable: [94, 60], hz: [90, 90], tw: [88, 88], xmp: [85, 85], pcie: [80, 45], plan: [78, 50], steam: [76, 76], dvr: [76, 76], ram: [74, 74], cpu: [70, 48], hybrid: [62, 62], mouse: [60, 46], chan: [58, 58], rebar: [44, 44], nv: [42, 42], ac: [35, 35] };
   const l1 = x => [].concat(x);
   // th: ladrões de FPS. health: itens da análise do Windows. tw: [{ id, n }] ajustes de FPS desligados. bios: itens do anti-cheat
-  function merge({ th, health, tw, gmAuto, bios } = {}) {
+  function merge({ th, health, tw, bios } = {}) {
     const o = [], ask = [], ok = [], only = [], H = Object.fromEntries((health || []).map(x => [x.id, x])), ids = new Set((tw || []).map(t => t.id)), T = Object.fromEntries((th || []).map(x => [x.id, x]));
     const add = (id, lv, t, d, how, fix) => o.push({ id, lv, t: l1(t), d: d ? l1(d) : null, how: how ? l1(how) : null, fix: fix || null });
     for (const x of th || []) {
@@ -19,7 +19,6 @@
     if (H.rebar && H.rebar.state === 'off') add('rebar', 'warn', 'Resizable BAR desligado', 'Ele deixa o processador enxergar a memória da placa de vídeo inteira. Em muitos jogos o ganho é pequeno, em alguns passa de 10%.', 'Fica na BIOS. A aba BIOS mostra o caminho.', { k: 'go', id: 'bios', t: 'Ver como ligar' });
     const miss = (bios || []).filter(x => x.need === 'all' && x.state === 'bad').map(x => x.t); if (!miss.length && H.secureboot && H.secureboot.state === 'off') miss.push('Secure Boot');
     if (miss.length) add('ac', 'warn', ['Falta para o anti-cheat: {0}', miss.join(', ')], 'Não muda o FPS. Só importa se você joga na FACEIT, na Gamers Club ou VALORANT, que podem não abrir sem isso.', null, { k: 'go', id: 'ver', t: 'Ver o que falta' });
-    if (gmAuto === false) add('gm', 'warn', 'O Modo Jogo está desligado', 'Ele prepara o PC quando o jogo abre e devolve tudo quando ele fecha.', null, { k: 'gm', t: 'Ligar' });
     for (const x of health || []) {
       if (x.state === 'on' && !T[x.id] && !['faststart', 'memint', 'refresh', 'power', 'channels', 'above4g'].includes(x.id)) ok.push({ id: x.id, t: [x.title], d: x.ev ? [x.ev] : null });
       if (x.id === 'stability' && x.state === 'unknown') ok.push({ id: x.id, t: ['Nenhum erro de hardware nos últimos 30 dias'], d: null });

@@ -143,7 +143,7 @@ const failList = (title, intro, l) => modal({ title: tr(title), html: `<p>${intr
 
 const runPreset = (k, el) => { const p = CAT.PRESETS.find(x => x.id === k); return reviewApply(el, tr(p.n), p.ids); };
 const fpsPack = () => FPS.pack(prof()), nOf = i => (CAT.TXT[i] || [i])[0];
-const applyRecommended = async el => { const p = fpsPack(), n = await reviewApply(el, tr('Mais FPS neste PC'), p.ids, { why: p.why, out: p.out.map(o => [nOf(o.id), o.why]), intro: 'Aqui só entra o que mexe nos quadros, escolhido para as peças do seu PC. O ganho varia de um PC para outro: use o "Antes e depois", na aba Modo Jogo, para medir o seu.', done: 'Tudo o que dá FPS neste PC já está ativo.', again: 'rec' }); if (n) { stSet({ b: 1 }); redraw(page); await modeOffer(); } return n; };
+const applyRecommended = async el => { const p = fpsPack(), n = await reviewApply(el, tr('Mais FPS neste PC'), p.ids, { why: p.why, out: p.out.map(o => [nOf(o.id), o.why]), intro: 'Aqui só entra o que mexe nos quadros, escolhido para as peças do seu PC. O ganho varia de um PC para outro: use o "Antes e depois", na aba FPS e Jogos, para medir o seu.', done: 'Tudo o que dá FPS neste PC já está ativo.', again: 'rec' }); if (n) { stSet({ b: 1 }); redraw(page); } return n; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-pkall]'); if (b) b.closest('.mbox').querySelectorAll('[data-pk]').forEach(x => { x.checked = true; }); });
 
 const restoreClick = el => busy(el, async () => {

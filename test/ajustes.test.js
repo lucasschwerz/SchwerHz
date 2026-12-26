@@ -2,9 +2,9 @@ const test = require('node:test'), assert = require('node:assert');
 const CAT = require('../catalogo'), RISK = require('../risk'), Extras = require('../extras'), Engine = require('../engine'), Reg = require('../registro'), Drv = require('../drivers'), NV = require('../nvidia'), Apps = require('../apps'), Bios = require('../bios');
 const R = (k, v, t, d) => `reg add "${k}" /v "${v}" /t ${t} /d ${d} /f`, D = (k, v) => `reg delete "${k}" /v "${v}" /f & exit 0`;
 const X = Extras({ R, D, plan: async () => null, svc: { cap() {}, res() {} }, ps: async () => ({ out: '' }), wt: { get() {}, set() {}, ps: async () => ({ out: '' }) }, mine: () => false }), LV = Object.fromEntries([...Object.entries(RISK).map(([k, v]) => [k, v.lv]), ...X.map(t => [t.id, t.lv])]);
-test('catálogo: 56 ajustes, contagem por categoria e tamanho dos presets', () => {
-  assert.equal(CAT.optIds.length, 56); assert.equal(new Set(CAT.optIds).size, 56); const n = {}; CAT.optIds.forEach(i => CAT.TXT[i][2].forEach(c => { n[c] = (n[c] || 0) + 1; }));
-  assert.deepEqual(n, { Geral: 31, Aparência: 19, Desempenho: 20, Privacidade: 15, Rede: 7, Jogos: 8 }); assert.deepEqual(CAT.PRESETS.slice(0, 5).map(p => p.ids.length), [14, 22, 19, 11, 26]);
+test('catálogo: 57 ajustes, contagem por categoria e tamanho dos presets', () => {
+  assert.equal(CAT.optIds.length, 57); assert.equal(new Set(CAT.optIds).size, 57); const n = {}; CAT.optIds.forEach(i => CAT.TXT[i][2].forEach(c => { n[c] = (n[c] || 0) + 1; }));
+  assert.deepEqual(n, { Geral: 31, Aparência: 20, Desempenho: 21, Privacidade: 15, Rede: 7, Jogos: 8 }); assert.deepEqual(CAT.PRESETS.slice(0, 5).map(p => p.ids.length), [14, 22, 19, 11, 30]);
 });
 test('todo ajuste mostrado existe, e nenhum preset tem ajuste arriscado', () => {
   for (const i of CAT.shown) assert.ok(CAT.ACT[i] || LV[i], i); for (const p of CAT.PRESETS) for (const i of p.ids) { assert.ok(LV[i], p.id + ' ' + i); assert.notEqual(LV[i], 'r', p.id + ' ' + i); }
@@ -25,7 +25,7 @@ test('drivers: versão da NVIDIA, driver mais antigo ignorado e falha não vira 
   const nv = Drv.nvLatest({ Success: '1', IDS: [{ downloadInfo: { Version: '621.47', DetailsURL: 'https://www.nvidia.com/en-us/drivers/details/288950/', ReleaseDateTime: 'Tue Dec 01, 2026' } }] }); assert.equal(nv.v, '621.47'); assert.equal(Drv.nvLatest({ Success: '0' }), null);
   const u = Object.values(Drv.match(l, [{ id: '1', t: 'Realtek - Net - 10.77.50.0', h: 'pci\\b', d: '2026-01-01' }, { id: '2', t: 'AMD - System - 1.0.0.80', h: 'pci\\c', d: '2026-01-01' }], nv)); assert.deepEqual(u.map(x => x.v).sort(), ['10.77.50.0', '621.47']); assert.deepEqual(Drv.match(l, [], { v: '610.86' }), {}); assert.equal(Drv.parseSearch('ERR'), null);
 });
-test('NVIDIA: resposta incompleta é recusada', () => { const o = NV.parse(NV.readArg.split(',').map((k, i) => `${k}=${i ? 'd' : 5}`).join(',')); assert.equal(Object.keys(o).length, 8); assert.equal(NV.parse('ERR iniciar -6'), null); assert.equal(NV.parse('1=2x'), null); });
+test('NVIDIA: resposta incompleta é recusada', () => { const o = NV.parse(NV.readArg.split(',').map((k, i) => `${k}=${i ? 'd' : 5}`).join(',')); assert.equal(Object.keys(o).length, 7); assert.equal(NV.parse('ERR iniciar -6'), null); assert.equal(NV.parse('1=2x'), null); });
 test('aplicativos: ids únicos, endereços https e busca pelo nome válida', () => { assert.equal(new Set(Apps.map(a => a.id)).size, Apps.length); for (const a of Apps) { assert.match(a.url, /^https:\/\//, a.id); new RegExp(a.m, 'i'); assert.ok(a.n && a.d && a.cat, a.id); } assert.ok(new RegExp(Apps.find(a => a.id === 'vcredist').m).test('Microsoft Visual C++ 2015-2022 Redistributable (x64)')); });
 test('BIOS: guia segue o processador e a placa', () => { const a = Bios.check({ boardMaker: 'ASUSTeK', cpuMaker: 'AuthenticAMD' }).guide, i = Bios.check({ boardMaker: 'Dell', cpuMaker: 'GenuineIntel' }).guide; assert.ok(a.pbo && /DOCP/.test(a.xmp.at)); assert.ok(!i.pbo && i.xmp.at === ''); });
 

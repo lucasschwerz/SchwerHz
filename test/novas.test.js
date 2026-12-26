@@ -39,14 +39,12 @@ test('conexão: contas e onde está o problema', () => {
   assert.deepEqual(C.pops({ pops: { gru: { relays: [{ ipv4: '1.2.3.4' }] }, xyz: { relays: [{ ipv4: '1.1.1.1' }] }, lim: { relays: [{ ipv4: "1';rm" }] }, scl: {} } }), [{ id: 'cs2:gru', n: 'São Paulo', h: '1.2.3.4' }]); assert.ok(!C.script([{ id: 'a', h: "x';calc;'" }], 1).includes('calc'));
 });
 test('NVIDIA: as opções pedidas, sem gravar o que já está no padrão', () => {
-  assert.deepEqual(NV.WANT, { 0x1057EB71: 1, 0x00CE2691: 20, 0x0064B541: 1, 0x10835002: 0, 0x007BA09E: 0, 0x10835000: 0, 0x0005F543: 0, 0x00AC8497: 10240 });
-  const cur = NV.parse(NV.readArg.split(',').map(k => k + '=d').join(',')), n = NV.need(cur); assert.equal(Object.keys(n).length, 4); assert.ok(!(0x10835002 in n)); assert.ok(0x007BA09E in NV.need({ ...cur, [0x007BA09E]: '1' }), 'latência ligada antes volta para desligada'); assert.ok(!NV.same(cur)); assert.ok(NV.same({ ...cur, ...Object.fromEntries(Object.entries(n).map(([k, v]) => [k, String(v)])) }));
+  assert.deepEqual(NV.WANT, { 0x1057EB71: 1, 0x00CE2691: 20, 0x0064B541: 1, 0x10835002: 0, 0x007BA09E: 0, 0x10835000: 0, 0x0005F543: 0 });
+  const cur = NV.parse(NV.readArg.split(',').map(k => k + '=d').join(',')), n = NV.need(cur); assert.equal(Object.keys(n).length, 3); assert.ok(!(0x10835002 in n)); assert.ok(0x007BA09E in NV.need({ ...cur, [0x007BA09E]: '1' }), 'latência ligada antes volta para desligada'); assert.ok(!NV.same(cur)); assert.ok(NV.same({ ...cur, ...Object.fromEntries(Object.entries(n).map(([k, v]) => [k, String(v)])) }));
 });
-test('Modo Jogo: reconhece a biblioteca, respeita quem saiu e soma o tempo de jogo', async () => {
-  const m = mem({ gameLib: { 'rust.exe': 'Rust' }, game: { auto: true, power: false, bg: false } }); let procs = [], t = 1000; const io = { now: () => t, admin: () => true, tasks: async () => procs, plan: async () => null, getPrio: () => 0, setPrio: () => true, svcRunning: async () => false }; const g = Game({ ...m, log() {}, io });
-  procs = [{ name: 'rust.exe', pid: 1 }]; await g.tick(); assert.equal(g.state().session.name, 'Rust'); t += 60000; procs = [{ name: 'x', pid: 2 }]; await g.tick(); await g.tick(); assert.ok(!g.active()); assert.equal(m.s.c.plays.Rust.ms, 60000); assert.equal(m.s.c.plays.Rust.n, 1);
-  g.setOff('rust.exe', 'Rust', true); procs = [{ name: 'rust.exe', pid: 1 }]; await g.tick(); assert.ok(!g.active()); assert.ok(g.isOff('Rust.exe')); g.setOff('rust.exe', 'Rust', false); assert.ok(g.known('RUST.exe'));
-  procs = []; await g.end(); await g.start({ name: 'Fortnite', wait: true }); assert.equal(g.state().session.name, 'Fortnite'); t += 700000; procs = [{ name: 'x', pid: 2 }]; await g.tick(); assert.ok(!g.active(), 'jogo que não abriu não prende o Modo Jogo'); assert.ok(!m.s.c.plays.Fortnite);
+test('jogos: reconhece a biblioteca e respeita quem saiu', async () => {
+  const m = mem({ gameLib: { 'rust.exe': 'Rust' } }), g = Game({ ...m, log() {}, io: { now: () => 1, tasks: async () => [{ name: 'rust.exe', pid: 1 }] } });
+  await g.tick(); assert.equal(g.playing(), 'Rust'); g.setOff('rust.exe', 'Rust', true); await g.tick(); await g.tick(); assert.equal(g.playing(), null); assert.ok(g.isOff('Rust.exe')); g.setOff('rust.exe', 'Rust', false); assert.ok(g.known('RUST.exe'));
 });
 test('cores: branco, preto e qualquer cor continuam legíveis nos dois temas', () => {
   const h = src('index.html'), a = h.indexOf('function hsl2rgb'), b = h.indexOf('function themeFromStore()'), css = {}, root = { dataset: {}, classList: { toggle() {} }, style: { setProperty: (k, v) => { css[k] = v; } } };

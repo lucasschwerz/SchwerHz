@@ -2,7 +2,7 @@
 const { app, ipcMain, net } = require('electron'), { spawn } = require('child_process'), os = require('os');
 const Inicio = require('./inicio'), Con = require('./conexao'), Vigia = require('./vigia');
 
-module.exports = function ({ T, psx, load, save, log, act, engine, stateOf, isAdmin, win, notify }) {
+module.exports = function ({ T, psx, load, save, log, act, engine, stateOf, isAdmin, win, notify, playing }) {
   const upd = f => { const c = load(); f(c); save(c); }, send = (ch, d) => { const w = win(); if (w && !w.isDestroyed()) w.webContents.send(ch, d); };
   const on = (ch, f) => ipcMain.handle(ch, async (_e, ...a) => { try { return await f(...a); } catch (e) { log(ch + ': ' + e.message); return { ok: false, err: 'Algo falhou. Veja o log do programa.' }; } });
   const NEED = { ok: false, err: 'Abra o programa como administrador para usar isto.' };
@@ -12,7 +12,7 @@ module.exports = function ({ T, psx, load, save, log, act, engine, stateOf, isAd
   const out = () => { const l = vigia.last(); return { ok: true, on: load().watch !== false, t: l && l.t, n: l ? l.n : 0, gone: l ? l.gone : [], win: !!(l && l.win) }; };
   let told = '';
   async function round(quiet) { // avisa uma vez por conjunto de ajustes, não a cada checagem
-    if (load().watch === false || load().gameSession) return; await vigia.check(); const l = vigia.last(), k = l.gone.slice().sort().join(); send('watch:change', out());
+    if (load().watch === false || (playing && playing())) return; await vigia.check(); const l = vigia.last(), k = l.gone.slice().sort().join(); send('watch:change', out());
     if (k && k !== told) { told = k; const w = win(); if (!quiet && !(w && !w.isDestroyed() && w.isVisible())) notify(l.gone.length); } if (!k) told = '';
   }
   on('watch:get', out);

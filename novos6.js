@@ -49,9 +49,9 @@ module.exports = ({ T, fala, psx, out, load, save, log, act, engine, svcCapOf, r
     const r = P.summary(c.s, { name: c.name, at: c.at, end: Date.now() }); put([r, ...list()]); send('rep:new', r); return r;
   }
   const SAY = { gpu: 'Quem limitou o FPS foi a placa de vídeo.', cpu: 'Quem limitou o FPS foi o processador.', mix: 'Placa de vídeo e processador se revezaram no limite.', free: 'A placa de vídeo ficou com folga.' };
-  // chamado a cada verificação do Modo Jogo (15 s)
+  // chamado a cada verificação de jogo aberto (15 s)
   function tick() {
-    const s = game.state(), g = s.session, play = g && !g.stuck && g.name && (g.seen || !g.manual) && s.conf.report !== false ? g.name : null;
+    const s = game.state(), play = s.conf.report ? s.playing : null;
     if (play && !cur) begin(play).catch(e => log('relatório da partida: ' + e.message));
     else if (!play && cur) {
       const r = finish(); if (!r || r.short) return;
@@ -64,10 +64,10 @@ module.exports = ({ T, fala, psx, out, load, save, log, act, engine, svcCapOf, r
   // ---------- texto para pedir ajuda ----------
   const planName = async () => { const g = String(await plan() || '').toLowerCase(), N = { '381b4222': 'Equilibrado', '8c5e7fda': 'Alto desempenho', 'a1841308': 'Economia de energia', 'e9a42b02': 'Desempenho máximo', '7c1b5e30': 'Luquinhas Boost' }; return N[g.slice(0, 8)] || (g ? 'outro (' + g.slice(0, 8) + ')' : ''); };
   async function report(x) {
-    x = x || {}; const c = load(), nm = i => (T.find(t => t.id === i) || { n: i }).n, dt = t => new Date(t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }), g = game.state(), m = list()[0];
+    x = x || {}; const c = load(), nm = i => (T.find(t => t.id === i) || { n: i }).n, dt = t => new Date(t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }), m = list()[0];
     let lg = []; try { lg = fs.readFileSync(logPath(), 'utf8').split('\n').filter(Boolean).slice(-40); } catch {}
     const [s, pn, mons, drv, sd] = await Promise.all([sys().catch(() => ({})), planName().catch(() => ''), monitors().catch(() => []), out('nvidia-smi', ['--query-gpu=driver_version', '--format=csv,noheader']).catch(() => ''), psx(Saidas.SCRIPT, 45000).then(r => Saidas.parse(r.out)).catch(() => null)]);
-    return Rel.build({ ver, os: os.release(), user: os.userInfo().username, host: os.hostname(), admin: isAdmin(), sys: s, plan: pn, mons, outs: sd, drv: (String(drv).match(/^\d+\.\d+/m) || [''])[0], game: `${g.conf.auto ? 'automático' : 'manual'}, fecha ${g.conf.close.length} programa(s)`,
+    return Rel.build({ ver, os: os.release(), user: os.userInfo().username, host: os.hostname(), admin: isAdmin(), sys: s, plan: pn, mons, outs: sd, drv: (String(drv).match(/^\d+\.\d+/m) || [''])[0], 
       tweaks: (c.applied || []).map(i => nm(i) + (i === 'nvidia' && c.nvSel ? ` (${NV.sel(c.nvSel).join(', ')})` : '')), gone: (x.gone || []).map(nm), found: (Array.isArray(x.found) ? x.found : []).slice(0, 40).map(x => String(x).slice(0, 200)),
       match: m ? [`${m.name}, ${Math.round((m.end - m.at) / 60000)} min, limite: ${m.limit || 'não medido'}${m.notes.length ? ', avisos: ' + m.notes.join(', ') : ''}`, m.g && `placa ${m.g.avg}% em média, ${m.g.hi}% do tempo no máximo`, m.gt && `placa até ${m.gt.max} °C`, m.c && `processador ${m.c.avg}% em média`, m.r && `RAM até ${m.r.max}%`].filter(Boolean) : [], acts: (c.acts || []).slice(-25).map(a => dt(a.t) + ' ' + a.m), log: lg });
   }

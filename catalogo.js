@@ -14,6 +14,7 @@
     endtask: ['Encerrar Tarefa com Botão Direito', 'Botão direito em um app travado na barra mostra "Finalizar tarefa".', [G]],
     startrec: ['Ocultar Recomendações do Menu Iniciar', 'Esvazia a parte de apps sugeridos e arquivos recentes do menu Iniciar.', [A, G]],
     visualfx: ['Otimizar Efeitos Visuais para Desempenho', 'Desliga os efeitos do Windows e deixa só as letras suaves e as miniaturas de fotos.', [D, A]],
+    transp: ['Remover Transparência do Windows', 'Barra de tarefas, menu Iniciar e janelas ficam com fundo sólido.', [A, D]],
     ctxmenu: ['Restaurar Menu de Contexto', 'Volta o menu completo do botão direito, como no Windows 10. A barra pisca.', [G, A]],
     svcmanual: ['Serviços para Inicialização Manual', 'Serviços pouco usados deixam de abrir com o Windows e só ligam quando algo pede.', [D, J]],
     showext: ['Mostrar Extensões de Arquivo', 'Mostra o final do nome dos arquivos. Ajuda a notar um .exe disfarçado de .pdf. Abra as pastas de novo para valer.', [G, A]],
@@ -35,7 +36,7 @@
     setthome: ['Ocultar Página Inicial das Configurações', 'Esconde a página com sugestões e abre direto em Sistema.', [A, G]],
     searchbox: ['Ocultar Busca da Barra de Tarefas', 'Tira a caixa de pesquisa da barra.', [A, G]],
     widgets: ['Ocultar Visão de Tarefas e Widgets', 'Tira os dois botões da barra e desliga o painel de notícias.', [G, A]],
-    menudelay: ['Delay de Menu Zero', 'Submenus abrem na hora. Vale depois de sair e entrar na conta.', [D, A]],
+    menudelay: ['Delay de Menu Zero', 'Submenus abrem na hora.', [D, A]],
     netopt: ['Otimizar Configurações de Rede', 'Tira o limite de rede que o Windows aplica quando há som ou vídeo tocando.', [R, J]],
     ipv4: ['Preferir IPv4 em vez de IPv6', 'O Windows tenta IPv4 primeiro.', [R, J]],
     homegal: ['Remover Início e Galeria do Explorer', 'Tira os dois atalhos da lateral e abre em Este Computador.', [A, G]],
@@ -62,7 +63,7 @@
     wpbt: ['Desativar WPBT', 'Impede a placa-mãe de instalar programas do fabricante ao ligar o PC.', [P]],
     // Hardware
     nvidia: ['Otimizar Configurações NVIDIA', 'Perfil global do driver: energia e textura em desempenho máximo, maior taxa de atualização, sem limite de quadros, latência baixa desligada e cache de shader de 10 GB.', [D, U, J]],
-    ultimate: ['Plano de Energia: Luquinhas Boost', 'O plano mais agressivo do Windows, e o monitor nunca desliga sozinho.', [D]],
+    ultimate: ['Plano de Energia: Luquinhas Boost', 'O Alto desempenho do Windows, com a tela e a suspensão em nunca.', [D]],
     pmode: ['Modo de Energia para Jogos', 'Mantém o plano Equilibrado e põe o modo de energia em "Melhor desempenho". É o certo para notebook, Intel de 12ª geração em diante e Ryzen de dois chips.', [D, J]],
     hags: ['Agendamento de GPU por Hardware (HAGS)', 'A placa de vídeo cuida da própria fila de trabalho, no lugar do processador.', [D, J, U]],
     pcie: ['Latência de Energia da GPU', 'A ligação com a placa de vídeo não entra em descanso.', [D, U]],
@@ -92,7 +93,7 @@
   };
   const OPT = [
     ['rec', 'PARA UM WINDOWS MAIS LEVE', 'star', ['bloat', 'activity', 'copilot', 'delivery', 'location', 'telemetry', 'dark', 'endtask', 'startrec', 'visualfx', 'ctxmenu', 'svcmanual', 'showext']],
-    ['ok', 'SEGURO', 'shield', ['clock24', 'taskbar', 'bsod', 'storebg', 'lockscreen', 'locktips', 'logonblur', 'recall', 's0net', 'wifisense', 'snap', 'gamemode', 'bgrec', 'longpaths', 'winmode', 'verbose', 'setthome', 'searchbox', 'widgets', 'menudelay', 'netopt', 'ipv4', 'homegal', 'bing', 'ps7', 'utc', 'battery', 'hidden', 'seconds']],
+    ['ok', 'SEGURO', 'shield', ['clock24', 'taskbar', 'bsod', 'storebg', 'lockscreen', 'locktips', 'logonblur', 'recall', 's0net', 'wifisense', 'snap', 'gamemode', 'bgrec', 'longpaths', 'winmode', 'verbose', 'setthome', 'searchbox', 'widgets', 'menudelay', 'netopt', 'ipv4', 'homegal', 'bing', 'ps7', 'utc', 'battery', 'hidden', 'seconds', 'transp']],
     ['care', 'CUIDADO', 'warn', ['xbox', 'onedrive']],
     ['lock', 'ATENÇÃO', 'lock', ['consumer', 'defender', 'fso', 'dvr', 'ipv6', 'notif', 'rdp', 'storesearch', 'teredo', 's3', 'oldstart', 'wpbt']],
   ];
@@ -106,7 +107,7 @@
     { id: 'recgame', n: 'Windows leve + Jogos', d: 'O Windows leve mais o que mexe com jogos: mouse, atraso e plano de energia.', ids: [...REC, 'gamemode', 'fso', 'winmode', 'dvr', 'mouse', 'ipv4', 'visualfx', 'ultimate'] },
     { id: 'recpriv', n: 'Windows leve + Privacidade', d: 'O Windows leve mais o bloqueio de histórico, Bing e apps em segundo plano.', ids: [...REC, 'activity', 'bing', 'wifisense', 'storebg', 'storesearch'] },
     { id: 'clean', n: 'Interface Limpa', d: 'Tira sugestões, anúncios e botões que sobram no Iniciar, na barra e no Explorador.', ids: ['startrec', 'searchbox', 'setthome', 'homegal', 'widgets', 'ctxmenu', 'showext', 'hidden', 'locktips', 'menudelay', 'logonblur'] },
-    { id: 'luquinhas', n: 'Configs do Luquinhas', d: 'A seleção do criador: jogos, privacidade e aparência.', ids: ['ultimate', 'gamemode', 'dvr', 'storebg', 'gamesgen', 'netopt', 'delivery', 'mouse', 'sticky', 'visualfx', 'winmode', 'usbsusp', 'ntfs', 'svcmanual', 'telemetry', 'copilot', 'activity', 'recall', 'consumer', 'startrec', 'endtask', 'showext', 'hidden', 'ctxmenu', 'taskbar', 'hibernate'] },
+    { id: 'luquinhas', me: 1, n: 'Configs do Luquinhas', d: 'O que o criador do programa usa no próprio PC: jogos, privacidade e um Windows mais limpo.', ids: ['ultimate', 'nvidia', 'gamemode', 'mouse', 'kbrepeat', 'sticky', 'usbsusp', 'faststart', 'telemetry', 'copilot', 'activity', 'location', 'recall', 'bing', 'wifisense', 'delivery', 'storebg', 'winmode', 'visualfx', 'transp', 'taskbar', 'ctxmenu', 'showext', 'hidden', 'snap', 'widgets', 'setthome', 'lockscreen', 'locktips', 'logonblur'] },
   ];
   const ACT = { bloat: { star: 1, lv: 'g', admin: 1 }, xbox: { lv: 'y', admin: 1 } }; // cartões com botão Aplicar, sem liga e desliga
   const hwOf = {}; for (const [k, l] of Object.entries(HW)) for (const i of l[0].concat(l[1])) hwOf[i] = hwOf[i] || k;

@@ -1,7 +1,7 @@
 const { app, BrowserWindow, ipcMain, shell, dialog, clipboard } = require('electron');
 const path = require('path'), fs = require('fs'), os = require('os');
 const { exec, execFile, spawn } = require('child_process');
-const RISK = require('./risk'), { text, readScript, parseRead, mergeDx, writeCfg } = require('./undo');
+const RISK = require('./risk'), { text, readScript, parseRead, mergeDx, writeCfg, restoreArgs } = require('./undo');
 
 // Prioridade abaixo do normal: se o PC estiver no limite (jogando), o jogo sempre tem preferência da CPU.
 const lowPriority = () => {
@@ -116,7 +116,7 @@ const T = [
     on: [R(GB, 'AutoGameModeEnabled', 'REG_DWORD', 1)], off: [R(GB, 'AutoGameModeEnabled', 'REG_DWORD', 0)] },
   { id: 'dvr', fps: 1, star: 1, n: 'Desativar Game DVR / Captura', d: 'Desliga a gravação em segundo plano da Xbox Game Bar.', c: ['Desempenho', 'Privacidade'], chk: [[GCS, 'GameDVR_Enabled', 0], [GDVR, 'AppCaptureEnabled', 0]],
     on: [R(GCS, 'GameDVR_Enabled', 'REG_DWORD', 0), R(GDVR, 'AppCaptureEnabled', 'REG_DWORD', 0)], off: [R(GCS, 'GameDVR_Enabled', 'REG_DWORD', 1), R(GDVR, 'AppCaptureEnabled', 'REG_DWORD', 1)] },
-  { id: 'mouse', star: 1, n: 'Desativar Aceleração do Mouse', d: 'Mira consistente. Vale após reiniciar a sessão do Windows.', c: ['Desempenho'], chk: [[MS, 'MouseSpeed', '0'], [MS, 'MouseThreshold1', '0'], [MS, 'MouseThreshold2', '0']],
+  { id: 'mouse', star: 1, n: 'Desativar Aceleração do Mouse', d: 'Mira consistente.', c: ['Desempenho'], chk: [[MS, 'MouseSpeed', '0'], [MS, 'MouseThreshold1', '0'], [MS, 'MouseThreshold2', '0']],
     on: [R(MS, 'MouseSpeed', 'REG_SZ', 0), R(MS, 'MouseThreshold1', 'REG_SZ', 0), R(MS, 'MouseThreshold2', 'REG_SZ', 0)],
     off: [R(MS, 'MouseSpeed', 'REG_SZ', 1), R(MS, 'MouseThreshold1', 'REG_SZ', 6), R(MS, 'MouseThreshold2', 'REG_SZ', 10)] },
   { id: 'sticky', star: 1, n: 'Bloquear Pop-ups de Teclas de Aderência', d: 'Chega de janela do Shift atrapalhando no meio do round.', c: ['Desempenho'], chk: [[AC + 'StickyKeys', 'Flags', '506']],
@@ -205,17 +205,30 @@ const T = [
 // ajustes novos (extras.js) entram na mesma lista e no mesmo sistema de desfazer
 // quem já tinha "Efeitos Visuais" ligado antes da 1.4.2 recupera uma única vez a suavização das letras
 const fxUpgrade = async () => { const c = load(); if (c.fxV || !(c.applied || []).includes('visualfx')) return; const r = await fxSet('-,-,-,-,-,-,-,-,-,-,1,2'); if (r.ok && await run(R(VFX, 'VisualFXSetting', 'REG_DWORD', 3))) { const n = load(); n.fxV = 1; save(n); } };
-// Plano de energia do programa: cópia do Desempenho Máximo com nome próprio e sem desligar o monitor quando o PC está na tomada.
+// Plano de energia do programa: o Alto desempenho do Windows, com nome próprio e com a tela e a suspensão em "nunca" quando o PC está na tomada.
 // Na bateria fica como o Windows define, para um notebook não descarregar com a tela acesa.
-const LBP = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', planTune = async () => {
-  const a = await runx(`powercfg /changename ${LBP} "Luquinhas Boost" "Plano de desempenho criado pelo Luquinhas Boost"`), b = await runx(`powercfg /setacvalueindex ${LBP} 7516b95f-f776-4464-8c53-06167f40cc99 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e 0`);
-  if (a.ok && b.ok) { const c = load(); c.planV = 1; save(c); } return a.ok && b.ok;
+const LBP = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', LBN = '𝙇𝙪𝙦𝙪𝙞𝙣𝙝𝙖𝙨 𝘽𝙤𝙤𝙨𝙩🧙‍♂️', planTune = async () => {
+  const set = (sub, v) => runx(`powercfg /setacvalueindex ${LBP} ${sub} ${v} 0`), a = await runx(`powercfg /changename ${LBP} "${LBN}" "Alto desempenho do Windows, com a tela e a suspensão em nunca"`);
+  const b = await set('7516b95f-f776-4464-8c53-06167f40cc99', '3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e'), z = await set('238c9fa8-0aad-41ed-83f4-97be242c8f20', '29f6c1db-86da-48c5-9fdb-f2b67b1f44da');
+  if (!z.ok) log('plano de energia: este PC não aceitou a suspensão em nunca. ' + z.err); if (a.ok && b.ok) { const c = load(); c.planV = 2; save(c); } return a.ok && b.ok;
 };
-// quem ativou o plano antes da 1.4.2 recebe o nome e o monitor uma única vez; se depois a pessoa mudar o tempo, fica o dela
-const planUpgrade = async () => { const c = load(); if (c.planV || !(c.applied || []).includes('ultimate') || !(await out('powercfg', ['/list'])).toLowerCase().includes(LBP)) return; if (await planTune() && String(await plan0()).toLowerCase() === LBP) await runx('powercfg /setactive ' + LBP); };
+// até a 1.5.0 o plano era cópia do Desempenho Máximo. Quem já usava recebe o novo uma única vez, com as opções que outros ajustes gravaram dentro dele
+const planUpgrade = async () => {
+  const c = load(), has = async () => (await out('powercfg', ['/list'])).toLowerCase().includes(LBP); if (c.planV >= 2 || !adminNow || !(c.applied || []).includes('ultimate') || !(await has())) return;
+  const on = String(await plan0()).toLowerCase() === LBP, HI = '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c', BL = '381b4222-f694-41f0-9685-ff5bb260df2e', keep = T.filter(t => t.pw && (c.applied || []).includes(t.id) && String((((c.orig || {})[t.id] || {}).x || {}).g).toLowerCase() === LBP);
+  if (on && !(await runx('powercfg /setactive ' + BL)).ok) return; // plano em uso não pode ser apagado
+  const old = await runx('powercfg /delete ' + LBP); if (old.ok) { let r = await runx(`powercfg -duplicatescheme ${HI} ${LBP}`); if (!r.ok || !(await has())) { log('plano de energia: cópia do Alto desempenho falhou. ' + r.err); r = await runx(`powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 ${LBP}`); } }
+  await planTune(); for (const t of keep) for (const m of ['ac', 'dc']) await runx(`powercfg /set${m}valueindex ${LBP} ${t.pw.sub} ${t.pw.set} ${t.pw.on}`);
+  if (on && !(await runx('powercfg /setactive ' + LBP)).ok) log('plano de energia: não consegui religar o plano');
+};
 // quem já usava o perfil da NVIDIA recebe as opções da 1.4.3 uma única vez. As que ele não mexia têm o valor atual guardado, para o desfazer devolver tudo
 const nvUpgrade = async () => {
-  const c = load(), t = T.find(x => x.id === 'nvidia'); if (c.nvV || !t || !adminNow || !(c.applied || []).includes('nvidia')) return;
+  let c = load(); const t = T.find(x => x.id === 'nvidia');
+  if (c.nvV === 1 && t && adminNow && (c.applied || []).includes('nvidia')) { // até a 1.5.0 o perfil punha o cache de shader em 10 GB. Agora ele fica como era antes (no padrão do driver, se a pessoa não tinha mexido)
+    const K = String(0x00AC8497), had = (((c.orig || {}).nvidia || {}).x || {})[K]; if (had !== undefined) { const now = await t.readOne(K); if (now === null) return; if (now === '10240' && !(await t.write({ [K]: had })).ok) return; }
+    c = load(); if (had !== undefined) delete c.orig.nvidia.x[K]; if (Array.isArray(c.nvSel)) { c.nvSel = c.nvSel.filter(k => k !== 'cache'); if (!c.nvSel.length) { delete c.nvSel; if (had !== undefined) { c.applied = c.applied.filter(i => i !== 'nvidia'); delete c.orig.nvidia; } } } c.nvV = 2; save(c); return;
+  }
+  if (c.nvV || !t || !adminNow || !(c.applied || []).includes('nvidia')) return;
   const o = (c.orig || {}).nvidia; if (!o || !o.x) return; const cur = await t.read(); if (!cur) return;
   const n = load(); n.orig.nvidia = { ...o, x: { ...cur, ...o.x } }; save(n); await t.upgrade();
 };
@@ -228,6 +241,7 @@ const wt = { // perfil padrão do Terminal do Windows. O arquivo aceita comentá
 };
 for (const t of Extras({ ovOrig: () => game.originalOv(), nvSel: () => load().nvSel, mark: (k, v) => { const c = load(); c[k] = v; save(c); }, planTune, R, D, regGet, out, runx, regHas, plan: async () => game.originalPlan() || plan0(), svc: { cap: svcCapOf, res: svcRes }, ps, wt, mine: id => (load().applied || []).includes(id) })) { T.push(t); RISK[t.id] = { lv: t.lv, ask: t.ask, win: { pt: t.win }, lose: t.lose && { pt: t.lose }, undo: t.undo && { pt: t.undo } }; }
 for (const t of T) { const x = CAT.TXT[t.id]; if (x) [t.n, t.d, t.c] = x; t.hw = CAT.hwOf[t.id]; t.star = CAT.star.has(t.id) ? 1 : 0; t.old = !CAT.shown.has(t.id); }
+require('./entrada').wire(T, wt.ps, log);
 let sysCache;
 async function sys() {
   if (sysCache) return sysCache;
@@ -255,29 +269,19 @@ const engine = require('./engine')({ T, RISK, load, save, log, io: {
   reg: a => new Promise(r => execFile('reg', a, { windowsHide: true }, (e, _o, se) => r({ ok: !e, err: e ? String(se || e.message).trim().slice(0, 200) : '' }))),
   read: readReg,
 } });
-// ---------- Modo Jogo ----------
-const Energia = require('./energia'), Fechar = require('./fechar'), FPS = require('./fps');
-const Game = require('./game'), prio = f => { try { return f(); } catch { return null; } };
+// ---------- jogo aberto ----------
+const Energia = require('./energia'), FPS = require('./fps');
+const Game = require('./game');
 const activePlan = async () => ((await out('powercfg', ['/getactivescheme'])).match(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/i) || [null])[0];
 const game = Game({ load, save, log, io: {
-  now: () => Date.now(), admin: () => adminNow, tasks: async () => Game.parseTasks(await out('tasklist', ['/FO', 'CSV', '/NH'])),
+  now: () => Date.now(), tasks: async () => Game.parseTasks(await out('tasklist', ['/FO', 'CSV', '/NH'])),
   plan: activePlan, setPlan: async g => (await runx('powercfg /setactive ' + g)).ok && String(await activePlan()).toLowerCase() === g.toLowerCase(), powerTweak: () => (load().applied || []).some(i => i === 'power' || i === 'pmode'),
-  goal: async () => Energia.goal(FPS.profile(await sys())), ov: async () => Energia.norm(await regGet(Energia.KEY, Energia.VAL)), setOv: async g => { await wt.ps(Energia.script(g)); return Energia.norm(await regGet(Energia.KEY, Energia.VAL)) === g; },
-  boot: () => Date.now() - os.uptime() * 1000, paths: async l => Fechar.parsePaths((await wt.ps(Fechar.PATHS(l))).out),
-  quit: async (exe, force) => { await out('taskkill', force ? ['/f', '/im', exe] : ['/im', exe]); }, wait: ms => new Promise(r => setTimeout(r, ms)), wins: async l => Fechar.parseWins((await wt.ps(Fechar.WINS(l))).out),
-  open: async c => { const a = Fechar.openArg(c); if (!a || (!c.aumid && !fs.existsSync(c.path))) return false; return new Promise(r => { try { const p = spawn(path.join(process.env.SystemRoot || 'C:\\Windows', 'explorer.exe'), [a], { detached: true, stdio: 'ignore' }); p.on('error', () => r(false)); p.unref(); setTimeout(() => r(true), 300); } catch { r(false); } }); },
-  getPrio: pid => prio(() => os.getPriority(pid)), setPrio: (pid, v) => prio(() => { os.setPriority(pid, v); return true; }),
-  svcRunning: async n => /:\s*4\s+RUNNING/i.test(await out('sc', ['query', n])), svcStop: async n => (await runx(`net stop ${n} /y`)).ok, svcStart: async n => (await runx(`net start ${n}`)).ok,
+  ov: async () => Energia.norm(await regGet(Energia.KEY, Energia.VAL)), setOv: async g => { await wt.ps(Energia.script(g)); return Energia.norm(await regGet(Energia.KEY, Energia.VAL)) === g; },
+  svcRunning: async n => /:\s*4\s+RUNNING/i.test(await out('sc', ['query', n])), svcStart: async n => (await runx(`net start ${n}`)).ok,
 } });
-const gameOut = () => ({ ...game.state(), admin: adminNow }), sendAll = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
-const gameTick = async () => { try { const w = load().gameSession; if (await game.tick()) { const n = load().gameSession; if (!w !== !n) act('games', `${n ? 'Ligou' : 'Desligou'} o Modo Jogo${(n || w).name ? ` (${(n || w).name})` : ''}`, true); sendAll('game:change', gameOut()); if (mod) mod.trayTip(game.active()); } if (novos6) novos6.tick(); await sleepWin(); } catch (e) { log('Modo Jogo: ' + e.message); } };
-const gameDo = f => async (_e, a) => { let r; try { r = await f(a); } catch (e) { log('Modo Jogo: ' + e.message); } if (mod) mod.trayTip(game.active()); return { ...gameOut(), res: r }; };
-ipcMain.handle('game:get', gameDo(() => {})); ipcMain.handle('game:start', gameDo(() => { act('games', 'Ligou o Modo Jogo'); return game.start(); })); ipcMain.handle('game:end', gameDo(() => { act('games', 'Desligou o Modo Jogo'); return game.end(); }));
-ipcMain.handle('game:set', gameDo(p => { game.set(p); gameTick(); }));
-ipcMain.handle('game:add', gameDo(async () => {
-  const r = await dialog.showOpenDialog(win, { title: fala('Escolha o .exe do jogo'), properties: ['openFile'], filters: [{ name: fala('Jogo'), extensions: ['exe'] }] }); if (r.canceled) return;
-  const exe = path.basename(r.filePaths[0]), ex = game.state().conf.extra.filter(x => x.exe.toLowerCase() !== exe.toLowerCase()); game.set({ extra: [...ex, { exe, n: exe.replace(/\.exe$/i, '') }] });
-}));
+const sendAll = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
+const gameTick = async () => { try { if (await game.tick()) sendAll('game:change', game.state()); if (novos6) novos6.tick(); await sleepWin(); } catch (e) { log('jogo aberto: ' + e.message); } };
+ipcMain.handle('game:get', () => game.state()); ipcMain.handle('game:set', (_e, p) => { game.set(p); gameTick(); return game.state(); });
 
 // ---------- Vídeo do CS2 (só desfazer) ----------
 // A 1.5.0 de teste mudava o vídeo do CS2. O recurso saiu, mas quem aplicou ainda consegue voltar ao que era, em Restaurar.
@@ -521,6 +525,7 @@ ipcMain.handle('bloat:list', async () => {
   const names = r.out.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   return BLOAT.filter(b => !b.hide && b.p.some(p => names.some(n => wild(p).test(n)))).map(({ id, n, d }) => ({ id, n, d }));
 });
+const gbar = require('./gamebar')({ load, save, log, ps, readReg, restoreArgs, reg: a => new Promise(r => execFile('reg', a, { windowsHide: true }, e => r({ ok: !e }))) });
 ipcMain.handle('bloat:remove', async (_e, ids) => {
   const res = {};
   for (const id of ids || []) {
@@ -531,7 +536,7 @@ ipcMain.handle('bloat:remove', async (_e, ids) => {
       const r = await ps(`$n='${q}';try{Get-AppxPackage -AllUsers -Name $n -ErrorAction Stop|Remove-AppxPackage -AllUsers -ErrorAction Stop}catch{Get-AppxPackage -Name $n|Remove-AppxPackage -ErrorAction SilentlyContinue};try{Get-AppxProvisionedPackage -Online|Where-Object{$_.DisplayName -like $n}|Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue|Out-Null}catch{};$c=@(try{Get-AppxPackage -AllUsers -Name $n -ErrorAction Stop}catch{Get-AppxPackage -Name $n}).Count;if($c -gt 0){exit 1}`);
       ok = ok && r.ok;
     }
-    res[id] = ok;
+    res[id] = ok; if (id === 'xbox' && ok) await gbar.removed();
   }
   return res;
 });
@@ -553,7 +558,7 @@ function createWindow(min) {
 // Janela à vista, ou com algo pela metade, nunca é fechada.
 let slept = false;
 async function sleepWin() {
-  const s = load().gameSession, play = !!(s && !s.stuck && s.name && (s.seen || !s.manual));
+  const play = !!game.playing();
   if (!play) { if (slept) { slept = false; if (!win && !quitting) createWindow(true); } return; }
   if (slept || !win || win.isDestroyed() || !win.isMinimized() || !mod || !mod.bgOn() || !mod.trayUp()) return;
   const ok = await win.webContents.executeJavaScript('typeof canSleep==="function"&&canSleep()').catch(() => false); if (ok !== true || !win || win.isDestroyed() || !win.isMinimized()) return;
@@ -584,23 +589,21 @@ else {
     adminNow = await run('net session >nul 2>&1');
     // depois da 1a vez que o usuario pediu administrador, abre sempre como administrador
     if (!adminNow && load().alwaysAdmin && !process.argv.includes('--hidden') && await doElevate()) return; // escondido no logon: sem janela de UAC
-    planUpgrade().catch(() => {}).then(fxUpgrade).catch(() => {}).then(nvUpgrade).catch(() => {}); // só depois de saber se há permissão de administrador
+    planUpgrade().catch(() => {}).then(fxUpgrade).catch(() => {}).then(nvUpgrade).catch(() => {}).then(() => gbar.sync()).catch(() => {}); // só depois de saber se há permissão de administrador
     mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), energy: async pw => { const p = FPS.profile(await sys()); return p.power !== 'pmode' ? null : { ok: Energia.fine(String(pw), await regGet(Energia.KEY, Energia.VAL), p.kind) }; }, hags: async () => { const s = await hags(); return { ...s, text: Hags.text(s) }; }, isAdmin: () => adminNow });
-    novos = require('./novos')({ fala, game, gameSend: () => { sendAll('game:change', gameOut()); if (mod) mod.trayTip(game.active()); }, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => game.active(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysCache = null; }, ver: app.getVersion(), logPath, T });
-    novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'Luquinhas Boost', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
+    novos = require('./novos')({ fala, game, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => !!game.playing(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysCache = null; }, ver: app.getVersion(), logPath, T });
+    novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, playing: () => game.playing(), isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'Luquinhas Boost', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
     novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start(); require('./novos5')({ psx: wt.ps, out, regGet, sys, plan: plan0, steamPath, load, log });
     novos6 = require('./novos6')({ T, fala, psx: wt.ps, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver: app.getVersion(), logPath, plan: activePlan, monitors: () => novos4.monitors(), isAdmin: () => adminNow, win: () => win, showWindow: createWindow, send: sendAll }); novos6.start();
     // aba Mouse: a janela só enxerga aparelhos das marcas que a biblioteca conhece, e só a página do próprio programa
     hidn = require('./hidnativo')({ log, out }); const MID = require('./mouse-ids.json'), vids = new Set(MID.vids); require('electron').session.defaultSession.setDevicePermissionHandler(d => d.deviceType === 'hid' && String(d.origin).startsWith('file://') && !!d.device && (vids.has(d.device.vendorId) || (d.device.collections || []).some(c => MID.pages.includes(c.usagePage))));
-    mod.start(); setInterval(gameTick, 15000); gameTick(); // devolve também o que uma queda de energia tenha deixado
+    mod.start(); game.recover().catch(() => {}); setInterval(gameTick, 15000); gameTick();
     if (!process.argv.includes('--hidden') || !mod.bgOn()) createWindow(); // sem segundo plano não há bandeja para reabrir: mostra a janela
   });
 }
 let quitting = false;
-let ended = false;
-app.on('before-quit', e => {
-  quitting = true; liveStop(); if (hidn) hidn.closeAll(); if (novos) novos.stop(); if (novos3) novos3.stop(); if (novos6) novos6.stop();
-  if (game.active() && !ended) { e.preventDefault(); ended = true; game.end().catch(() => {}).finally(() => app.quit()); } // sair no meio do Modo Jogo também devolve tudo
+app.on('before-quit', () => {
+  quitting = true; liveStop(); if (hidn) hidn.closeAll(); if (novos) novos.stop(); if (novos3) novos3.stop(); if (novos6) novos6.stop(); game.stop();
 });
 // Fechar a janela NAO encerra o programa (se "Executar em segundo plano" estiver ligado): ele continua na bandeja (setinha perto do relogio).
 // Para fechar de verdade: botao direito no icone da bandeja -> Encerrar.

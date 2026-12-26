@@ -45,7 +45,6 @@ module.exports = function (X) {
     tray.on('click', showWindow); tray.on('double-click', showWindow);
   }
   const trayMenu = () => { if (tray && !tray.isDestroyed()) tray.setContextMenu(Menu.buildFromTemplate([{ label: fala('Abrir Luquinhas Boost'), click: showWindow }, { type: 'separator' }, { label: fala('Encerrar'), click: () => app.quit() }])); };
-  const trayTip = on => { if (tray && !tray.isDestroyed()) tray.setToolTip(on ? fala('Luquinhas Boost: Modo Jogo ligado') : 'Luquinhas Boost'); };
   function setupMonitor() {
     const a = autoGet(), on = a.freq !== 'never';
     ensureTray(); // a bandeja existe sempre; so o agendamento da limpeza depende da frequencia
@@ -370,5 +369,5 @@ module.exports = function (X) {
     if (!pending || sha !== pending.sha) return false; spawn(pending.dest, [], { detached: true, stdio: 'ignore' }).unref(); setTimeout(() => app.quit(), 600); return true; });
   ipcMain.handle('update:cancel', () => { if (pending) { try { fs.rmSync(pending.dir, { recursive: true, force: true }); } catch {} pending = null; } return true; });
 
-  return { fetchText, trayMenu, trayTip, monitorOn, trayUp: () => !!(tray && !tray.isDestroyed()), bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
+  return { fetchText, trayMenu, monitorOn, trayUp: () => !!(tray && !tray.isDestroyed()), bgOn: () => trayAtStart && autoGet().background !== false, onHidden, start: () => { setupMonitor(); applyStartup().catch(() => {}); setTimeout(checkDue, 60000); loadIconCache(); setTimeout(warmIcons, 1500); } };
 };
