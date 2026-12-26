@@ -1,8 +1,8 @@
 ## Corrigido
 
-- **Mouse e teclado valem na hora.** Aceleração do mouse, repetição do teclado, teclas de aderência e atraso dos menus só funcionavam depois de sair e entrar no Windows.
+- **Mouse e teclado valem na hora.** Antes, a aceleração do mouse e outros só mudavam depois de sair e entrar no Windows.
 - **Ajustes mais seguros.** Se o PC desligar no meio de uma gravação, os valores para desfazer não se perdem.
-- **Fim do aviso da Game Bar.** Quem remove a Game Bar pelo programa não vê mais o Windows pedindo um app para abrir "ms-gamingoverlay".
+- **Fim do aviso da Game Bar.** Quem remove a Game Bar não vê mais o pedido de app para abrir "ms-gamingoverlay".
 
 ## Mudou
 
