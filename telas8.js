@@ -118,7 +118,7 @@ async function helpModal(el) {
 const FMT = a => a.length > 1 ? a.slice(1).reduce((s, v, i) => s.split(`{${i}}`).join(v), a[0]) : a[0]; // sempre em português: quem ajuda lê este texto
 
 // ---------- ligação com o resto ----------
-const canSleep = () => !document.querySelector('.mdl.on') && !S.twBusy && !S.rvOpen && !S.hscan && !S.dvB && !S.detB && !(S.mon && S.mon.pend) && !document.querySelector('.ld');
+const canSleep = () => !document.querySelector('.mdl.on') && !S.twBusy && !S.rvOpen && !S.hscan && !S.dvB && !S.detB && !S.tsOn && !(S.mon && S.mon.pend) && !document.querySelector('.ld');
 const goTo = async k => { if (k === 'rep') { S.gv = 'rep'; S.repAt = 0; await repLoad(); go('games'); } if (k === 'rec' && S.admin) { go('opt'); await refreshState().catch(() => {}); const b = $('#rec'); if (b) applyRecommended(b); } };
 const _ui8 = ui2Init; ui2Init = async function () {
   api.onGoTo(goTo); api.onRep(r => { S.rep = null; repLoad(); if (!r.short) toast('Relatório da partida pronto'); }); api.onHealth(d => { if (S.hscan) hStep(d.n + 1, d.l); }); repLoad();
