@@ -23,7 +23,7 @@ test('Modo Jogo antigo que ficou pela metade é devolvido, e o que falhar fica p
 });
 test('jogo adicionado pela pessoa, e as escolhas antigas que saíram não voltam', async () => {
   const w = world({ game: { auto: true, close: [{ exe: 'chrome.exe' }], report: false } }); w.g.set({ extra: [{ exe: 'MeuJogo.exe', n: 'Meu jogo' }, { exe: '..\\mal.exe' }] }); assert.deepEqual(w.cfg().game, { report: false, extra: [{ exe: 'MeuJogo.exe', n: 'Meu jogo' }], off: [] });
-  w.open('meujogo.exe'); await w.g.tick(); assert.equal(w.g.playing(), 'Meu jogo');
+  assert.equal(await w.g.running(), false); w.open('meujogo.exe'); assert.equal(await w.g.running(), true); await w.g.tick(); assert.equal(w.g.playing(), 'Meu jogo');
 });
 test('Game Bar removida: os três links ficam mudos e, se ela voltar, tudo volta ao que era', async () => {
   const GB = require('../gamebar'); let cfg = { acts: [{ m: 'Removeu o app Xbox e a Game Bar' }] }, inst = 0; const R = { [GB.CLS + 'ms-gamebar']: 1 }, calls = [];
@@ -35,6 +35,12 @@ test('Game Bar removida: os três links ficam mudos e, se ela voltar, tudo volta
 test('mouse, teclado, aderência e menus: o Windows é avisado ao ligar, ao desligar e ao devolver', async () => {
   const E = require('../entrada'), T = E.IDS.map(id => ({ id, on: ['reg x'], off: ['reg y'] })), l = [], lg = []; let out = 'OK'; E.wire(T, async s => { l.push(s.match(/::(\w+\('?\w*)/)[1]); return { out }; }, m => lg.push(m));
   for (const t of T) { for (const f of [t.on.at(-1), t.off.at(-1), t.offMore[0]]) assert.deepEqual(await f(), { ok: true }); assert.equal(t.on.length, 2); } assert.equal(l.length, 12); assert.equal(lg.length, 0); out = 'ERR'; await T[0].on[1](); assert.equal(lg.length, 1); assert.throws(() => E.script("x');calc;('"));
+});
+test('cfg.json: grava inteiro, e um arquivo estragado volta da cópia sem perder o desfazer', () => {
+  const fs = require('fs'), path = require('path'), d = fs.mkdtempSync(path.join(require('os').tmpdir(), 'lb-cfg-')), f = path.join(d, 'cfg.json'), D = require('../dados')(() => f);
+  assert.deepEqual(D.load(), {}); D.save({ orig: { mouse: 1 } }); assert.deepEqual(D.load(), { orig: { mouse: 1 } }); assert.ok(!fs.existsSync(f + '.tmp')); D.guard();
+  fs.writeFileSync(f, '{"orig":{"mou'); assert.deepEqual(D.load(), { orig: { mouse: 1 } }); D.guard(); assert.deepEqual(D.load(), { orig: { mouse: 1 } }, 'arquivo estragado não vira cópia'); fs.writeFileSync(f, ''); assert.deepEqual(D.load(), { orig: { mouse: 1 } });
+  D.save({ a: 2 }); assert.deepEqual(D.load(), { a: 2 }); fs.rmSync(f); assert.deepEqual(D.load(), {}, 'apagado de propósito não volta'); fs.rmSync(d, { recursive: true });
 });
 test('tasklist', () => { assert.deepEqual(Game.parseTasks('"cs2.exe","1234","Console","1","9 K"\r\n"League of Legends.exe","5","Console","1","1 K"'), [{ name: 'cs2.exe', pid: 1234 }, { name: 'league of legends.exe', pid: 5 }]); assert.equal(Game.parseTasks('ERRO'), null); });
 

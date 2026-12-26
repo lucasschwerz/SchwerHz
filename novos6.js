@@ -52,6 +52,7 @@ module.exports = ({ T, fala, psx, out, load, save, log, act, engine, svcCapOf, r
   // chamado a cada verificação de jogo aberto (15 s)
   function tick() {
     const s = game.state(), play = s.conf.report ? s.playing : null;
+    if (play && cur && cur.name !== play) finish(); // fechou um jogo e abriu outro entre duas verificações
     if (play && !cur) begin(play).catch(e => log('relatório da partida: ' + e.message));
     else if (!play && cur) {
       const r = finish(); if (!r || r.short) return;

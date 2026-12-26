@@ -47,6 +47,7 @@ module.exports = function ({ load, save, log, io }) {
     setOff: (e, n, off) => update(c => { const g = conf(); e = String(e).toLowerCase(); g.off = g.off.filter(x => x !== e); if (off) g.off.push(e); else if (!GAMES[e] && !(c.gameLib || {})[e] && !g.extra.some(x => x.exe.toLowerCase() === e)) g.extra = g.extra.concat({ exe: e, n: String(n || e).slice(0, 60) }).slice(-60); c.game = g; }),
     originalPlan: () => old('power'), originalOv: () => old('ov'),
     playing: () => cur ? cur.name : null,
+    running: async () => { if (cur) return true; const l = await io.tasks(), map = games(); return !!l && l.some(p => map[p.name]); }, // pergunta na hora, para a limpeza e os drivers esperarem
   };
 };
 Object.assign(module.exports, { parseTasks, HIGH });

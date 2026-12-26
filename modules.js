@@ -25,7 +25,7 @@ module.exports = function (X) {
     return { ok, total: items.length };
   }
   // A limpeza automática usa o disco: se um jogo estiver aberto, ela espera (tenta de novo a cada 30 min) para não causar travadas.
-  const gameRunning = () => new Promise(res => execFile('tasklist', ['/FO', 'CSV', '/NH'], { windowsHide: true, timeout: 8000, maxBuffer: 1 << 24 }, (e, o) => res(!e && /"(cs2|csgo|valorant-win64-shipping)\.exe"/i.test(String(o)))));
+  const gameRunning = () => X.gameRunning().catch(() => false);
   async function checkDue() {
     const a = autoGet(), d = DAYS[a.freq];
     if (!(d && a.items.length && Date.now() - (a.last || 0) >= d * 86400000)) return;

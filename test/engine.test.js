@@ -82,7 +82,7 @@ test('nomes de valor com espaço são guardados inteiros', () => {
 });
 test('todo ajuste do programa tem nível e consequências, e todo valor que ele muda é guardado', () => {
   const src = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8'), RISK = require('../risk');
-  const ids = [...src.slice(src.indexOf('const T = ['), src.indexOf('let sysCache')).matchAll(/\{ id: '(\w+)'/g)].map(m => m[1]);
+  const ids = [...src.slice(src.indexOf('const T = ['), src.indexOf('let sysP ')).matchAll(/\{ id: '(\w+)'/g)].map(m => m[1]);
   assert.deepEqual([...ids].sort(), Object.keys(RISK).sort());
   for (const id of ids) { const k = RISK[id]; assert.ok('gyr'.includes(k.lv)); if (k.lv !== 'g') assert.ok(k.lose, id); for (const f of ['win', 'lose', 'undo']) if (k[f]) assert.ok(k[f].pt && k[f].en && k[f].es, id); }
 });

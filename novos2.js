@@ -40,7 +40,7 @@ module.exports = function ({ onLang, restartExplorer, report, gameOn, run, runx,
 
   // ---------- memória ----------
   on('ram:clean2', async o => {
-    if (!isAdmin()) return NEED; if (gameOn && gameOn()) return { ok: false, err: 'Um jogo está aberto. Limpar a memória agora pode dar engasgos: espere fechar.' }; const b = os.freemem(), cmds = [o.work && 2, o.modified && 3, o.standby && 4, o.low && 5].filter(Boolean); if (!cmds.length) return { ok: false, err: 'Marque ao menos uma área.' };
+    if (!isAdmin()) return NEED; if (gameOn && await gameOn()) return { ok: false, err: 'Um jogo está aberto. Limpar a memória agora pode dar engasgos: espere fechar.' }; const b = os.freemem(), cmds = [o.work && 2, o.modified && 3, o.standby && 4, o.low && 5].filter(Boolean); if (!cmds.length) return { ok: false, err: 'Marque ao menos uma área.' };
     const r = await psx(`$ErrorActionPreference='Stop';Add-Type -Namespace LB -Name M -MemberDefinition '[DllImport("ntdll.dll")]public static extern int RtlAdjustPrivilege(int p,bool e,bool t,out bool o);[DllImport("ntdll.dll")]public static extern int NtSetSystemInformation(int c,ref int v,int l);';$x=$false;[void][LB.M]::RtlAdjustPrivilege(13,$true,$false,[ref]$x);[void][LB.M]::RtlAdjustPrivilege(5,$true,$false,[ref]$x);foreach($c in ${cmds.join(',')}){$v=[int]$c;$s=[LB.M]::NtSetSystemInformation(80,[ref]$v,4);if($s -ne 0){Write-Output ('ERR '+$s);exit 1}};'OK'`);
     if (!r.ok || !/OK$/.test(r.out)) { log('RAM: ' + r.out); return { ok: false, err: 'O Windows recusou a limpeza da memória.' }; }
     const freed = Math.max(0, os.freemem() - b); upd(c => { c.lastC = { ...c.lastC, ram: Date.now() }; }); act('clean', `Limpou a memória RAM: ${(freed / 2 ** 20).toFixed(0)} MB`); return { ok: true, freed };
@@ -84,7 +84,7 @@ module.exports = function ({ onLang, restartExplorer, report, gameOn, run, runx,
   const ICON = path.join(UD, 'icons');
   on('cfg:info', async () => ({ baks: baks().length, bakSize: (await dirStat([BK])).size, cache: (await dirStat([ICON])).size + (fs.existsSync(logPath()) ? fs.statSync(logPath()).size : 0), dir: BK, diag: load().diag !== false, tray: load().tray !== false }));
   on('cfg:delbaks', () => { const n = baks().length; wipe(BK); return { ok: true, n }; });
-  on('cfg:cache', () => { wipe(ICON); try { fs.rmSync(logPath(), { force: true }); } catch {} for (const f of fs.readdirSync(os.tmpdir())) if (/^luquinhas-boost-upd/i.test(f)) try { fs.rmSync(path.join(os.tmpdir(), f), { recursive: true, force: true }); } catch {} return { ok: true }; });
+  on('cfg:cache', () => { wipe(ICON); try { fs.rmSync(logPath(), { force: true }); } catch {} for (const f of fs.readdirSync(os.tmpdir())) if (/^(lb-upd-|luquinhas-boost-upd)/i.test(f)) try { fs.rmSync(path.join(os.tmpdir(), f), { recursive: true, force: true }); } catch {} return { ok: true }; });
   on('cfg:sys', () => { clearSys(); return { ok: true }; });
   on('cfg:logs', () => { shell.openPath(UD); return { ok: true }; });
   on('cfg:set', p => { if (p.lang) setImmediate(onLang); upd(c => { if (['pt', 'en', 'es'].includes(p.lang)) c.lang = p.lang; if (typeof p.tray === 'boolean') c.tray = p.tray; if (typeof p.diag === 'boolean') { c.diag = p.diag; if (!p.diag) delete c.use; } }); return { ok: true }; });

@@ -35,9 +35,8 @@ const regGet = (k, v) => new Promise(r => execFile('reg', ['query', k, '/v', v],
 }));
 const regHas = k => new Promise(r => execFile('reg', ['query', k], { windowsHide: true }, e => r(!e)));
 const cfgPath = () => path.join(app.getPath('userData'), 'cfg.json');
-const load = () => { try { return JSON.parse(fs.readFileSync(cfgPath(), 'utf8')); } catch { return {}; } };
+const { load, save, guard } = require('./dados')(cfgPath);
 const fala = require('./fala')(() => load());
-const save = c => { try { fs.writeFileSync(cfgPath(), JSON.stringify(c)); } catch {} };
 // histórico de 30 dias da aba Restaurar. sec: rp opt hw bios clean games drivers apps utils
 const act = (sec, m, auto) => { const c = load(), lim = Date.now() - 30 * 864e5; c.acts = (c.acts || []).filter(x => x.t > lim).concat({ t: Date.now(), k: sec, m: String(m).slice(0, 160), ...(auto ? { a: 1 } : {}) }).slice(-600); save(c); };
 // 1.4.0: "Rede" e "Arquivos e extensões" viraram dois ajustes cada. Quem já usava continua podendo desfazer, agora em separado.
@@ -242,24 +241,25 @@ const wt = { // perfil padrão do Terminal do Windows. O arquivo aceita comentá
 for (const t of Extras({ ovOrig: () => game.originalOv(), nvSel: () => load().nvSel, mark: (k, v) => { const c = load(); c[k] = v; save(c); }, planTune, R, D, regGet, out, runx, regHas, plan: async () => game.originalPlan() || plan0(), svc: { cap: svcCapOf, res: svcRes }, ps, wt, mine: id => (load().applied || []).includes(id) })) { T.push(t); RISK[t.id] = { lv: t.lv, ask: t.ask, win: { pt: t.win }, lose: t.lose && { pt: t.lose }, undo: t.undo && { pt: t.undo } }; }
 for (const t of T) { const x = CAT.TXT[t.id]; if (x) [t.n, t.d, t.c] = x; t.hw = CAT.hwOf[t.id]; t.star = CAT.star.has(t.id) ? 1 : 0; t.old = !CAT.shown.has(t.id); }
 require('./entrada').wire(T, wt.ps, log);
-let sysCache;
-async function sys() {
-  if (sysCache) return sysCache;
+// uma leitura só: quem pedir enquanto ela roda espera a mesma. Leitura vazia não fica guardada
+let sysP = null; const sys = () => sysP || (sysP = readSys().then(s => { if (!s.os) sysP = null; return s; }, e => { sysP = null; throw e; }));
+async function readSys() {
   const r = await ps("$d=Get-CimInstance Win32_DiskDrive|select -First 1;$o=Get-CimInstance Win32_OperatingSystem;$cp=Get-CimInstance Win32_Processor|select -First 1;$v=0;Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11cd-bfc1-08002be10318}' -ErrorAction SilentlyContinue|ForEach-Object{$m=(Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).'HardwareInformation.qwMemorySize';if($m -is [byte[]]){$m=[BitConverter]::ToInt64($m,0)};if($m -gt $v){$v=$m}};$pd=Get-PhysicalDisk -ErrorAction SilentlyContinue|select -First 1;$dt=if($pd.BusType -eq 'NVMe'){'NVMe'}else{[string]$pd.MediaType};$dv=(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion').DisplayVersion;@{pcores=$cp.NumberOfCores;vram=[math]::Round($v/1GB);dtype=$dt;dver=$dv;gpus=@(Get-CimInstance Win32_VideoController|Select-Object Name);ch=@((Get-CimInstance Win32_SystemEnclosure).ChassisTypes);bat=@(Get-CimInstance Win32_Battery).Count;disk=$d.Model;size=[math]::Round($d.Size/1GB);os=$o.Caption;ver=$o.Version;rams=@(Get-CimInstance Win32_PhysicalMemory|Select-Object SMBIOSMemoryType,Speed,ConfiguredClockSpeed)}|ConvertTo-Json -Depth 3 -Compress");
   let j = {}; try { j = JSON.parse(r.out); } catch {}
   const rs = [].concat(j.rams || []), TY = { 24: 'DDR3', 26: 'DDR4', 29: 'LPDDR3', 30: 'LPDDR4', 34: 'DDR5', 35: 'LPDDR5' };
   const rated = Math.max(0, ...rs.map(x => x.Speed || 0)), run = Math.max(0, ...rs.map(x => x.ConfiguredClockSpeed || 0)) || rated;
   delete j.rams; const gl = [].concat(j.gpus || []).filter(g => g && g.Name && !/basic (display|render)|remote|virtual|parsec|mirror/i.test(g.Name)); j.gpus = gl; j.gpu = (gl.find(g => FPS.isD(g.Name)) || gl[0] || {}).Name || ''; // PC com vídeo no processador: a que importa é a dedicada
-  return (sysCache = { cpu: os.cpus()[0].model.trim(), cores: os.cpus().length, ram: (os.totalmem() / 2 ** 30).toFixed(1), memType: TY[(rs[0] || {}).SMBIOSMemoryType] || '', memMHz: run, memRated: rated, memMods: rs.length, ...j });
+  return { cpu: os.cpus()[0].model.trim(), cores: os.cpus().length, ram: (os.totalmem() / 2 ** 30).toFixed(1), memType: TY[(rs[0] || {}).SMBIOSMemoryType] || '', memMHz: run, memRated: rated, memMods: rs.length, ...j };
 }
 // HAGS: a resposta do Windows só muda ao reiniciar, então ela é lida uma vez. Só guarda se veio resposta
 const Hags = require('./hags'); let hagsP = null, hagsHad = false;
 const hagsCaps = () => hagsP || (hagsP = wt.ps(Hags.SCRIPT, 45000).then(r => Hags.parse(r.out), () => null).then(c => { if (!c) { hagsP = null; log('HAGS: o Windows não respondeu'); } return c; }));
 async function hags() { const v = await regGet(GD, 'HwSchMode'), c = await hagsCaps(); if (v !== null) hagsHad = true; return Hags.decide(v, c, hagsHad); }
-async function stateOf(t) {
+// val: valores do registro já lidos de uma vez (tela de Ajustes). Sem eles, lê um por um
+async function stateOf(t, val) {
   try {
     if (t.chkFn) return await t.chkFn();
-    if (t.chk) { for (const [k, v, e] of t.chk) if (String(await regGet(k, v)) !== String(e)) return false; return true; }
+    if (t.chk) { for (const [k, v, e] of t.chk) if (String(val ? val.get(k + '|' + v) : await regGet(k, v)) !== String(e)) return false; return true; }
   } catch {}
   return null;
 }
@@ -280,8 +280,10 @@ const game = Game({ load, save, log, io: {
   svcRunning: async n => /:\s*4\s+RUNNING/i.test(await out('sc', ['query', n])), svcStart: async n => (await runx(`net start ${n}`)).ok,
 } });
 const sendAll = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send(ch, d); };
-const gameTick = async () => { try { if (await game.tick()) sendAll('game:change', game.state()); if (novos6) novos6.tick(); await sleepWin(); } catch (e) { log('jogo aberto: ' + e.message); } };
-ipcMain.handle('game:get', () => game.state()); ipcMain.handle('game:set', (_e, p) => { game.set(p); gameTick(); return game.state(); });
+// sem jogo aberto, olha a cada 30 s. Com o relatório desligado, só olha se a janela está minimizada (para ela sair da memória durante o jogo)
+let gameAt = 0; const gameLook = () => { if (game.playing()) return true; if (!(game.state().conf.report || slept || (win && !win.isDestroyed() && win.isMinimized())) || Date.now() - gameAt < 28000) return false; gameAt = Date.now(); return true; };
+const gameTick = async () => { try { if (gameLook() && await game.tick()) sendAll('game:change', game.state()); if (novos6) novos6.tick(); await sleepWin(); } catch (e) { log('jogo aberto: ' + e.message); } };
+ipcMain.handle('game:get', () => game.state()); ipcMain.handle('game:set', (_e, p) => { game.set(p); gameAt = 0; gameTick(); return game.state(); });
 
 // ---------- Vídeo do CS2 (só desfazer) ----------
 // A 1.5.0 de teste mudava o vídeo do CS2. O recurso saiu, mas quem aplicou ainda consegue voltar ao que era, em Restaurar.
@@ -309,7 +311,9 @@ const restorePoint = (kind, force) => rpP || (rpP = (async () => {
 })().finally(() => { rpP = null; }));
 ipcMain.handle('tweaks:state', async () => {
   const ctx = { build: parseInt(os.release().split('.')[2]) || 0, ram: os.totalmem() / 2 ** 30 }, st = {}, cp = {};
-  await Promise.all(T.map(async t => { st[t.id] = await stateOf(t); try { cp[t.id] = t.compat ? await t.compat(ctx) : null; } catch { cp[t.id] = null; } }));
+  // os ajustes simples são lidos em uma consulta só, em vez de abrir um processo do Windows para cada valor
+  const all = T.filter(t => !t.chkFn && t.chk).flatMap(t => t.chk.map(([k, v]) => ({ k, v }))), many = readReg(all).then(l => l && new Map(l.map(x => [x.k + '|' + x.v, x.t ? String(x.d).trim() : null])), () => null);
+  await Promise.all(T.map(async t => { st[t.id] = await stateOf(t, t.chk && !t.chkFn ? await many : null); try { cp[t.id] = t.compat ? await t.compat(ctx) : null; } catch { cp[t.id] = null; } }));
   return { st, cp };
 });
 
@@ -317,7 +321,7 @@ ipcMain.handle('init', async () => ({
   brand: BRAND, discord: !!DISCORD, user: os.userInfo().username, ver: app.getVersion(),
   tweaks: T.map(({ id, n, d, c, star, admin, reboot, hw, old }) => ({ id, n, d, c, star, admin, reboot, hw, old, lv: RISK[id].lv, ask: RISK[id].ask })), risk: RISK,
   applied: (load().applied || []).filter(id => T.some(t => t.id === id)), lastClean: load().lastClean || null,
-  admin: await run('net session >nul 2>&1'), alwaysAdmin: !!load().alwaysAdmin, up: os.uptime(), sys: await sys(), miras: novos4.miras(),
+  admin: adminNow, alwaysAdmin: !!load().alwaysAdmin, up: os.uptime(), sys: await sys(), miras: novos4.miras(),
 }));
 // Uma mudança por vez. Dois pedidos quase juntos entram em fila, e o que já está ligado não é aplicado nem anotado de novo
 let twQ = Promise.resolve(); const twSeq = f => (twQ = twQ.then(f, f));
@@ -564,6 +568,11 @@ async function sleepWin() {
   const ok = await win.webContents.executeJavaScript('typeof canSleep==="function"&&canSleep()').catch(() => false); if (ok !== true || !win || win.isDestroyed() || !win.isMinimized()) return;
   slept = true; win.destroy();
 }
+// instaladores de atualização que já serviram (120 MB cada) e o registro de erros, que não pode crescer para sempre
+function tidy() {
+  try { for (const d of fs.readdirSync(os.tmpdir())) if (/^lb-upd-/.test(d)) { const p = path.join(os.tmpdir(), d); if (Date.now() - fs.statSync(p).mtimeMs > 6e5) fs.rmSync(p, { recursive: true, force: true }); } } catch {}
+  try { if (fs.statSync(logPath()).size > 512000) { const t = fs.readFileSync(logPath(), 'utf8'); fs.writeFileSync(logPath(), t.slice(t.indexOf('\n', t.length - 200000) + 1)); } } catch {}
+}
 // Reabre o programa como administrador (UAC). Se der certo, grava "sempre administrador" e fecha esta instancia.
 let adminNow = false;
 function doElevate() {
@@ -584,15 +593,16 @@ if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => createWindow());
   app.whenReady().then(async () => {
-    app.setAppUserModelId('com.luquinhas.boost'); migrate();
+    app.setAppUserModelId('com.luquinhas.boost'); guard(); migrate();
     lowPriority(); setTimeout(lowPriority, 6000);
     adminNow = await run('net session >nul 2>&1');
     // depois da 1a vez que o usuario pediu administrador, abre sempre como administrador
     if (!adminNow && load().alwaysAdmin && !process.argv.includes('--hidden') && await doElevate()) return; // escondido no logon: sem janela de UAC
+    if (!process.argv.includes('--hidden')) sys().catch(() => {}); setTimeout(tidy, 60000); // já vai lendo as peças enquanto a janela abre
     planUpgrade().catch(() => {}).then(fxUpgrade).catch(() => {}).then(nvUpgrade).catch(() => {}).then(() => gbar.sync()).catch(() => {}); // só depois de saber se há permissão de administrador
-    mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), energy: async pw => { const p = FPS.profile(await sys()); return p.power !== 'pmode' ? null : { ok: Energia.fine(String(pw), await regGet(Energia.KEY, Energia.VAL), p.kind) }; }, hags: async () => { const s = await hags(); return { ...s, text: Hags.text(s) }; }, isAdmin: () => adminNow });
-    novos = require('./novos')({ fala, game, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => !!game.playing(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysCache = null; }, ver: app.getVersion(), logPath, T });
-    novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, playing: () => game.playing(), isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'Luquinhas Boost', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
+    mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), energy: async pw => { const p = FPS.profile(await sys()); return p.power !== 'pmode' ? null : { ok: Energia.fine(String(pw), await regGet(Energia.KEY, Energia.VAL), p.kind) }; }, hags: async () => { const s = await hags(); return { ...s, text: Hags.text(s) }; }, isAdmin: () => adminNow, gameRunning: () => game.running() });
+    novos = require('./novos')({ fala, game, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => game.running(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysP = null; }, ver: app.getVersion(), logPath, T });
+    novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, playing: () => game.running(), isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'Luquinhas Boost', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
     novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start(); require('./novos5')({ psx: wt.ps, out, regGet, sys, plan: plan0, steamPath, load, log });
     novos6 = require('./novos6')({ T, fala, psx: wt.ps, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver: app.getVersion(), logPath, plan: activePlan, monitors: () => novos4.monitors(), isAdmin: () => adminNow, win: () => win, showWindow: createWindow, send: sendAll }); novos6.start();
     // aba Mouse: a janela só enxerga aparelhos das marcas que a biblioteca conhece, e só a página do próprio programa

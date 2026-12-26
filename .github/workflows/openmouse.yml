@@ -1,0 +1,48 @@
+name: OpenMouse novo
+# Toda segunda-feira procura uma versão nova do OpenMouse (a aba Mouse). Se houver, gera a aba, roda os testes, deixa tudo pronto no ramo
+# "openmouse-novo" e abre um aviso em Issues. Não publica nada: a versão nova só chega aos usuários depois de testada e lançada.
+on:
+  schedule: [{ cron: '23 11 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: openmouse, cancel-in-progress: false }
+jobs:
+  gerar: # roda código de fora, então aqui não há permissão para escrever no projeto
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs: { mudou: '${{ steps.x.outputs.mudou }}' }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+      - id: x
+        run: |
+          mkdir -p "$RUNNER_TEMP/r"; node terceiros/openmouse/atualizar.mjs "$RUNNER_TEMP/r/relatorio.json"
+          M=$(node -p "require('$RUNNER_TEMP/r/relatorio.json').mudou"); echo "mudou=$M" >> "$GITHUB_OUTPUT"; if [ "$M" != true ]; then exit 0; fi
+          if npm test > "$RUNNER_TEMP/r/testes.txt" 2>&1; then echo ok > "$RUNNER_TEMP/r/resultado.txt"; else echo falhou > "$RUNNER_TEMP/r/resultado.txt"; fi
+          git add -A; git diff --cached --binary > "$RUNNER_TEMP/r/mudanca.patch"
+      - if: steps.x.outputs.mudou == 'true'
+        uses: actions/upload-artifact@v4
+        with: { name: openmouse, path: '${{ runner.temp }}/r' }
+  avisar: # só guarda o resultado e avisa, sem executar nada do que veio de fora
+    needs: gerar
+    if: needs.gerar.outputs.mudou == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, issues: write }
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { name: openmouse, path: '${{ runner.temp }}/r' }
+      - run: |
+          N=$(node -p "const n=require('$RUNNER_TEMP/r/relatorio.json').novo;if(!/^[0-9a-f]{40}$/.test(n))throw 1;n")
+          if gh issue list --state all --limit 100 --json body --jq '.[].body' | grep -q "$N"; then echo "já avisado"; exit 0; fi
+          node terceiros/openmouse/aviso.mjs "$RUNNER_TEMP/r" "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/aviso.md"
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout -q -b openmouse-novo; git apply --index --binary "$RUNNER_TEMP/r/mudanca.patch"
+          if ! git diff --cached --quiet -- .github; then echo "a mudança não pode mexer nas rotinas do GitHub"; exit 1; fi
+          git commit -qm "OpenMouse ${N:0:7}"; git push -qf origin openmouse-novo
+          gh issue create --title "O OpenMouse tem versão nova (${N:0:7})" --body-file "$RUNNER_TEMP/aviso.md"
