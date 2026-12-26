@@ -40,7 +40,7 @@ const ponTag = () => { const l = lvlSet(), k = l.filter(t => S.applied.has(t.id)
 PG.opt = () => {
   const cnt = c => c === 'Todos' ? CAT.optIds.length : CAT.optIds.filter(i => CAT.TXT[i][2].includes(c)).length; if (!CATG.includes(S.cat)) S.cat = 'Todos';
   return head('bolt', 'Ajustes', 'Mude o comportamento do Windows, um ajuste por vez ou em grupo')
-    + heroB('MAIS FPS NOS JOGOS', 'Só o que dá FPS de verdade', 'O programa olha o seu processador, a sua placa e a sua memória e escolhe o que rende neste PC. Aparência, privacidade e o resto continuam na lista abaixo.', pcTags() + `<span id="pon">${ponTag()}</span>`, `<button class="btn" id="rec">${ico('bolt')}Ver e ativar</button><button class="obtn" id="allp">Ver todos os presets</button>`, 'bolt')
+    + heroB('MAIS FPS NOS JOGOS', 'O que pode ajudar no FPS', 'O programa olha o seu processador, a sua placa e a sua memória e escolhe o que rende neste PC. Aparência, privacidade e o resto continuam na lista abaixo.', pcTags() + `<span id="pon">${ponTag()}</span>`, `<button class="btn" id="rec">${ico('bolt')}Ver e ativar</button><button class="obtn" id="allp">Ver todos os presets</button>`, 'bolt')
     + `<div class="opbar b2 st"><b class="obt">Todos os Ajustes</b>${dd('cat', S.cat, CATG.map(c => [c, c, cnt(c)]))}<label class="osr">${ico('search')}<input id="q" placeholder="Buscar: nvidia, ping, mouse, energia..." value="${esc(S.q || '')}"></label><span class="obc" id="obc"></span></div><div id="grid"></div>`;
 };
 FN.cat = v => { S.cat = v; grid(); };

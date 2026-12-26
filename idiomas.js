@@ -2109,7 +2109,7 @@ const IDIOMAS = {
   "Ryzen de dois chips": ["Dual-chip Ryzen","Ryzen de dos chips"],
   "Intel com dois tipos de núcleo": ["Intel with two core types","Intel con dos tipos de núcleo"],
   "MAIS FPS NOS JOGOS": ["MORE FPS IN GAMES","MÁS FPS EN LOS JUEGOS"],
-  "Só o que dá FPS de verdade": ["Only what really adds FPS","Solo lo que da FPS de verdad"],
+  "O que pode ajudar no FPS": ["What can help your FPS","Lo que puede ayudar a tus FPS"],
   "O programa olha o seu processador, a sua placa e a sua memória e escolhe o que rende neste PC. Aparência, privacidade e o resto continuam na lista abaixo.": ["The app looks at your processor, graphics card and memory and picks what pays off on this PC. Appearance, privacy and everything else are still in the list below.","El programa mira tu procesador, tu tarjeta y tu memoria y elige lo que rinde en este PC. Apariencia, privacidad y el resto siguen en la lista de abajo."],
   "Abrir a aba Modo Jogo": ["Open the Game Mode tab","Abrir la pestaña Modo Juego"],
   "Ver o guia completo": ["See the full guide","Ver la guía completa"],
