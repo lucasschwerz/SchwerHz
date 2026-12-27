@@ -6,7 +6,7 @@
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mtop{margin-top:12px}
 
 /* menu: cabe nas 12 abas */
-aside{padding-top:22px;padding-bottom:12px}.logo{margin-bottom:6px}.lgm{width:76px;height:76px}#nav{gap:2px}#nav{overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;padding-right:2px}#nav::-webkit-scrollbar{width:0}
+aside{padding-top:22px;padding-bottom:12px}.logo{margin-bottom:0;padding:4px 0 4px 10px}.lgm{width:40px;height:40px;flex:none}#nav{gap:2px}#nav{overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;padding-right:2px}#nav::-webkit-scrollbar{width:0}
 #nav .nv{padding:8px 12px;flex:none}#nav .nbot{margin-top:auto;padding-top:8px;flex:none}#nav .ng{margin:0;padding:11px 12px 4px;flex:none}.nd{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:none;margin-left:auto}
 
 /* Início */
@@ -57,8 +57,8 @@ html[data-mode=light] .tg2.g{color:#047857}html[data-mode=light] .tg2.y{color:#9
 .ramg{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;padding:20px}.ramg .rgc{width:150px;height:150px;margin:auto}.ramg .rgc b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 28px/1.1 ui-monospace,Consolas,monospace}.ramg .rgc b small{font:400 12px Inter,'Segoe UI',sans-serif;color:var(--mu);margin-top:5px;white-space:nowrap}
 @media(max-width:1120px){.opbar{flex-wrap:wrap}.opbar .osr{flex:1 1 100%}.opbar .osp{display:none}.opbar .chips{flex-wrap:wrap}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.hwt{gap:7px}.hwb{padding:14px 2px 12px;font-size:11.5px}.hwi1{grid-template-columns:1fr}.st2{border-left:0;padding-left:0;grid-template-columns:repeat(3,1fr)}}
 
-@media(max-height:970px){.lgm{width:64px;height:64px}#nav{gap:1px}}
-@media(max-height:785px){.lgm{width:52px;height:52px}.logo{margin-bottom:0}aside{padding-top:12px;padding-bottom:8px}#nav .nbot{padding-top:4px}}
+@media(max-height:970px){#nav{gap:1px}}
+@media(max-height:785px){.logo{padding-top:2px}aside{padding-top:12px;padding-bottom:8px}#nav .nbot{padding-top:4px}}
 
 /* ===== abas da 1.4.0 ===== */
 /* faixa da janela: o conteúdo e a barra de rolagem começam abaixo dos botões de fechar */
@@ -150,7 +150,7 @@ html[data-mode=light] .ico[data-ic=gclub]{background:#15121b}
 @media(max-width:1120px){.gpg{grid-template-columns:1fr}.gmb{flex-wrap:wrap}}
 .bhero.gph{justify-content:flex-start}.gph .bhx{max-width:640px}.thc #thx{width:104px;min-width:0;flex:none}
 /* cor neutra (branco, prata): o botão das chaves e o raio da logo precisam contrastar */
-html.mono .sw.on::after,html.mono .sw.on::before{background:var(--onac)}html.mono:not([data-mode=light]) .lgL path{stroke:#85858f}html.mono:not([data-mode=light]) .spL path{stroke:#85858f}
+html.mono .sw.on::after,html.mono .sw.on::before{background:var(--onac)}html.mono:not([data-mode=light]) .lgL path{stroke:#85858f}html.mono:not([data-mode=light]) .wmS,html.mono:not([data-mode=light]) .nS path{fill:#85858f}html.mono:not([data-mode=light]) .spL path{stroke:#85858f}
 /* ===== 1.4.4 ===== */
 .c4{--nc:#f87171}.nvn{padding:12px 0 16px;border-top:1px solid var(--line)}
 /* anel e medidor da tela inicial: o brilho passa da borda do desenho sem ser cortado */
@@ -176,7 +176,7 @@ html.mono .sw.on::after,html.mono .sw.on::before{background:var(--onac)}html.mon
 .duo:has([data-ic=logo_vanguard]){width:128px}.vtl img{width:26px;height:26px;object-fit:contain}.vgl img{width:24px;height:24px;object-fit:contain}.vtop{margin-bottom:0}.vtop .pn{display:flex;flex-direction:column}.vtop .acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:6px}.vtop .acts .btn{margin:0}.vch{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
 .mbx+.g2{margin-top:12px}.vsn{display:flex;align-items:flex-end;gap:14px;margin:18px 0 14px}.vsn label{flex:1;min-width:0}.vsn small{display:block;color:var(--mu);font-size:12.5px;margin-bottom:7px}.vsn .inp{width:100%;font-size:18px;font-weight:700;padding:12px 14px}.vsn>span{padding-bottom:13px;color:var(--ac)}.vsn svg{width:20px;height:20px;display:block}.vnt{padding-bottom:16px}
 .vsg{max-width:460px;margin:0 0 14px}.vqs{margin:16px 0 6px;width:100%}.vcd{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.vcd:first-child{border-top:0}.vcd b{font-size:13.5px}.vcd small{display:block;color:var(--mu);font-size:12.5px;line-height:1.5;margin-top:2px}.vcc{display:flex;flex-wrap:wrap;gap:5px}.vcc code{font:600 11.5px/1 ui-monospace,Consolas,monospace;padding:5px 7px;border-radius:6px;background:var(--alt);color:var(--tx)}
-@media(max-height:714px){.lgm{width:44px;height:44px}aside{padding-top:8px}#nav{gap:0}#nav .nv{font-size:13px}}
+@media(max-height:714px){.lgm{width:36px;height:36px}.wm{width:118px}aside{padding-top:8px}#nav{gap:0}#nav .nv{font-size:13px}}
 .vsb{font-weight:600}.vsb.g{color:#34d399}.vsb.y{color:#e8a30b}html[data-mode=light] .vsb.g{color:#047857}html[data-mode=light] .vsb.y{color:#92600a}
 /* 1.4.6: opções de inicialização do CS2 */
 .lob .cs2h{gap:12px;margin-bottom:8px}.lob .mct{margin-left:auto}.lob .cs2h .btn{margin:0}.loh{margin:18px 0 9px;font-size:13px;font-weight:600;color:var(--mu)}

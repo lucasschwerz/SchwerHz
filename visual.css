@@ -122,3 +122,4 @@ html.acr .rsel.r{background:#ffd7d4!important;padding:0 8px;color:#7d0d10;font-w
 html.acr .tw.on .state{color:var(--tx)}
 html.acr .btn.red{background:none;color:#ffb4ae;box-shadow:inset 0 0 0 1.5px #f87171}html.acr .btn.red:hover{background:rgba(248,113,113,.14)}html.acr[data-mode=light] .btn.red{color:#8f1015;box-shadow:inset 0 0 0 1.5px #b3141a}
 html.acr .tip>svg{color:var(--mu)}
+.amco{gap:6px}.amco button,.amcc{width:26px;height:26px}
