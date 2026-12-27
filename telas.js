@@ -22,7 +22,8 @@ renderNav = function () {
 };
 
 // ---------- nota da análise: 60% itens lidos do PC, 40% ajustes sem perda ----------
-const GOOD = new Set(['xmp', 'channels', 'rebar', 'gamemode', 'power', 'secureboot', 'stability', 'hags']);
+// o HAGS fica de fora: em um PC ajuda, em outro tira FPS, então desligado não é defeito
+const GOOD = new Set(['xmp', 'channels', 'rebar', 'gamemode', 'power', 'secureboot', 'stability']);
 function score() {
   const r = S.hres; if (!r) return null; const k = r.items.filter(x => GOOD.has(x.id) && x.state !== 'unknown'), ok = k.filter(x => x.state === 'on').length;
   return { n: Math.round((k.length ? ok / k.length : 1) * 60 + lvl() * .4), ok, tot: k.length };

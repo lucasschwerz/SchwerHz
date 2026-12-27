@@ -6,7 +6,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 
 - **Início:** guia de 3 passos para quem está começando, atalhos para otimizar, limpar e analisar o PC e uso ao vivo das peças.
 - **Análise do PC:** só lê. Olha Windows, hardware, BIOS e o que rouba FPS, dá uma nota e mostra uma lista do que mais pesa para o que menos pesa. O botão **Copiar relatório** monta um texto sem dados pessoais para pedir ajuda.
-- **CS2:** opções de inicialização explicadas, cada uma com a sua chave, 100 miras de jogadores profissionais desenhadas em escala, com favoritas e botão de copiar, e duas configs editáveis. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
+- **CS2:** opções de inicialização explicadas, cada uma com a sua chave, 100 miras de jogadores profissionais desenhadas em escala, com favoritas e botão de copiar, duas configs editáveis e o que a FACEIT e a Gamers Club pedem no seu PC. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
 - **VALORANT:** 84 miras de jogadores de time para copiar, conversor de sensibilidade do CS2, dicas e o que o Vanguard pede no seu PC.
 - **Sensibilidade:** converte a sensibilidade do mouse entre 76 jogos, com DPI diferente se precisar, e mostra quantos centímetros a mão anda para dar uma volta.
 - **Mouse:** todos os ajustes do [OpenMouse](https://github.com/OpenMouse-Project/openmouse) dentro do programa, sem o programa da marca: DPI, polling rate, LOD, filtros, sensor, botões, luzes, macros e perfis, conforme o que o seu modelo aceita. Funciona com fio e sem fio. Nada vai para o mouse até você aplicar, e dá para voltar ao original. Modelos que ninguém confirmou ainda aparecem como experimentais.

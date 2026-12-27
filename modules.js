@@ -1,4 +1,5 @@
 // modules.js - limpeza automática + bandeja, central de apps, drivers, análise de hardware e atualizador
+const { semPbo } = require('./bios');
 const { app, ipcMain, shell, Tray, Menu, nativeImage, Notification, dialog } = require('electron');
 const path = require('path'), fs = require('fs'), os = require('os'), https = require('https'), crypto = require('crypto');
 const { spawn, execFile } = require('child_process');
@@ -109,7 +110,7 @@ module.exports = function (X) {
   // Tudo vai para um cache em disco e é pré-carregado quando o programa abre, então a
   // Central de aplicativos mostra os ícones na hora (a busca na internet só acontece 1 vez).
   const ICON_WEB = { game_cs2: 'https://www.counter-strike.net', game_valorant: 'https://playvalorant.com', vcredist: 'https://www.microsoft.com', directx: 'https://www.microsoft.com', riot: 'https://www.riotgames.com'};
-  const ICON_OWN = { logo_faceit: 'logo_faceit', logo_gclub: 'logo_gclub', logo_vanguard: 'logo_vanguard', faceit: 'logo_faceit', gclub: 'logo_gclub' }; // logos que vêm com o programa
+  const ICON_OWN = { logo_faceit: 'logo_faceit', logo_gclub: 'logo_gclub', logo_vanguard: 'logo_vanguard', game_cs2: 'logo_cs2', faceit: 'logo_faceit', gclub: 'logo_gclub' }; // logos que vêm com o programa
   const iconDir = () => path.join(app.getPath('userData'), 'icons');
   const sniff = b => b.length > 8 && (b[0] === 0 && b[1] === 0 && b[2] === 1 && b[3] === 0 ? 'image/x-icon' : b.slice(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ? 'image/png' : b[0] === 0xFF && b[1] === 0xD8 ? 'image/jpeg' : b.slice(0, 4).toString() === 'RIFF' ? 'image/webp' : /^\s*(<\?xml|<svg)/.test(b.slice(0, 64).toString()) ? 'image/svg+xml' : null);
   const site = h => h.split('.').slice(-2).join('.');
@@ -268,7 +269,7 @@ module.exports = function (X) {
     else add('xmp', `Perfil de memória (${prof})`, 'on', 'estimate', `Memória ${type} rodando a ${run} MHz (nominal do pente: ${rated} MHz).${vtxt}`, 'Parece usar a velocidade nominal. Só a BIOS confirma com certeza.');
     if (mods.length === 1) add('channels', 'Canais da memória', 'off', 'estimate', `Só 1 pente detectado (${gb} GB).`, 'Com 2 pentes iguais o PC usa canal duplo, que costuma render mais FPS.');
     else if (mods.length > 1) add('channels', 'Canais da memória', 'on', 'estimate', `${mods.length} pentes detectados (${gb} GB no total).`, 'Para valer o canal duplo, os pentes precisam estar nos slots certos (normalmente A2 e B2). O Windows não informa isso.');
-    if (amd && /ryzen/i.test(cpu.Name || '')) add('pbo', 'AMD PBO / Curve Optimizer', 'unknown', 'bios', `CPU: ${cpu.Name}. O Windows não informa se o PBO está ligado.`, 'Fica na BIOS ou no Ryzen Master. Aumenta clocks com mais calor e consumo; só use com boa refrigeração e teste a estabilidade.');
+    if (amd && /ryzen/i.test(cpu.Name || '') && !semPbo(cpu.Name)) add('pbo', 'AMD PBO / Curve Optimizer', 'unknown', 'bios', `CPU: ${cpu.Name}. O Windows não informa se o PBO está ligado.`, 'Fica na BIOS ou no Ryzen Master. Aumenta clocks com mais calor e consumo; só use com boa refrigeração e teste a estabilidade.');
     else if (intel) add('turbo', 'Intel Turbo Boost', 'unknown', 'bios', `CPU: ${cpu.Name || 'Intel'}. O estado do Turbo na BIOS não é informado pelo Windows.`, 'Veja o clock real sob carga no Gerenciador de Tarefas. Se estiver preso no clock base, confira a BIOS e o plano de energia.');
     add('memtrain', 'Treinamento de memória / Memory Context Restore', 'unknown', 'bios', 'Isso é uma opção da BIOS; o Windows não consegue ler.', amd ? 'Em placas AM5, "Memory Context Restore" acelera o boot, mas pode esconder instabilidade ao testar overclock de memória.' : 'Varia por placa-mãe (ex.: "Memory Fast Boot"). Pode acelerar o boot e atrapalhar testes de memória.');
 

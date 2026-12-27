@@ -592,9 +592,7 @@ IC.okc = 'M5 12.5l4.5 4.5L19 7.5'; IC.unk = 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-
 .ht.on .hts{color:var(--ok)}.ht.on .hti{background:rgba(52,211,153,.14);color:var(--ok)}
 .ht.off .hts{color:#d99a06}.ht.off .hti{background:rgba(251,191,36,.14);color:#d99a06}
 .ht.unknown .hti{background:var(--alt);color:var(--mu)}
-.ht .htd{display:none;grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
-.ht .htd p{margin:0;font-size:12px;line-height:1.5}.ht .htd small{display:block;margin-top:4px;color:var(--mu);font-size:11.5px;line-height:1.45}
-.ht.open{grid-column:span 2}.ht.open .htd{display:block}.ht.open b{white-space:normal}
+
 .hft{margin:14px 2px 0;color:var(--mu);font-size:12px}
 /* ---- Limpeza: botão e menu de automação ---- */
 .arbtn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;border-color:rgba(var(--acrgb),.35)}
@@ -668,7 +666,11 @@ document.addEventListener('click', async e => {
   }
   if (c('#arsave')) { const pay = { freq: AUP.freq, items: [...AUP.items], binAuth: AUP.bin }; auClose(); try { await setAuto(pay); toast('Automação salva.'); } catch { toast('Não foi possível salvar.', 'err'); } return; }
 });
-document.addEventListener('click', e => { const t = e.target.closest('[data-hx]'); if (t) t.classList.toggle('open'); });
+// abre os detalhes em uma faixa logo abaixo da linha do cartão. Os cartões não mudam de tamanho nem de lugar, e só um fica aberto
+const htFecha = g => { g.querySelectorAll('.htx').forEach(x => x.remove()); g.querySelectorAll('.ht.open').forEach(x => { x.classList.remove('open'); x.setAttribute('aria-expanded', false); }); };
+const htAbre = t => { const g = t.parentNode, l = [...g.querySelectorAll('.ht')], y = t.offsetTop, f = l.filter(x => x.offsetTop === y), d = t.querySelector('.htd'), e = document.createElement('div'); if (!d) return; e.className = 'htx'; e.innerHTML = `<i style="left:${t.offsetLeft - f[0].offsetLeft + 26}px"></i><div>${d.innerHTML}</div>`; f[f.length - 1].after(e); t.classList.add('open'); t.setAttribute('aria-expanded', true); };
+document.addEventListener('click', e => { const t = e.target.closest('[data-hx]'); if (!t) return; const on = t.classList.contains('open'); htFecha(t.parentNode); if (!on) htAbre(t); });
+addEventListener('resize', () => document.querySelectorAll('.ht.open').forEach(t => { htFecha(t.parentNode); htAbre(t); }));
 { const _go1 = go; go = function (p) { auClose(); return _go1(p); }; }
 
 // ---------- ajustes visuais: Limpeza (ilustração), rodapé, CS2 ----------

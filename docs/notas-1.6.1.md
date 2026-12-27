@@ -7,6 +7,8 @@
 - **Campo de visão** de CS2, VALORANT, Apex ou Overwatch 2, separado da sensibilidade.
 - **Miras dos pros** dentro da aba, com busca e favoritas. A sua mira própria continua.
 - **Miras desenhadas certas:** nenhum traço sai mais grosso ou fora do centro, e as prévias mostram o tamanho real.
+- **Aba CS2 em quatro seções,** com o verificador da FACEIT e da Gamers Club.
+- **Análise do PC:** detalhes sem bagunçar a tela, nota sem o HAGS e nada de PBO nos Ryzen 5000 X3D.
 - **VALORANT:** o botão de abrir o jogo só aparece quando ele foi encontrado no PC.
 
 Seus recordes e escolhas da 1.6.0 continuam.

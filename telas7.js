@@ -39,7 +39,7 @@ PG.games = () => {
 };
 
 // ---------- ladrões de FPS ----------
-const TX = a => a ? esc(tf(...a)) : '', FXT = { tw: 'Resolver' };
+const TX = a => a ? esc(tf(a[0], ...a.slice(1).map(p => typeof p === 'string' ? p.split(', ').map(x => tr(x)).join(', ') : p))) : '', FXT = { tw: 'Resolver' };
 const thief = i => `<div class="vf ${i.lv === 'ok' ? 'ok' : i.lv === 'ask' ? 'ask' : 'bad'} lv-${i.lv} st"><span>${ico(i.lv === 'ok' ? 'check' : i.lv === 'ask' ? 'eye2' : 'warn')}</span><b>${TX(i.t)}</b>${i.fix ? `<button class="btn sm ${i.lv === 'bad' ? '' : 'alt'}" data-tfx="${i.id}">${i.fix.t || FXT[i.fix.k]}</button>` : '<span></span>'}${i.d || i.how ? `<small>${TX(i.d)}${i.how ? ` <span class="pt">${TX(i.how)}</span>` : ''}</small>` : ''}</div>`;
 async function detGo() {
   if (S.detB) return; S.detB = 1; if (S.gv === 'det') redraw('games');

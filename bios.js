@@ -24,7 +24,7 @@ const GUIDE = { // só: 'amd' ou 'intel' quando não vale para os dois
   tpm: { ic: 'shield', t: 'TPM 2.0', gain: 'Pedido por anti-cheats e pelo Windows 11', why: 'Guarda a identidade de segurança do PC. No AMD chama fTPM; no Intel, PTT.', do: 'Ligue o fTPM ou o PTT.', risk: 'tenha a chave do BitLocker, se usar. Trocar de TPM pode pedir a chave ao ligar.' },
   uefi: { ic: 'chip', t: 'Modo UEFI (CSM desligado)', gain: 'Necessário para Secure Boot e Resizable BAR', why: 'O CSM existe para sistemas antigos e impede as outras duas opções.', do: 'Desligue o CSM.', risk: 'se o disco do Windows for MBR, o PC não inicia até converter para GPT. Peça ajuda se tiver dúvida.' },
   virt: { ic: 'chip', t: 'Virtualização', gain: 'Pedida por parte dos anti-cheats', why: 'O VBS, a Integridade da Memória e emuladores de Android dependem dela. Não reduz o FPS sozinha.', do: 'Ligue a opção (SVM Mode no AMD, VT-x no Intel).', risk: 'nenhum cuidado especial.' },
-  pbo: { only: 'amd', ic: 'bolt', t: 'PBO e Curve Optimizer', gain: 'Mais clock ou menos calor', why: 'Deixa o Ryzen usar mais do limite dele. O Curve Optimizer reduz a tensão e pode baixar a temperatura.', do: 'Ligue o PBO. No Curve Optimizer, comece com -10 em todos os núcleos e teste por alguns dias.', risk: 'valor alto demais causa travadas e tela azul. A AMD trata o PBO como overclock, e isso pode afetar a garantia. Parte dos Ryzen X3D limita essas opções.' },
+  pbo: { only: 'amd', ic: 'bolt', t: 'PBO e Curve Optimizer', gain: 'Mais clock ou menos calor', why: 'Deixa o Ryzen usar mais do limite dele. O Curve Optimizer reduz a tensão e pode baixar a temperatura.', do: 'Ligue o PBO. No Curve Optimizer, comece com -10 em todos os núcleos e teste por alguns dias.', risk: 'valor alto demais causa travadas e tela azul. A AMD trata o PBO como overclock, e isso pode afetar a garantia.' },
   mcr: { only: 'amd', ic: 'ram', t: 'Memory Context Restore', gain: 'O PC liga mais rápido', why: 'Guarda o resultado do teste de memória em vez de refazer sempre. Comum em placas AM5; em AM4 costuma nem aparecer.', do: 'Ligue a opção, se existir.', risk: 'se aparecer tela azul depois, desligue.' },
   fastboot: { ic: 'play', t: 'Fast Boot da BIOS', gain: 'Economiza poucos segundos', why: 'Pula testes ao ligar. Não muda nada nos jogos.', do: 'Desligado é mais seguro se você costuma entrar na BIOS.', risk: 'ligado, pode ser difícil entrar na BIOS pelo teclado.' },
   erp: { ic: 'batt', t: 'ErP / Deep Sleep', gain: 'Corta energia com o PC desligado', why: 'Apaga luzes e portas USB com o PC desligado. Não muda desempenho.', do: 'Ligue se quiser que as luzes apaguem ao desligar.', risk: 'carregar celular com o PC desligado e ligar pela rede deixam de funcionar.' },
@@ -32,6 +32,8 @@ const GUIDE = { // só: 'amd' ou 'intel' quando não vale para os dois
 };
 const maker = s => /asus/i.test(s) ? 'asus' : /micro-?star|\bmsi\b/i.test(s) ? 'msi' : /gigabyte/i.test(s) ? 'gigabyte' : /asrock/i.test(s) ? 'asrock' : null;
 // modo da BIOS: 1 = antigo (Legacy), 2 = UEFI. Secure Boot ligado só existe em UEFI
+// o que o modelo do processador já responde. Ryzen 5000 com X3D (5500, 5600, 5700 e 5800) sai de fábrica com overclock e PBO travados; do 7000 em diante os X3D aceitam PBO e Curve Optimizer
+const semPbo = cpu => /\b5\d00X3D\b/i.test(String(cpu || ''));
 function check(r) {
   r = r || {}; const mk = maker(r.boardMaker || ''), cpu = /amd/i.test(r.cpuMaker || '') ? 'amd' : /intel/i.test(r.cpuMaker || '') ? 'intel' : null;
   const at = k => { const p = PATHS[k]; if (!p || !mk) return ''; return p.amd ? (cpu ? p[cpu][mk] : '') : p[mk]; }, tri = v => v === true ? 'ok' : v === false ? 'bad' : 'unknown';
@@ -47,7 +49,7 @@ function check(r) {
   ];
   const all = items.filter(i => i.need === 'all'), part = items.filter(i => i.need === 'part');
   const verdict = all.some(i => i.state === 'bad') ? 'no' : all.some(i => i.state === 'unknown') ? 'unknown' : part.every(i => i.state === 'ok') ? 'full' : 'base';
-  const guide = {}; for (const [id, g] of Object.entries(GUIDE)) if (!g.only || !cpu || g.only === cpu) guide[id] = { id, ...g, at: at(id) };
+  const guide = {}; for (const [id, g] of Object.entries(GUIDE)) if ((!g.only || !cpu || g.only === cpu) && !(id === 'pbo' && semPbo(r.cpu))) guide[id] = { id, ...g, at: at(id) };
   return { items, verdict, maker: mk, guide, van: van(r, items) };
 }
 // Vanguard (VALORANT). Fonte: suporte da Riot, lido em dezembro de 2026. No Windows 11, TPM 2.0 e Secure Boot valem para todos; o resto ele pede de algumas contas.
@@ -85,4 +87,4 @@ const VAN = [
   [['152'], 'Banimento por hardware', 'Nenhum ajuste no PC remove. Só o suporte da Riot pode responder.', 'performance/error-van-152'],
 ].map(([c, t, f, u]) => ({ c, t, f, u }));
 const SCRIPT = "$ErrorActionPreference='SilentlyContinue';[Console]::OutputEncoding=[Text.Encoding]::UTF8;$b=Get-CimInstance Win32_BaseBoard;$f=Get-CimInstance Win32_BIOS;$c=Get-CimInstance Win32_Processor|Select-Object -First 1;$s=Get-CimInstance Win32_ComputerSystem;$t=Get-CimInstance -Namespace root/cimv2/security/microsofttpm -ClassName Win32_Tpm;$g=Get-CimInstance -Namespace root/Microsoft/Windows/DeviceGuard -ClassName Win32_DeviceGuard;$p=0;try{$u=[uint32]0;$k=Add-Type -PassThru -Namespace LB -Name FW -MemberDefinition '[DllImport(\"kernel32.dll\")]public static extern bool GetFirmwareType(out uint t);';if($k::GetFirmwareType([ref]$u)){$p=[int]$u}}catch{};if($p -ne 1 -and $p -ne 2){$p=@{'UEFI'=2;'Legacy'=1}[[string]$env:firmware_type]};$sb=(Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\State').UEFISecureBootEnabled;$v=$null;if($s.HypervisorPresent){$v=$true}elseif($c){$v=[bool]$c.VirtualizationFirmwareEnabled};$dt='';if($f.ReleaseDate){$dt=$f.ReleaseDate.ToString('yyyy-MM-dd')};$io=$null;$vs=$null;$hv=$null;if($g){$io=[bool]($g.AvailableSecurityProperties -contains 3);$vs=[int]$g.VirtualizationBasedSecurityStatus;$hv=[bool]($g.SecurityServicesRunning -contains 2)};$tv=$null;$to=$null;if($t){$tv=[string]$t.SpecVersion;$to=[bool]$t.IsEnabled_InitialValue};@{boardMaker=$b.Manufacturer;board=$b.Product;bios=$f.SMBIOSBIOSVersion;biosDate=$dt;cpuMaker=$c.Manufacturer;cpu=$c.Name;fw=$p;sb=$sb;virt=$v;iommu=$io;vbs=$vs;hvci=$hv;tpm=$tv;tpmOn=$to}|ConvertTo-Json -Compress";
-module.exports = { check, maker, SCRIPT, VAN };
+module.exports = { semPbo, check, maker, SCRIPT, VAN };
