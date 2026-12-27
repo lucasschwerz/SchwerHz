@@ -61,6 +61,12 @@ jobs:
           timeout -k 5 540 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" "$(cygpath -w "$PWD/../v133")" > out/janela-antiga.txt 2>&1 < /dev/null || echo "antiga saiu com $?" >> out/janela-antiga.txt
           timeout -k 5 1200 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" > out/janela.txt 2>&1 < /dev/null; echo "nova saiu com $?" >> out/janela.txt
           cat out/nova.txt; ! grep -q ^FAIL out/antiga.txt out/nova.txt && grep -q '^PASS desfazer tudo' out/nova.txt
+      - name: Treino de mira com o mouse do Windows
+        timeout-minutes: 12
+        run: |
+          set +e; W=$(cygpath -w "$PWD"); D=$(cygpath -w "$RUNNER_TEMP/dados-mira"); E=node_modules/electron/dist/electron.exe
+          for m in pacote livre monitor; do timeout -k 5 240 $E test/mira-win.js "$D" "$W\\out" $m > "out/janela-mira-$m.txt" 2>&1 < /dev/null; echo "saiu com $?" >> "out/janela-mira-$m.txt"; done
+          cat out/mira.txt; ! grep -q ^FAIL out/mira.txt && [ "$(grep -c '^fim .* 0$' out/mira.txt)" = 3 ]
       - name: Guardar o resultado do teste
         if: always() && startsWith(github.ref, 'refs/heads/lancamento-')
         run: |

@@ -24,6 +24,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **O que muda por baixo:** cada ajuste mostra as chaves do registro, os serviços e os comandos, com o valor de antes e o de agora.
 - **Backup:** salva ajustes, presets, cores, miras favoritas, jogos adicionados, guias marcados, comparações e a config do CS2 em um arquivo. Na volta, os ajustes passam pela lista de avisos, e os arriscados não entram.
 - **Conexão:** mede ping, oscilação e perda até o roteador, a internet e os servidores do CS2, do VALORANT (estimativa, pela Amazon de São Paulo) e do Fortnite, e diz em que trecho está o problema.
+- **Treino de mira:** aquecimento em tela cheia com a sua sensibilidade e a sua mira do CS2 ou do VALORANT. São 15 treinos em três níveis (flick, rastreio, troca de alvo e reação), com sequências para CS2, VALORANT, Apex, Overwatch 2, Fortnite, Rainbow Six e Call of Duty, recordes, mapa de tiros e dica no fim. Roda em um processo separado, lê o mouse direto e mostra o FPS e o atraso medidos.
 - **Testes:** fone (lado esquerdo, direito e volta na cabeça), microfone (volume e gravação de 5 segundos), teclado (cada tecla, várias juntas e tecla que dobra sozinha) e monitor (pixel morto, vazamento de luz, sombras, degradê, movimento e taxa).
 - **Utilitários:** consertos do Windows, plano de energia e DNS.
 - **Aplicativos:** instala programas pelo winget e desinstala os que você tem.
@@ -37,6 +38,7 @@ O **Vigia de ajustes** confere se o Windows desfez algo que você ligou e mostra
 - Antes de mudar um ajuste, ele guarda o **valor original** do seu PC. Também tenta criar um **ponto de restauração**; se o Windows não deixar, ele avisa e pergunta se você quer continuar.
 - Ajustes **Arriscados** (antivírus, OneDrive, Isolamento de Núcleo e ticking dinâmico) nunca entram em presets nem nos recomendados. Eles só ativam um por vez. Enquanto uma proteção estiver desligada pelo programa, um aviso fica no topo.
 - A aba Mouse só fala com o mouse enquanto está aberta na tela. Ela não lê movimento nem teclado (só o que você aperta ao gravar uma macro ou um atalho) e não atualiza o firmware. Ela usa a internet para duas coisas: a foto do seu modelo, no servidor do OpenMouse (`img.openmouse.app`), e a lista de versões de firmware (`cdn.jsdelivr.net`).
+- O treino de mira não abre, não lê e não toca em nenhum jogo. Os recordes ficam em um arquivo no seu PC e não são enviados.
 - Na aba Testes, o microfone só liga quando você clica e desliga quando você sai. A gravação de 5 segundos fica na memória e some ao trocar de teste: não vira arquivo nem sai do PC.
 - É gratuito, sem chave, login ou venda.
 - Não há telemetria: erros ficam em um arquivo no seu PC, e só saem dele se você salvar o relatório e mandar para alguém.
