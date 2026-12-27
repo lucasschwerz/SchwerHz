@@ -52,16 +52,37 @@ const Mira = (() => {
     const arms = i => { if (!c[i + 'b']) return; const t = c[i + 't'], L = c[i + 'l'], V = c[i + 'g'] ? c[i + 'v'] : L, a = c[i + 'a'], o = c[i + 'o'] + (c[i + 'f'] && !c.m ? 4 : 0), b = -Math.ceil(t / 2), e = t % 2; put(o, b, L, t, a); put(-o - L - e, b, L, t, a); put(b, o, t, V, a); put(b, -o - V - e, t, V, a); };
     arms('0'); if (c.d) { const b = -Math.ceil(c.z / 2); put(b, b, c.z, c.z, c.a); } arms('1'); return R.filter(l => l.a > 0);
   }
+  // ---------- a mira que a pessoa monta (treino de mira) ----------
+  // medidas em pixels de uma tela 1080p. l: linhas ('cruz', 't' ou ''), c: comprimento, e: espessura, g: distância do centro, p/pt: ponto, a/ar/ae: círculo, b: contorno, o: opacidade
+  const MIA = { l: 'cruz', c: 7, e: 2, g: 4, p: false, pt: 2, a: false, ar: 14, ae: 2, b: 1, o: 100, cor: '#3dff8f' }, MLIM = { c: [1, 40], e: [1, 12], g: [0, 30], pt: [1, 16], ar: [4, 40], ae: [1, 10], b: [0, 3], o: [20, 100] };
+  function limpa(q) { // só passa o que existe e dentro do limite, venha de onde vier
+    const o = q && typeof q === 'object' ? q : {}, r = { ...MIA }; if (['cruz', 't', ''].includes(o.l)) r.l = o.l; for (const k of ['p', 'a']) if (typeof o[k] === 'boolean') r[k] = o[k]; if (typeof o.cor === 'string' && /^#[0-9a-f]{6}$/i.test(o.cor)) r.cor = o.cor.toLowerCase();
+    for (const k in MLIM) if (typeof o[k] === 'number' && Number.isFinite(o[k])) r[k] = lim(Math.round(o[k]), ...MLIM[k]); return r;
+  }
+  function drawMia(q, H = 1080) { // o meio da mira é um pixel (espessura ímpar) ou o encontro de quatro (par): linhas, ponto e círculo usam o mesmo, para nada sair torto
+    const c = limpa(q), k = H / 1080, s = v => v > 0 ? Math.max(1, rnd(v * k)) : 0, th = s(c.e), L = s(c.c), g = s(c.g), pi = c.l ? th % 2 : c.p ? s(c.pt) % 2 : 0, S = []; let pt = s(c.pt); if ((pt - pi) % 2) pt++;
+    if (c.l) { const b = Math.ceil(th / 2); S.push(['r', -pi - g - L, -b, L, th], ['r', g, -b, L, th]); if (c.l !== 't') S.push(['r', -b, -pi - g - L, th, L]); S.push(['r', -b, g, th, L]); if (!g && pi) S.push(['r', -1, -1, 1, 1]); }
+    if (c.p) { const b = Math.ceil(pt / 2); S.push(['r', -b, -b, pt, pt]); } if (c.a) { const R = s(c.ar), w = Math.min(s(c.ae), R); S.push(['a', -pi / 2, -pi / 2, R, w, 360]); }
+    const b = s(c.b), col = hex(c.cor.slice(1)), ls = S.length ? [{ col, a: 1, l: S }] : []; if (b && S.length) ls.unshift({ col: col[0] * .3 + col[1] * .59 + col[2] * .11 < 50 ? [255, 255, 255] : [0, 0, 0], a: 1, l: S.map(f => f[0] === 'r' ? ['r', f[1] - b, f[2] - b, f[3] + 2 * b, f[4] + 2 * b] : ['a', f[1], f[2], f[3] + b, f[4] + 2 * b, 360]) });
+    ls.al = c.o / 100; return ls; // al: transparência da mira inteira, depois de pronta. Assim onde duas partes se cruzam não fica mais forte
+  }
+  function drawFixa(so, H = 1080) { const e = Math.max(1, Math.round(H / 1080)), a = 5 * e, g = 3 * e, L = [['r', -e, -e, 2 * e, 2 * e]]; if (!so) L.push(['r', -g - a, -e, a, 2 * e], ['r', g, -e, a, 2 * e], ['r', -e, -g - a, 2 * e, a], ['r', -e, g, 2 * e, a]); return [{ col: [0, 0, 0], a: .75, l: L.map(q => ['r', q[1] - e, q[2] - e, q[3] + 2 * e, q[4] + 2 * e]) }, { col: [255, 255, 255], a: 1, l: L }]; }
   // ---------- desenho ----------
-  const dec = (g, code) => g === 'val' ? decVal(code) : decCs(code), layers = (g, code, H) => { const c = dec(g, code); return c ? (g === 'val' ? drawVal(c) : drawCs(c, H)) : null; };
+  const dec = (g, code) => g === 'val' ? decVal(code) : decCs(code), layers = (g, code, H) => { if (g === 'minha') return drawMia(code, H); if (g === 'cruz' || g === 'ponto') return drawFixa(g === 'ponto', H); const c = dec(g, code); return c ? (g === 'val' ? drawVal(c) : drawCs(c, H)) : null; };
   const reach = ls => Math.max(1, ...ls.flatMap(l => l.l.map(s => s[0] === 'r' ? Math.max(-s[1], -s[2], s[1] + s[3], s[2] + s[4]) : s[3] + 1))); // do centro até a ponta mais longe
   const arc = ([, x, y, R, w, deg]) => { const r = R - w / 2; if (r <= 0 || deg <= 0) return ''; if (deg >= 360) return `<circle cx="${x}" cy="${y}" r="${r}" stroke-width="${w}"/>`; return [45, 135, 225, 315].map(m => { const p = d => { const t = (d - 90) * Math.PI / 180; return `${(x + r * Math.cos(t)).toFixed(3)} ${(y + r * Math.sin(t)).toFixed(3)}`; }; return `<path d="M${p(m - deg / 2)}A${r} ${r} 0 0 1 ${p(m + deg / 2)}" stroke-width="${w}"/>`; }).join(''); };
-  // win = pixels do jogo que cabem no quadro (par); z = quantos pixels da tela para cada pixel do jogo
-  function svg(g, code, win, z) {
-    const ls = layers(g, code); if (!ls) return ''; const col = l => `rgb(${l.col.join(' ')})`;
-    return `<svg class="mxs" width="${win * z}" height="${win * z}" viewBox="${-win / 2} ${-win / 2} ${win} ${win}" aria-hidden="true">${ls.map(l => `<g fill="${col(l)}" stroke="none" opacity="${+l.a.toFixed(3)}" shape-rendering="crispEdges">${l.l.filter(s => s[0] === 'r').map(s => `<rect x="${s[1]}" y="${s[2]}" width="${s[3]}" height="${s[4]}"/>`).join('')}</g>${l.l.some(s => s[0] === 'a') ? `<g fill="none" stroke="${col(l)}" opacity="${+l.a.toFixed(3)}">${l.l.filter(s => s[0] === 'a').map(arc).join('')}</g>` : ''}`).join('')}</svg>`;
+  // a mira pronta em um canvas, pixel a pixel, com o centro em R,R
+  function tela(ls) {
+    const R = Math.min(400, Math.ceil(reach(ls)) + 3), novo = () => { const c = document.createElement('canvas'); c.width = c.height = R * 2; const x = c.getContext('2d', { willReadFrequently: true }); return { c, x }; }, k = novo();
+    for (const l of ls) { const { c, x } = novo(); x.translate(R, R); x.fillStyle = x.strokeStyle = `rgb(${l.col.join(',')})`; for (const s of l.l) { if (s[0] === 'r') { x.fillRect(s[1], s[2], s[3], s[4]); continue; } const r = s[3] - s[4] / 2, q = g => (g - 90) * Math.PI / 180; if (r <= 0) continue; x.lineWidth = s[4]; if (s[5] >= 360) { x.beginPath(); x.arc(s[1], s[2], r, 0, 7); x.stroke(); } else for (const g of [45, 135, 225, 315]) { x.beginPath(); x.arc(s[1], s[2], r, q(g - s[5] / 2), q(g + s[5] / 2)); x.stroke(); } } k.x.globalAlpha = l.a; k.x.drawImage(c, 0, 0); }
+    return { c: k.c, R, al: ls.al == null ? 1 : ls.al };
   }
-  return { dec, fit, layers, reach, svg };
+  // win = pixels do jogo que cabem no quadro (par); z = quantos pixels da tela para cada pixel do jogo
+  function svg(g, code, win, z, H) {
+    const ls = layers(g, code, H); if (!ls) return ''; const col = l => `rgb(${l.col.join(' ')})`;
+    return `<svg class="mxs" width="${win * z}" height="${win * z}" viewBox="${-win / 2} ${-win / 2} ${win} ${win}" aria-hidden="true"${ls.al < 1 ? ` style="opacity:${ls.al}"` : ''}>${ls.map(l => `<g fill="${col(l)}" stroke="none" opacity="${+l.a.toFixed(3)}" shape-rendering="crispEdges">${l.l.filter(s => s[0] === 'r').map(s => `<rect x="${s[1]}" y="${s[2]}" width="${s[3]}" height="${s[4]}"/>`).join('')}</g>${l.l.some(s => s[0] === 'a') ? `<g fill="none" stroke="${col(l)}" opacity="${+l.a.toFixed(3)}">${l.l.filter(s => s[0] === 'a').map(arc).join('')}</g>` : ''}`).join('')}</svg>`;
+  }
+  return { dec, fit, layers, reach, svg, tela, limpa, MIA, MLIM };
 })();
 // lê o miras.txt. Linha com defeito é pulada (e listada em bad), para um erro de digitação não derrubar a lista toda.
 function parseMiras(text) {

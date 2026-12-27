@@ -24,7 +24,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **O que muda por baixo:** cada ajuste mostra as chaves do registro, os serviços e os comandos, com o valor de antes e o de agora.
 - **Backup:** salva ajustes, presets, cores, miras favoritas, jogos adicionados, guias marcados, comparações e a config do CS2 em um arquivo. Na volta, os ajustes passam pela lista de avisos, e os arriscados não entram.
 - **Conexão:** mede ping, oscilação e perda até o roteador, a internet e os servidores do CS2, do VALORANT (estimativa, pela Amazon de São Paulo) e do Fortnite, e diz em que trecho está o problema.
-- **Treino de mira:** aquecimento em tela cheia com a sua sensibilidade e a sua mira do CS2 ou do VALORANT. São 15 treinos em três níveis (flick, rastreio, troca de alvo e reação), com sequências para CS2, VALORANT, Apex, Overwatch 2, Fortnite, Rainbow Six e Call of Duty, oito cenários em qualquer cor, oito sons de acerto, resolução própria (inclusive 4:3 esticada), recordes, mapa de tiros e dica no fim. Roda em um processo separado, lê o mouse direto e mostra o FPS e o atraso medidos.
+- **Treino de mira:** aquecimento em tela cheia com a sua sensibilidade e a sua mira do CS2 ou do VALORANT. São 15 treinos em três níveis (flick, rastreio, troca de alvo e reação), com sequências para CS2, VALORANT, Apex, Overwatch 2, Fortnite, Rainbow Six e Call of Duty, oito cenários em qualquer cor (fundo, alvo e linhas), editor para montar a própria mira, nove sons de acerto, resolução própria (inclusive 4:3 esticada), recordes, mapa de tiros e dica no fim. Roda em um processo separado, lê o mouse direto e mostra o FPS e o atraso medidos.
 - **Testes:** fone (lado esquerdo, direito e volta na cabeça), microfone (volume e gravação de 5 segundos), teclado (cada tecla, várias juntas e tecla que dobra sozinha) e monitor (pixel morto, vazamento de luz, sombras, degradê, movimento e taxa).
 - **Utilitários:** consertos do Windows, plano de energia e DNS.
 - **Aplicativos:** instala programas pelo winget e desinstala os que você tem.
@@ -67,6 +67,8 @@ Para publicar uma versão: aumente `version` no `package.json`, escreva `docs/no
 ## Licença
 
 O programa é livre, com a licença [GNU AGPL-3.0](LICENSE). Você pode usar, copiar e modificar. Se distribuir uma versão modificada, ela precisa continuar com o código aberto e com esta mesma licença.
+
+O som “osu!” do Treino de mira (`mira/osu.js`) é a exceção: é um som do jogo [osu!](https://osu.ppy.sh), de ppy Pty Ltd e colaboradores, que publicam os recursos dele em [osu-resources](https://github.com/ppy/osu-resources) com a licença [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br). Pode usar e repassar com este crédito, mas não vender. O programa não tem ligação com o osu!.
 
 A aba Mouse é a interface do projeto [OpenMouse](https://github.com/OpenMouse-Project/openmouse) (AGPL-3.0), com o visual e os textos deste programa, e usa a biblioteca [`@openmouse/protocol`](https://github.com/OpenMouse-Project/mouse-protocol) (AGPL-3.0). O código deles e o que foi mudado estão em [`terceiros/openmouse`](terceiros/openmouse). O acesso aos mouses da Razer usa o [`node-hid`](https://github.com/node-hid/node-hid) (MIT / BSD). As marcas citadas e as fotos dos mouses são dos seus donos, e o programa não tem ligação com elas.
 

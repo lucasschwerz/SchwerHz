@@ -104,9 +104,10 @@ MENU[2][1].splice(MENU[2][1].findIndex(x => x[0] === 'utils'), 0, ['test', 'Test
 PLACES.push(['test', 'headset', 'Testes', 'testar fone headset microfone teclado monitor pixel morto som lado esquerdo direito ghosting tecla falhando', () => go('test')]);
 // saiu da aba, trocou de teste ou minimizou: som, microfone e teclado param
 const tsStop = k => { if (k !== 'fone') tsHush(); if (k !== 'mic') { micOff(); micDrop(); } if (k !== 'tec') kStop(); };
-const _go12 = go; go = function (p) { tsStop(p === 'test' ? S.tt || 'fone' : ''); const r = _go12(p); if (p === 'test' && S.tt === 'tela' && !S.scB) telaHz(); if (p === 'test' && !TS.devs) tsDevs().then(() => { if ((S.tt === 'fone' && !TS.src.length) || (S.tt === 'mic' && !TS.mic)) redraw('test'); }); return r; };
+const _go12 = go; go = function (p) { tsStop(p === 'test' ? S.tt || 'fone' : ''); tsOuve(p === 'test'); const r = _go12(p); if (p === 'test' && S.tt === 'tela' && !S.scB) telaHz(); if (p === 'test' && !TS.devs) tsDevs().then(() => { if ((S.tt === 'fone' && !TS.src.length) || (S.tt === 'mic' && !TS.mic)) redraw('test'); }); return r; };
 document.addEventListener('visibilitychange', () => { if (document.hidden && page === 'test') { const on = TS.mic || TS.tk; tsHush(); micOff(); kStop(); if (on) redraw('test'); } });
-if (navigator.mediaDevices) navigator.mediaDevices.addEventListener('devicechange', () => { if (page !== 'test') { TS.devs = null; return; } tsDevs().then(() => { if (!TS.mic && !TS.tk && !TS.src.length && (S.tt === 'fone' || S.tt === 'mic')) redraw('test'); }); });
+// ligou ou tirou um fone. Só escuta isso com a aba aberta: escutar faz o Windows manter um processo de áudio do programa ligado o tempo todo
+const tsTroca = () => tsDevs().then(() => { if (page === 'test' && !TS.mic && !TS.tk && !TS.src.length && (S.tt === 'fone' || S.tt === 'mic')) redraw('test'); }), tsOuve = on => { if (!navigator.mediaDevices || on === !!TS.ouv) return; TS.ouv = on; navigator.mediaDevices[on ? 'addEventListener' : 'removeEventListener']('devicechange', tsTroca); if (!on) TS.devs = null; };
 FN.tsout = v => { TS.sink = v; }; FN.tsin = v => { TS.inp = v; if (TS.mic) micOn(); };
 document.addEventListener('click', async e => {
   const c = s => e.target.closest(s); let el;

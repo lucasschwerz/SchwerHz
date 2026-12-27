@@ -7,7 +7,7 @@
   document.documentElement.style.setProperty('--ac', ac.join(',')); if (cfg.onac) document.documentElement.style.setProperty('--onac', cfg.onac); document.documentElement.lang = cfg.lang || 'pt-BR'; if (cfg.calmo) B.classList.add('calmo');
 
   // ---------- tela ----------
-  const cv = $('#c'), ui = $('#ui'), op = { cor: cfg.cor, amb: cfg.amb, sala: cfg.sala, acento: ac.map(v => v / 255), leve: !!cfg.leve }; let M = null, erro = '';
+  const cv = $('#c'), ui = $('#ui'), op = { cor: cfg.cor, amb: cfg.amb, sala: cfg.sala, risco: cfg.risco, leve: !!cfg.leve }; let M = null, erro = '';
   try { M = Motor(cv, op); if (!M) erro = 'gl'; } catch (e) { erro = 'gl'; console.log(String(e)); }
   const tela = (h, cls) => { B.className = (cfg.calmo ? 'calmo ' : '') + (h ? 'par ' : 'jog ') + (cls || ''); ui.innerHTML = h || ''; };
   const KB = (k, x) => `<span><kbd>${k}</kbd>${t(x)}</span>`, SAIR = `<button class="bt b2" data-a="sai">${t('Sair')}<kbd>Esc</kbd></button>`;
@@ -40,13 +40,10 @@
   const toca = (k, r) => { if (!AC || !som[k]) return; const s = AC.createBufferSource(); s.buffer = som[k]; if (r) s.playbackRate.value = r; s.connect(vol); s.start(); };
 
   // ---------- o que fica por cima da cena, desenhado junto com ela ----------
-  const tex = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); return { c, x }; }; let hud = null, num = null, med = null, U = 1, hudK = '', miraT = null;
+  const tex = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); return { c, x }; }; let hud = null, num = null, med = null, U = 1, hudK = '', miraT = 0, miraA = 1;
   function desenhaMira() { // no centro exato, pixel a pixel, a partir do código da mira
-    let ls = null; const m = cfg.mira || {}; try { if (m.g === 'cs2' && m.c) ls = Mira.layers('cs2', m.c, H); else if (m.g === 'val' && m.c) ls = Mira.layers('val', m.c); } catch {}
-    if (!ls) { const c = [255, 255, 255], e = Math.max(1, Math.round(H / 1080)), a = 5 * e, g = 3 * e, L = [['r', -e, -e, 2 * e, 2 * e]]; if (m.g !== 'ponto') L.push(['r', -g - a, -e, a, 2 * e], ['r', g, -e, a, 2 * e], ['r', -e, -g - a, 2 * e, a], ['r', -e, g, 2 * e, a]); ls = [{ col: [0, 0, 0], a: .75, l: L.map(q => ['r', q[1] - e, q[2] - e, q[3] + 2 * e, q[4] + 2 * e]) }, { col: c, a: 1, l: L }]; }
-    const R = Math.min(400, Math.ceil(Mira.reach(ls)) + 3), k = tex(R * 2, R * 2), x = k.x; x.translate(R, R);
-    for (const l of ls) { const o = tex(R * 2, R * 2), y = o.x; y.translate(R, R); y.fillStyle = y.strokeStyle = `rgb(${l.col.join(',')})`; for (const s of l.l) { if (s[0] === 'r') y.fillRect(s[1], s[2], s[3], s[4]); else { const r = s[3] - s[4] / 2; if (r <= 0) continue; y.lineWidth = s[4]; if (s[5] >= 360) { y.beginPath(); y.arc(s[1], s[2], r, 0, 7); y.stroke(); } else for (const g of [45, 135, 225, 315]) { y.beginPath(); y.arc(s[1], s[2], r, (g - s[5] / 2 - 90) * RAD, (g + s[5] / 2 - 90) * RAD); y.stroke(); } } } x.globalAlpha = l.a; x.drawImage(o.c, -R, -R); }
-    M.textura('mira', k.c); miraT = R;
+    const m = cfg.mira || {}; let ls = null; try { if (m.c || !['cs2', 'val'].includes(m.g)) ls = Mira.layers(m.g, m.c, H); } catch {} const q0 = Mira.tela(ls || Mira.layers('cruz', '', H));
+    M.textura('mira', q0.c); miraT = q0.R; miraA = q0.al;
     const h = Math.round(13 * U), q = tex(h * 2, h * 2), z = q.x; z.translate(h, h); z.strokeStyle = '#fff'; z.lineWidth = Math.max(1.5, 1.9 * U); z.lineCap = 'round'; for (const a of [45, 135, 225, 315]) { const c = Math.cos(a * RAD), s = Math.sin(a * RAD); z.beginPath(); z.moveTo(c * h * .48, s * h * .48); z.lineTo(c * h * .86, s * h * .86); z.stroke(); } M.textura('marca', q.c);
   }
   const FN = `Bahnschrift,'Segoe UI Semibold','Segoe UI',sans-serif`, claro = MOTOR.paleta(cfg.amb).claro, TX = claro ? '#191527' : '#ffffff', MU = claro ? 'rgba(25,21,39,.62)' : 'rgba(255,255,255,.62)';
@@ -71,7 +68,7 @@
   // o mouse. O certo é pedir o próximo quadro na primeira linha, sempre desenhar e esperar a placa no fim (M.espera), para nunca haver mais de um quadro na fila
   function quadro(dt) { // só desenha
     M.camera(demo ? demo.y * .55 - .2 : yaw, demo ? demo.p * .55 : pit, cfg.fov); M.cena(st, dt); if (demo) return;
-    if (marca > 0) M.cola('marca', (W >> 1) - Math.round(13 * U), (H >> 1) - Math.round(13 * U), Math.min(1, marca * 9)); M.cola('mira', (W >> 1) - miraT, (H >> 1) - miraT, 1);
+    if (marca > 0) M.cola('marca', (W >> 1) - Math.round(13 * U), (H >> 1) - Math.round(13 * U), Math.min(1, marca * 9)); M.cola('mira', (W >> 1) - miraT, (H >> 1) - miraT, miraA);
     if (est === 'conta') M.cola('num', (W - num.c.width) >> 1, Math.round(H * .3 - num.c.height / 2), Math.min(1, (contaT % .6) * 5)); else { M.cola('hud', (W - hud.c.width) >> 1, Math.round(22 * U), 1); if (st.dur) { const w = Math.round(300 * U), f = Math.max(0, 1 - st.t / st.dur); M.barra((W - w) >> 1, Math.round(14 * U), w, Math.max(2, Math.round(3 * U)), claro ? [0, 0, 0] : BRA, .14); M.barra((W - w) >> 1, Math.round(14 * U), w * f, Math.max(2, Math.round(3 * U)), AC1, 1); } }
     if (cfg.med) M.cola('med', Math.round(22 * U), Math.round(18 * U), 1);
   }
