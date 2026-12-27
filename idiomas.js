@@ -3512,7 +3512,7 @@ const IDIOMAS = {
   "o certo é o SchwerHz": ["SchwerHz is the right one","lo correcto es SchwerHz"],
   "o certo é o Equilibrado": ["Balanced is the right one","lo correcto es Equilibrado"],
   "falta o Melhor desempenho": ["Best performance is missing","falta el Mejor rendimiento"],
-  "No plano atual, o processador pode baixar o clock no meio da partida.": ["On the current plan, the processor may lower its clock speed mid-match.","Con el plan actual, el procesador puede bajar la frecuencia en plena partida."],
+  "No plano atual, o processador pode baixar o clock na partida. O ganho costuma ser pequeno.": ["On the current plan, the processor may lower its clock speed mid-match. The gain is usually small.","Con el plan actual, el procesador puede bajar la frecuencia en la partida. La ganancia suele ser pequeña."],
   "Como resolver": ["How to fix it","Cómo resolverlo"],
   "Você preferiu deixar assim.": ["You chose to leave it this way.","Preferiste dejarlo así."],
   "O Windows não informou.": ["Windows didn't report it.","Windows no lo informó."],

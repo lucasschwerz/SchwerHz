@@ -24,7 +24,7 @@ const HM1 = {
 };
 const hmBest = () => { const p = prof(); return p.power === 'ultimate' ? 'o certo é o SchwerHz' : FPS.plain(p.kind) || hmPlan() !== '381b4222' ? 'o certo é o Equilibrado' : 'falta o Melhor desempenho'; };
 const hmPmode = () => { const p = prof(); return FPS.plain(p.kind) ? 'No seu Ryzen de dois chips, o Equilibrado mantém o jogo no chip certo.' : p.kind === 'hyb' ? 'No seu Intel, o Equilibrado com "Melhor desempenho" manda o jogo para os núcleos rápidos.' : 'No notebook, este modo rende mais com o carregador ligado.'; };
-const hmVal = i => i.tw === prof().power ? [hmPlanN() || 'Outro plano', hmBest(), 'Plano de energia', i.tw === 'ultimate' ? 'No plano atual, o processador pode baixar o clock no meio da partida.' : hmPmode()] : HM1[i.id] ? HM1[i.id]() : ['—', ''];
+const hmVal = i => i.tw === prof().power ? [hmPlanN() || 'Outro plano', hmBest(), 'Plano de energia', i.tw === 'ultimate' ? 'No plano atual, o processador pode baixar o clock na partida. O ganho costuma ser pequeno.' : hmPmode()] : HM1[i.id] ? HM1[i.id]() : ['—', ''];
 const hmBtn = (i, first) => {
   const k = first ? '' : 'alt'; if (i.id === 'hz') { const m = hmMons().find(x => x.low); return `<button class="btn ${k} sm" data-monh="${m.max}" data-mond="${esc(m.dev)}">${tf('Usar {0} Hz', m.max)}</button>`; }
   if (i.fix) return `<button class="btn ${k} sm" data-hmfx="${i.id}">${i.fix.t || (i.tw === 'bgrec' || i.id === 'dvr' ? 'Desligar' : i.tw === prof().power || i.id === 'plan' ? 'Trocar' : 'Ativar')}</button>`;
