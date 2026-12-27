@@ -55,7 +55,11 @@ const hmLive = () => {
   return `<section class="card hmo st" aria-label="Uso agora">${r('gpu', 'Placa de vídeo', hmPc(d.gpu), S.hmTmp ? S.hmTmp + ' °C' : '')}${r('cpu', 'Processador', hmPc(d.cpu), '')}${r('ram', 'Memória', hmGB(d.ramUsed), tot ? tf('de {0} GB', Math.round(tot)) : '')}</section>`;
 };
 const hmPc = v => v == null ? '—' : v + '%', hmGB = v => v == null ? '—' : v.toFixed(1).replace('.', DEC()), hmDot = a => (100 - Math.min(100, a.length ? a[a.length - 1] : 0) * .9).toFixed(1);
-const hmLinks = ok => `<div class="hmk st">${[ok ? ['go', 'sens', 'ruler', 'Converter sensibilidade'] : ['go', 'mira', 'alvo', 'Aquecer a mira'], ['hmgo', 'pros', 'aim', 'Miras dos pros'], ['go', 'clean', 'trash', 'Limpar temporários'], ['go', 'net', 'wifi', 'Testar a conexão']].map(([a, k, i, t]) => `<button data-${a}="${k}">${ico(i)}<span>${t}</span></button>`).join('')}</div>`;
+// miras dos pros: o botão vira dois, um para cada jogo
+const hmPros = () => S.hmPro ? `<div class="hmp2" role="group" aria-label="Miras dos pros"><button data-hmgo="cs2"><span class="cs2i"></span><span>CS2</span></button><button data-hmgo="val"><span class="cs2i vali"></span><span>VALORANT</span></button></div>` : `<button data-hmpro aria-expanded="false">${ico('aim')}<span>Miras dos pros</span></button>`;
+const hmProSet = (v, foco) => { if (!!S.hmPro === v) return; S.hmPro = v; const e = document.querySelector('.hmp2,[data-hmpro]'); if (!e) return; e.outerHTML = hmPros(); const n = document.querySelector('.hmp2,[data-hmpro]'); i18n(n.parentElement); if (foco) (n.matches('button') ? n : n.querySelector('button')).focus({ preventScroll: true }); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.hmPro && page === 'home') hmProSet(false, true); });
+const hmLinks = ok => `<div class="hmk st">${[ok ? ['go', 'sens', 'ruler', 'Converter sensibilidade'] : ['go', 'mira', 'alvo', 'Aquecer a mira'], null, ['go', 'clean', 'trash', 'Limpar temporários'], ['go', 'net', 'wifi', 'Testar a conexão']].map(x => { if (!x) return hmPros(); const [a, k, i, t] = x; return `<button data-${a}="${k}">${ico(i)}<span>${t}</span></button>`; }).join('')}</div>`;
 
 PG.home = () => {
   const f = hmFind(), n = f.todo.length, run = S.hmB && !S.detF, bad = !S.detF && !S.hmB && S.hmErr, play = !S.detF && !S.hmB && !bad && S.hmGame, facts = hmFacts(), mis = facts.filter(x => !x.ok).map(x => tr(x.t)), ok = !run && !bad && !!S.detF && !n, st = play ? 'game' : run || (!S.detF && !bad) ? 'run' : bad ? 'bad' : n ? 'todo' : 'ok';
@@ -95,7 +99,7 @@ const _plHm = paintLive; paintLive = function () {
   const w = $('#hmwh'); if (w && !S.hmB) w.textContent = hmWhen();
 };
 // só entrar no Início (ou o relógio, de 10 em 10 segundos) começa uma leitura. Redesenhar a tela também passa por aqui e não pode começar
-const _goHm = go; go = function (p) { const nova = p !== page || !S.hmOn, r = _goHm(p); if (p === 'home') { S.hmOn = 1; if (nova) hmScan(); if (!hmT) { hmT = setInterval(() => { if (page === 'home' && !document.hidden) hmScan(); hmTemp(); }, 10000); hmTemp(); } } return r; };
+const _goHm = go; go = function (p) { const nova = p !== page || !S.hmOn, r = (p !== 'home' && (S.hmPro = false), _goHm(p)); if (p === 'home') { S.hmOn = 1; if (nova) hmScan(); if (!hmT) { hmT = setInterval(() => { if (page === 'home' && !document.hidden) hmScan(); hmTemp(); }, 10000); hmTemp(); } } return r; };
 
 // ---------- ações ----------
 async function hmFix(el, id) {
@@ -124,5 +128,7 @@ document.addEventListener('click', async e => {
   if (el = c('[data-hmhow]')) { S.hmHow = S.hmHow === el.dataset.hmhow ? '' : el.dataset.hmhow; return hmDraw(); }
   if (el = c('[data-hmx]')) { const i = el.dataset.hmx; if (i === 'hz') { const m = hmMons().find(x => x.low); if (m) S.mon = await api.monSkip(m.dev); } else stSet({ skip: { ...hmSkip(), [i]: 1 } }); toast('Certo, fica como está'); return hmDraw(); }
   if (c('[data-hmback]')) { stSet({ skip: {} }); return hmDraw(); }
-  if (c('[data-hmgo]')) { S.c2 = 'mira'; return go('cs2'); }
+  if (c('[data-hmpro]')) return hmProSet(true, true);
+  if (el = c('[data-hmgo]')) { S.hmPro = false; if (el.dataset.hmgo === 'cs2') { S.c2 = 'mira'; return go('cs2'); } go('val'); const m = $('#main'); let y = 0; for (let e = $('[data-mbx="val"]'); e && e !== m; e = e.offsetParent) y += e.offsetTop; m.scrollTop = Math.max(0, y - 16); return; } // offsetTop não conta o deslize da entrada
+  if (S.hmPro) hmProSet(false); // clicou fora
 });
