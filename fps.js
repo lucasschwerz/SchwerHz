@@ -35,11 +35,26 @@
     ids.push('bgrec'); why.bgrec = 'Gravar o tempo todo é um dos maiores ladrões de FPS. O Win+G continua funcionando.';
     ids.push('gamemode'); why.gamemode = plain(p.kind) ? 'No seu Ryzen, ele é obrigatório: sem ele o jogo pode cair no chip errado.' : 'Impede o Windows Update de trabalhar no meio do jogo.';
     out.push({ id: 'hags', why: p.vram && p.vram <= 4 ? 'Usa um pouco de memória de vídeo, e a sua placa tem pouca.' : 'Em um PC ajuda, em outro tira FPS. Se quiser testar, ele está na aba Hardware. A geração de quadros do DLSS precisa dele ligado.' });
-    if (p.ram && p.ram <= 16) { ids.push('storebg'); why.storebg = 'Com até 16 GB de RAM, cada app a menos sobra para o jogo.'; }
-    else out.push({ id: 'storebg', why: 'Com a sua quantidade de RAM, não muda o FPS.' });
     if (p.kind === 'x3d2') out.push({ id: 'dvr', why: 'Neste processador, a Game Bar precisa ficar ligada para o jogo ir para o chip certo.' });
     out.push({ id: 'memint', why: 'Costuma render de 2 a 5%, mas desliga uma proteção do Windows, e a FACEIT e o Vanguard podem exigir ela ligada. Por isso o botão não mexe: você decide na aba Hardware.' });
     return { ids, why, out };
+  }
+  // quatro grupos, do que rende dentro do jogo ao que tem um lado ruim. mark: já vem marcado na lista de conferir
+  function groups(p) {
+    const k = pack(p), weak = !p.ded || (p.ram > 0 && p.ram <= 8), why = { ...k.why,
+      storebg: p.ram && p.ram <= 16 ? 'Com até 16 GB de RAM, cada app a menos sobra para o jogo.' : 'Com a sua quantidade de RAM, não muda o FPS. É menos coisa rodando à toa.',
+      visualfx: 'Menos animações e sombras para desenhar. Aparece mais em PC com pouca memória ou sem placa de vídeo dedicada.',
+      transp: 'A área de trabalho fica mais leve. Dentro do jogo, em PC bom, quase não muda.',
+      widgets: 'O painel de notícias para de rodar em segundo plano.',
+      mouse: 'O mesmo movimento da mão sempre anda o mesmo na tela. Se você joga com a aceleração ligada, vai estranhar no começo.',
+      winmode: 'Menos atraso em jogo em janela ou sem bordas. Em tela cheia não muda nada.',
+      usbsusp: p.lap ? 'Mouse e teclado respondem na hora depois de parados. No notebook, gasta um pouco mais de bateria.' : 'Mouse e teclado respondem na hora depois de parados.',
+      hags: k.out.find(o => o.id === 'hags').why, memint: k.out.find(o => o.id === 'memint').why };
+    return { why, out: k.out, list: [
+      { k: 'max', t: 'Rende mais', d: 'FPS dentro do jogo', ids: k.ids, mark: true },
+      { k: 'leve', t: 'Alivia o PC', d: 'Ajuda mais em PC fraco', ids: ['transp', 'visualfx', 'storebg', 'widgets'], mark: weak },
+      { k: 'resp', t: 'Menos atraso', d: 'Resposta, não FPS', ids: ['mouse', 'winmode', 'usbsusp'], mark: false },
+      { k: 'voce', t: 'Você decide', d: 'Tem um lado ruim', ids: ['hags', 'memint'], mark: false }] };
   }
   // o que faz mal neste PC, mesmo sendo bom em outros
   function avoid(p) {
@@ -129,5 +144,5 @@
     const vs = [avg.v, low && low.v], v = vs.includes('up') && vs.includes('down') ? 'mix' : vs.includes('up') ? 'up' : vs.includes('down') ? 'down' : 'same';
     return { avg, low, v, few: Math.min(b.length, a.length) < 3 };
   }
-  return { profile, cpuKind, plain, pack, avoid, fit, thieves, mouseHz, parseBench, compare, isD, isI };
+  return { profile, cpuKind, plain, pack, groups, avoid, fit, thieves, mouseHz, parseBench, compare, isD, isI };
 });

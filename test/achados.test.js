@@ -8,6 +8,13 @@ test('análise única: ordem por peso, sem repetir assunto', () => {
   assert.deepEqual(r.todo.map(x => x.id), ['stability', 'hz', 'tw', 'rebar', 'nv', 'ac']); assert.deepEqual(r.todo[2].t, ['{0} ajustes de FPS desligados', 2]); assert.deepEqual(r.todo[5].t, ['Falta para o anti-cheat: {0}', 'TPM 2.0']); assert.deepEqual(r.ask.map(x => x.id), ['filter']); assert.deepEqual(r.bios.map(x => x.id), ['pbo']); assert.deepEqual(r.ok.map(x => x.id), ['ram', 'xmp']);
   assert.deepEqual(ACH.merge({ th: [th[1]], health: [], tw: [] }).todo.map(x => x.id), ['plan']); assert.deepEqual(ACH.merge({}).todo, []); assert.equal(ACH.merge({ health: [it('secureboot', 'off')] }).todo[0].t[1], 'Secure Boot');
 });
+test('tela inicial: o que segura o jogo, sem repetir e respeitando o que a pessoa deixou', () => {
+  const b = (id, lv = 'bad', x = {}) => ({ id, lv, t: [id], ...x }), pl = b('plan', 'bad', { fix: { k: 'tw', id: 'ultimate' } }), dv = b('dvr', 'bad', { fix: { k: 'tw', id: 'bgrec' } }), ids = l => l.map(x => x.id), H = o => ACH.home({ power: 'ultimate', ...o });
+  let r = H({ th: [b('nv', 'warn'), pl, dv, b('hz'), b('ram', 'ok'), b('filter', 'ask')], tw: ['ultimate', 'bgrec', 'gamemode'] }); assert.deepEqual(ids(r.todo), ['hz', 'plan', 'dvr', 'tw:gamemode']); assert.deepEqual(ids(r.warn), ['nv']); assert.deepEqual(r.off, []);
+  r = H({ th: [b('hz', 'ok')], tw: ['nvidia', 'ultimate', 'bgrec'] }); assert.deepEqual(ids(r.todo), ['tw:ultimate', 'tw:bgrec', 'tw:nvidia']); assert.deepEqual(r.todo[0].fix, { k: 'tw', id: 'ultimate' });
+  r = H({ th: [b('hz'), b('nv', 'warn')], tw: ['nvidia'], skip: { 'tw:nvidia': 1, nv: 1 } }); assert.deepEqual([ids(r.todo), ids(r.warn), ids(r.off)], [['hz'], [], ['nv', 'tw:nvidia']]);
+  assert.deepEqual(H({ health: [it('stability', 'off')] }).todo[0].id, 'stability'); assert.deepEqual(ACH.home(), { todo: [], warn: [], off: [] });
+});
 const mk = (n, f) => Array.from({ length: n }, (_, i) => ({ g: 97, gt: 70, vm: 60, c: 40, m: 60, p: 120, mhz: 4400, r: 50, ...f(i) })), sum = l => P.summary(l, { name: 'CS2', at: 0, end: 6e5 });
 test('partida: quem segurou os quadros', () => {
   assert.equal(sum(mk(60, () => ({}))).limit, 'gpu'); assert.equal(sum(mk(60, () => ({ g: 60, m: 98 }))).limit, 'cpu'); assert.equal(sum(mk(60, () => ({ g: 60 }))).limit, 'free'); assert.equal(sum(mk(60, i => ({ g: i % 2 ? 97 : 80 }))).limit, 'mix');

@@ -36,7 +36,7 @@ const pOn = p => p.ids.filter(i => S.applied.has(i)).length;
 const optL = () => { const q = (S.q || '').trim(), f = S.cat && CATG.includes(S.cat) ? S.cat : 'Todos'; return i => (f === 'Todos' || CAT.TXT[i][2].includes(f)) && (!q || twHit(i, q)); };
 const KTAG = { x3d2: 'Ryzen X3D de dois chips', duo: 'Ryzen de dois chips', hyb: 'Intel com dois tipos de núcleo', uni: '' };
 const pcTags = () => { const p = prof(); return [p.lap ? tg('Notebook', 'n', 'mon') : '', KTAG[p.kind] ? tg(KTAG[p.kind], 'n', 'chip') : '', p.gpu ? tg(esc(p.gpu.replace(/^(NVIDIA|AMD) /, '')), 'n', 'gpu') : ''].join(''); };
-const ponTag = () => { const l = lvlSet(), k = l.filter(t => S.applied.has(t.id)).length; return tg(`${k} de ${l.length} já ativos`, k === l.length ? 'g' : 'y', k === l.length ? 'check' : 'bolt'); };
+const ponTag = () => { const l = hmGr().slice(0, 3).flatMap(g => g.l).filter(i => i !== 'start'), k = l.filter(twOk).length; return tg(tf('{0} de {1} já ativos', k, l.length), k === l.length ? 'g' : 'y', k === l.length ? 'check' : 'bolt'); };
 PG.opt = () => {
   const cnt = c => c === 'Todos' ? CAT.optIds.length : CAT.optIds.filter(i => CAT.TXT[i][2].includes(c)).length; if (!CATG.includes(S.cat)) S.cat = 'Todos';
   return head('bolt', 'Ajustes', 'Mude o comportamento do Windows, um ajuste por vez ou em grupo')

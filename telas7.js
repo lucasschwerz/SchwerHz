@@ -39,11 +39,11 @@ PG.games = () => {
 };
 
 // ---------- ladrões de FPS ----------
-const TX = a => a ? esc(tf(a[0], ...a.slice(1).map(p => typeof p === 'string' ? p.split(', ').map(x => tr(x)).join(', ') : p))) : '', FXT = { tw: 'Resolver' };
+const TX = a => a ? esc(tf(a[0], ...a.slice(1).map(p => typeof p === 'string' ? p.split(', ').map(x => tr(x).replace(/(\d)\.(\d+ GB)/, `$1${DEC()}$2`)).join(', ') : p))) : '', FXT = { tw: 'Resolver' };
 const thief = i => `<div class="vf ${i.lv === 'ok' ? 'ok' : i.lv === 'ask' ? 'ask' : 'bad'} lv-${i.lv} st"><span>${ico(i.lv === 'ok' ? 'check' : i.lv === 'ask' ? 'eye2' : 'warn')}</span><b>${TX(i.t)}</b>${i.fix ? `<button class="btn sm ${i.lv === 'bad' ? '' : 'alt'}" data-tfx="${i.id}">${i.fix.t || FXT[i.fix.k]}</button>` : '<span></span>'}${i.d || i.how ? `<small>${TX(i.d)}${i.how ? ` <span class="pt">${TX(i.how)}</span>` : ''}</small>` : ''}</div>`;
 async function detGo() {
   if (S.detB) return; S.detB = 1; if (S.gv === 'det') redraw('games');
-  try { const [f, m] = await Promise.all([api.fpsScan(), api.monList(true).catch(() => null)]); if (!f.ok) { toast(f.err || 'Não foi possível concluir.', 'err'); return; } if (m && m.list) { S.mon = m; } S.detF = { ...f, mons: (m && m.list) || [] }; detCalc(); S.detT = Date.now(); stSet({ c: 1 }); } catch { toast('Não foi possível concluir.', 'err'); } finally { S.detB = 0; if (page === 'games' && S.gv === 'det') { redraw('games'); } }
+  try { const [f, m] = await Promise.all([api.fpsScan(), api.monList(true).catch(() => null)]); if (!f.ok) { toast(f.err || 'Não foi possível concluir.', 'err'); return; } if (m && m.list) { S.mon = m; } S.detF = { ...f, mons: (m && m.list) || [] }; detCalc(); S.detT = Date.now(); } catch { toast('Não foi possível concluir.', 'err'); } finally { S.detB = 0; if (page === 'games' && S.gv === 'det') { redraw('games'); } }
 }
 const detCalc = () => { S.det = S.detF ? FPS.thieves({ ...S.detF, hz: S.mhz }, prof()) : null; };
 const mBox = () => `<div class="card sgr st mtop msb"><div class="srw"><div><b>Testar a taxa do mouse</b><small><span>${S.mhz ? tf('Última medida: cerca de {0} Hz.', S.mhz) : 'Mouse em 4000 ou 8000 Hz pode tirar FPS em jogo que depende do processador.'}</span> O Windows não informa a taxa, então o programa mede o movimento.</small></div><div class="src"><button class="btn alt sm" id="msgo">${S.mhz ? 'Testar de novo' : 'Testar o mouse'}</button></div></div><div class="msp" id="msp" hidden><b>Mexa o mouse rápido aqui dentro</b><small>Em círculos, sem parar, até a barra encher. O ponteiro some por alguns segundos</small><i><u></u></i></div></div>`;

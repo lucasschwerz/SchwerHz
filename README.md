@@ -6,7 +6,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 
 ## O que ele faz
 
-- **Início:** guia de 3 passos para quem está começando, atalhos para otimizar, limpar e analisar o PC e uso ao vivo das peças.
+- **Início:** mostra o que segura o jogo no seu PC, com o valor de agora e o botão que resolve, os ajustes para jogar em quatro grupos (rende mais, alivia o PC, menos atraso e você decide) e o uso ao vivo. Quando está tudo em ordem, diz que está pronto para jogar.
 - **Análise do PC:** só lê. Olha Windows, hardware, BIOS e o que rouba FPS, dá uma nota e mostra uma lista do que mais pesa para o que menos pesa. O botão **Copiar relatório** monta um texto sem dados pessoais para pedir ajuda.
 - **CS2:** opções de inicialização explicadas, cada uma com a sua chave, 100 miras de jogadores profissionais desenhadas em escala, com favoritas e botão de copiar, duas configs editáveis e o que a FACEIT e a Gamers Club pedem no seu PC. Se já existir uma config com o mesmo nome, uma cópia é guardada antes.
 - **VALORANT:** 84 miras de jogadores de time para copiar, conversor de sensibilidade do CS2, dicas e o que o Vanguard pede no seu PC.

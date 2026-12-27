@@ -435,7 +435,6 @@ document.addEventListener('click', async e => {
   if (el = c('[data-dg]')) { const t = S.tweaks.find(x => x.id === el.dataset.dg); return modal({ title: t.n, html: riskHtml(t), ok: 'Entendi', single: true }); }
   if (el = c('[data-go]')) return go(el.dataset.go);
   if (el = c('#gopt')) return go('opt');
-  if (el = c('#gohealth')) { go('health'); return setTimeout(() => { const b = $('#hscan'); if (b && !S.hscan) b.click(); }, 80); }
   if (el = c('#opmore')) { el.closest('.omw').classList.toggle('on'); return; }
   if (el = c('#opfilt')) { const f = $('#ofilt'); f.hidden = !f.hidden; el.classList.toggle('on', !f.hidden); return; }
   if (el = c('[data-preset]')) { const m = document.querySelector('.omw'); if (m) m.classList.remove('on'); return runPreset(el.dataset.preset, $('#opmore') || el); }
@@ -490,26 +489,7 @@ function sparkD(a) {
   const n = LIVE_N, v = a.length ? a : [0], pts = Array.from({ length: n }, (_, i) => { const j = i - (n - v.length); return j < 0 ? v[0] : v[j]; });
   return pts.map((y, i) => `${i ? 'L' : 'M'}${(i / (n - 1) * 240).toFixed(1)},${(40 - Math.min(100, y) / 100 * 36).toFixed(1)}`).join('');
 }
-PG.home = () => {
-  const s = S.sys || {}, L = liveS(), la = L.last || {}, ramGB = Math.round(parseFloat(s.ram) || 0), lvlv = lvl();
-  const cards = [
-    ['cpu', 'chip', 'CPU', s.cpu || '—', s.pcores ? tf('{0} NÚCLEOS', s.pcores) : ''],
-    ['gpu', 'gpu', 'GPU', s.gpu || '—', s.vram ? s.vram + ' GB' : ''],
-    ['ram', 'ram', 'RAM', (s.memType ? s.memType + ' · ' : '') + ramGB + ' GB', s.memType || ''],
-    ['disk', 'disk', 'DISCO', s.size ? s.size + ' GB' : (s.disk || '—'), (s.dtype || '').toUpperCase()],
-  ];
-  const r = S.hres, on = r ? r.items.filter(x => x.state === 'on').length : 0, tot = r ? r.items.length : 0, hp = tot ? Math.round(on / tot * 100) : 0;
-  return `<div class="hban st"><span class="ptile">${ico('bolt')}</span><div class="hbx"><b>Otimize seu PC</b><span>Veja o que cada ajuste ganha e perde antes de ativar.</span></div><button class="btn" id="gopt">Abrir Ajustes</button></div>
-<div class="mgrid">${cards.map(([k, ic, t, name, tag]) => `<div class="card st mc" style="--mc:${LV_COL[k]}"><div class="mh"><span class="mk">${ico(ic)}${t}</span><b class="mv" data-lv="${k}">${la[k] != null ? la[k] : 0}%</b></div><div class="mrow"><div class="mnm" title="${esc(name)}">${esc(name)}</div>${tag ? `<span class="mt">${esc(tag)}</span>` : ''}</div><svg class="spk" viewBox="0 0 240 40" preserveAspectRatio="none"><path data-sp="${k}" d="${sparkD(L[k])}"/></svg></div>`).join('')}</div>
-<div class="hdual"><div class="card st"><div class="mk2">${ico('gauge')}STATUS DE OTIMIZAÇÃO</div><div class="rgw"><div class="rgc"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" id="ring" cx="50" cy="50" r="42"/></svg><b><span id="nl">0</span>%</b></div><div class="rgr"><div class="rrow">Ajustes disponíveis<span class="nb">${S.tweaks.length}</span></div><div class="rrow">Ajustes ativos<span class="nb ok" id="na">0</span></div></div></div></div>
-<div class="card st"><div class="mk2">${ico('pulse')}SAÚDE DO SISTEMA</div><div class="rgw"><div class="rgc"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" style="stroke-dashoffset:${264 * (1 - hp / 100)}"/></svg><b>${hp}%</b></div><div class="rgr"><b class="hs-t">${r ? 'Análise concluída' : 'Análise ainda não realizada'}</b><p class="mu sm">${r ? tf('{0} de {1} recursos ativados.', on, tot) : 'Execute a análise para ver o resultado.'}</p><button class="btn" id="gohealth">${r ? 'Analisar novamente' : 'Executar análise'}</button></div></div></div></div>
-<div class="card st hinf"><div><small>SISTEMA OPERACIONAL</small><b>${esc(s.os || 'Windows')}</b></div><div><small>VERSÃO</small><b>${esc(s.dver || s.ver || '—')}</b></div><div><small>TEMPO LIGADO</small><b id="upt">${fmtUp(upNow())}</b></div><div><small>MODELO DO DISCO</small><b>${esc(s.disk || '—')}</b></div></div>`;
-};
-function paintLive() {
-  if (page !== 'home') return; const L = liveS(), d = L.last; if (!d) return;
-  for (const k of ['cpu', 'gpu', 'ram', 'disk']) { const e = $(`[data-lv="${k}"]`), p = $(`[data-sp="${k}"]`); if (e) e.textContent = d[k] + '%'; if (p) p.setAttribute('d', sparkD(L[k])); }
-  const u = $('#upt'); if (u) u.textContent = fmtUp(upNow());
-}
+let paintLive = () => {}; // definida em telas.js
 function liveInit() {
   if (S.liveInit) return; S.liveInit = true;
   api.onLive(d => { const L = liveS(); for (const k of ['cpu', 'gpu', 'ram', 'disk']) { L[k].push(d[k]); if (L[k].length > LIVE_N) L[k].shift(); } L.last = d; S.up = d.up; S.upAt = Date.now(); paintLive(); });

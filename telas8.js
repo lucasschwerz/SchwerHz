@@ -4,7 +4,7 @@ Object.assign(IC, { flag: 'M5 21V4M5 5h12l-2.500 4L17 13H5', code: 'M8 7l-5 5 5 
 // ---------- análise única ----------
 const mons = () => (S.mon && S.mon.list) || (S.detF && S.detF.mons) || [];
 const thNow = () => S.detF ? FPS.thieves({ ...S.detF, mons: mons(), hz: S.mhz }, prof()) : null;
-const found = () => S.hres ? ACH.merge({ th: thNow(), health: S.hres.items, tw: lvlSet().filter(t => S.tst && S.tst[t.id] !== true), bios: S.bios && S.bios.items }) : null;
+const found = () => S.hres ? ACH.merge({ th: thNow(), health: S.hres.items, tw: lvlSet().filter(t => S.tst && !twOk(t.id)), bios: S.bios && S.bios.items }) : null;
 // em que pé está cada item lido, com palavras de verdade no lugar de "Ativado" e "Desativado"
 const HST = { xmp: ['Na velocidade certa', 'Abaixo da velocidade'], channels: ['Dois ou mais pentes', 'Um pente só'], refresh: ['Na taxa máxima', 'Abaixo da máxima'], power: ['Certo para jogar', 'Dá para melhorar'], stability: ['Sem erros', 'Com erros'] }, hSt = x => x.state === 'on' ? (HST[x.id] || ['Ligado'])[0] : x.state === 'off' ? (HST[x.id] || [0, 'Desligado'])[1] : x.src === 'bios' ? 'Só na BIOS' : x.id === 'stability' ? 'Sem erros' : 'O Windows não informa';
 const FXA = { tw: 'Resolver' };
@@ -29,7 +29,7 @@ hScan = async function () { // só lê: não precisa perguntar antes
     const [f, m] = await Promise.all([api.fpsScan().catch(() => null), api.monList(true).catch(() => null)]); if (m && m.list) S.mon = m;
     if (f && f.ok) { S.detF = { ...f, mons: (m && m.list) || [] }; detCalc(); S.detT = Date.now(); } S.hstep = 1;
     const h = await api.healthFull(); hStep(7, 'O que o anti-cheat pede'); if (!S.bios) { S.bios = await api.biosGet().catch(() => null); if (S.bios && !S.bios.items) S.bios = null; }
-    S.hres = h && h.items ? h : null; if (!S.hres) toast('A análise falhou.', 'err'); else { stSet({ a: 1 }); await refreshState().catch(() => {}); }
+    S.hres = h && h.items ? h : null; if (!S.hres) toast('A análise falhou.', 'err'); else { await refreshState().catch(() => {}); }
   } catch { S.hres = null; toast('A análise falhou.', 'err'); }
   S.hscan = false; S.hstep = 0; if (page === 'health') go('health'); else if (page === 'home') redraw('home');
 };
@@ -42,16 +42,8 @@ async function foundFix(el) {
   if (i.fix.id === 'steam') { toast('Abrindo a Steam...'); return api.fpsOpen('steam'); } if (i.fix.id === 'mon') { S.hwt = 'mon'; return go('hw'); } if (i.fix.id === 'ver') { S.bv = 'ver'; S.bvt = ''; return go('bios'); } if (i.fix.id === 'bios') return biosAna(true);
 }
 
-// ---------- primeiros passos ----------
+// ---------- lembretes da tela inicial ----------
 const stGet = () => ls('lbst', {}), stSet = p => lsSet('lbst', { ...stGet(), ...p });
-const steps3 = () => { const s = stGet(), left = lvlSet().filter(t => !S.tst || S.tst[t.id] !== true).length; return [
-  ['a', 'heart', 'Analise o PC', 'O programa lê tudo e mostra o que mudar, do mais importante para o menos.', !!(s.a || S.hres), 'Analisar agora', 'id="gohealth"'],
-  ['b', 'bolt', 'Ative o que dá FPS', 'Uma lista feita para as suas peças. Você confere cada item antes.', !!(s.b || (S.tst && !left)), 'Ver e ativar', 'id="rec"'],
-  ['c', 'gauge', 'Procure os ladrões de FPS', 'Uma leitura rápida do que tira quadros sem você ver. Não muda nada.', !!(s.c || s.a), 'Procurar', 'data-gv="det"']]; };
-const stepCard = () => {
-  if (stGet().off || !S.tst) return ''; const l = steps3(), i = l.findIndex(x => !x[4]); if (i < 0) return '';
-  return `<div class="card bl gst st"><div class="gsh"><span class="ptile">${ico('flag')}</span><div><b>Comece por aqui</b><small>São 3 passos. Nada muda sem você confirmar, e tudo pode ser desfeito na aba Restaurar.</small></div><button class="lnk mut" data-stoff>Ocultar</button></div><ol class="gsl">${l.map(([k, , t, d, ok, bt, at], n) => `<li class="${ok ? 'ok' : n === i ? 'now' : ''}"><span class="gsn">${ok ? ico('check') : n + 1}</span><div><b>${t}</b><small>${d}</small></div>${ok ? '<em>Feito</em>' : `<button class="btn sm ${n === i ? '' : 'alt'}" ${at}>${bt}</button>`}</li>`).join('')}</ol></div>`;
-};
 // ---------- o que muda por baixo ----------
 const NVN = { pow: ['Energia no máximo', 'A placa não baixa o clock no meio do jogo.', 'Ela gasta mais energia parada.'], tex: ['Texturas em alto desempenho', 'Um pouco menos de trabalho por quadro.', 'Texturas distantes ficam um pouco menos nítidas.'], hz: ['Maior taxa do monitor', 'O jogo usa a taxa máxima da tela mesmo quando pede outra.', ''], cap: ['Sem limite de quadros', 'Nada segura o FPS pelo driver.', 'Se você usa G-Sync com um limite de FPS, desmarque. Sem o limite, o FPS passa da taxa da tela e o G-Sync para de agir.'], lat: ['Latência baixa do driver desligada', 'O NVIDIA Reflex, dentro do jogo, faz isso melhor.', 'Se o seu jogo não tem Reflex e você usa o modo Ultra do driver, desmarque.'] };
 const NVK = { pow: ['274197361'], tex: ['13510289'], hz: ['6600001'], cap: ['277041154'], lat: ['8102046', '277041152', '390467'] };
@@ -130,7 +122,6 @@ const _go8 = go; go = function (p) { const old = page, r = _go8(p); if (old !== 
 document.addEventListener('click', async e => {
   const c = s => e.target.closest(s); let el;
   if (el = c('[data-afx]')) return foundFix(el); if (el = c('[data-afgo]')) return biosAna(true); if (el = c('[data-help]')) return helpModal(el);
-  if (c('[data-stoff]')) { stSet({ off: 1 }); redraw('home'); return toast('Guia oculto. Ele volta em Configurações.'); } if (c('[data-ston]')) { lsSet('lbst', {}); toast('O guia está de volta no Início, com o que falta.'); return go('home'); }
   if (el = c('[data-nvo]')) return nvModal(el); if (el = c('[data-pls]')) { const p = PLACES.find(x => x[0] === el.dataset.pls); return p && p[4](); }
   if (el = c('[data-tcopy]')) { const d = el.closest('[data-tec]'); await api.copy(tecText(d.dataset.tec, d._d)); return toast('Copiado!'); }
   if (el = c('[data-adm1]')) return busy(el, async () => { if (!(await api.elevate(el.dataset.adm1))) toast('Permissão de administrador não concedida.', 'err'); });

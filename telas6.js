@@ -18,17 +18,13 @@ function mirasSet(r) { // chega ao abrir o programa e quando o GitHub traz uma l
 }
 
 // ---------- monitor ----------
-const monN = m => m.n ? esc(m.n) : tf('Tela {0}', m.i), monLow = () => ((S.mon && S.mon.list) || []).filter(m => m.low);
-const _warn6 = renderWarn; renderWarn = function () {
-  _warn6(); const l = monLow().filter(m => !m.skip), e = $('#warn'); if (!e || !l.length || page !== 'home' || (S.mon && S.mon.pend)) return; const m = l[0]; // só no Início: nas outras telas, o aviso repetido atrapalha
-  e.insertAdjacentHTML('beforeend', `<div class="warn wat"><span class="bwi">${ico('mon')}</span><span class="wtx"><b>${tf('O monitor {0} está em {1} Hz, mas aceita {2} Hz', monN(m), m.cur, m.max)}</b><small>Em uma taxa menor o jogo parece menos liso, mesmo com FPS alto.</small></span><button class="lnk mut" data-monx="${esc(m.dev)}">Deixar assim</button><button class="btn" data-monh="${m.max}" data-mond="${esc(m.dev)}">${tf('Usar {0} Hz', m.max)}</button></div>`); i18n(e);
-};
+const monN = m => m.n ? esc(m.n) : tf('Tela {0}', m.i);
 const monPg = () => {
   const l = S.mon && S.mon.list; if (!l) return '<div class="card hwn2 st"><span class="ptile">' + ico('mon') + '</span><b>Lendo os monitores...</b></div>'; if (!l.length) return '<div class="card hwn2 st"><span class="ptile">' + ico('mon') + '</span><b>O Windows não informou os monitores.</b></div>';
   return `<div class="${l.length > 1 ? 'g2' : ''}">${l.map(m => `<div class="card bl pn st mnc"><div class="pnh"><span class="ptile">${ico('mon')}</span><div><h3>${monN(m)}</h3><p class="sub1">${m.w} × ${m.h}${m.main ? ` · ${tr('Tela principal')}` : ''}</p></div>${tg(m.low ? 'Abaixo do máximo' : 'No máximo', m.low ? 'y' : 'g', m.low ? 'warn' : 'check')}</div><div class="mhz"><b>${m.cur}<small>Hz</small></b><span class="sub1">${m.low ? tf('Este monitor aceita {0} Hz nesta resolução.', m.max) : 'É a maior taxa que o Windows oferece nesta resolução.'}</span></div>${m.rates.length > 1 ? `<div class="mrt"><small>Taxas nesta resolução</small><div>${m.rates.slice().reverse().map(r => `<button class="chip ${r === m.cur ? 'on' : ''}" data-monh="${r}" data-mond="${esc(m.dev)}" ${r === m.cur ? 'disabled' : ''}>${r} Hz</button>`).join('')}</div></div>` : ''}${m.low ? `<button class="btn" data-monh="${m.max}" data-mond="${esc(m.dev)}">${tf('Usar {0} Hz', m.max)}</button>` : ''}</div>`).join('')}</div>
 <div class="card sgr st mtop"><h3 class="gh">Seu monitor tem mais Hz do que aparece aqui?</h3>${[['Confira o cabo', 'Use DisplayPort ou o HDMI que veio com o monitor. Cabo antigo segura a taxa em 60 Hz.'], ['Confira onde o cabo está ligado', 'Ele precisa ir na placa de vídeo, não na placa-mãe.'], ['Confira o menu do próprio monitor', 'Alguns vêm com a taxa alta desligada, com nomes como Overclock ou DisplayPort 1.4.']].map(([t, d]) => `<div class="gtp"><span class="gdt">${ico('check')}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`;
 };
-const monDraw = () => { renderWarn(); if (page === 'hw' && S.hwt === 'mon') { const e = $('#hwx'); if (e) calm(() => { e.innerHTML = monPg(); i18n(e); }); } };
+const monDraw = () => { if (page === 'home') redraw('home'); if (page === 'hw' && S.hwt === 'mon') { const e = $('#hwx'); if (e) calm(() => { e.innerHTML = monPg(); i18n(e); }); } };
 const monLoad = fresh => api.monList(!!fresh).then(r => { S.mon = r; monDraw(); return r; }).catch(() => {});
 let monM = null, monT = null; const monClose = () => { clearInterval(monT); if (monM) monM.close(); monM = null; };
 function monAsk(r) { // se a imagem sumir, basta não clicar: quem volta é o processo principal, não esta janela
@@ -75,7 +71,6 @@ document.addEventListener('click', async e => {
   if (b && c('[data-mfo]')) { S.mfo = { ...S.mfo, [b.dataset.mbx]: !(S.mfo || {})[b.dataset.mbx] }; mDraw(b, true); b.querySelector('.mgr').scrollTop = 0; return; }
   if (b && (el = c('[data-mup]'))) return busy(el, async () => { const r = await api.mirasSync(true); toast(!r.ok ? r.err : r.same ? 'A lista já é a mais nova.' : 'Lista de miras atualizada!', r.ok ? '' : 'err'); });
   if (el = c('[data-monh]')) return monGo(el);
-  if (el = c('[data-monx]')) { S.mon = await api.monSkip(el.dataset.monx); renderWarn(); return toast('Certo, não aviso mais sobre este monitor'); }
   if (el = c('#bksv')) return busy(el, bkSave);
   if (el = c('#bkop')) return bkOpen();
 });

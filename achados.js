@@ -27,5 +27,16 @@
     const w = x => (W[x.id] || [50, 30])[x.lv === 'bad' ? 0 : 1];
     return { todo: o.map((x, i) => [x, i]).sort((a, b) => w(b[0]) - w(a[0]) || a[1] - b[1]).map(x => x[0]), ask, ok, bios: only };
   }
-  return { merge, W };
+  // tela inicial. todo: o que segura o jogo agora; warn: só para conferir; off: o que a pessoa mandou deixar como está
+  // tw: ajustes que rendem neste PC e estão desligados. power: qual deles é o de energia
+  const WT = { power: 79, gamemode: 68, nvidia: 66, bgrec: 76 };
+  function home({ th, tw, health, skip, power } = {}) {
+    const o = [], T = th || [], has = i => T.some(x => x.id === i && x.lv === 'bad'), S = skip || {};
+    for (const x of T) if (x.lv === 'bad' || x.lv === 'warn') o.push(x);
+    for (const id of tw || []) { if (id === power ? T.some(x => x.id === 'plan' && x.lv !== 'ok') : id === 'bgrec' && has('dvr')) continue; o.push({ id: 'tw:' + id, tw: id, lv: 'bad', fix: { k: 'tw', id } }); }
+    for (const x of health || []) if (x.id === 'stability' && x.state === 'off') o.push({ id: 'stability', lv: 'bad', t: ['O Windows registrou erros de hardware'], d: x.ev ? [x.ev] : null, how: x.adv ? [x.adv] : null, fix: null });
+    const w = x => x.tw ? WT[x.tw === power ? 'power' : x.tw] || 60 : (W[x.id] || [50, 30])[x.lv === 'bad' ? 0 : 1], on = o.filter(x => !S[x.id]).map((x, i) => [x, i]).sort((a, b) => w(b[0]) - w(a[0]) || a[1] - b[1]).map(x => x[0]);
+    return { todo: on.filter(x => x.lv === 'bad'), warn: on.filter(x => x.lv === 'warn'), off: o.filter(x => S[x.id]) };
+  }
+  return { merge, home, W };
 });

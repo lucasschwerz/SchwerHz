@@ -15,7 +15,7 @@ module.exports = function ({ psx, out, regGet, sys, plan, steamPath, load, log }
       if (u) steam = { inst: true, mode: Ladroes.steamMode(fs.readFileSync(at(u), 'utf8')) || 0 };
     } catch { steam = null; }
     const cores = os.cpus().length, tot = os.totalmem();
-    return { ok: true, at: Date.now(), gpus: j.gpus, outs: sd, nv: nv ? j.nv : null, dvr: j.dvr, plan: pl, ov: Energia.norm(ov), steam, bat: powerMonitor.isOnBatteryPower(), pcie: w, ram: { pct: Math.round((1 - os.freemem() / tot) * 100), top: Ladroes.top(j.procs, x => x.m).filter(x => x.v >= 300).slice(0, 3).map(x => ({ n: x.n, mb: Math.round(x.v) })) },
+    return { ok: true, at: Date.now(), gm: await regGet('HKCU\\Software\\Microsoft\\GameBar', 'AutoGameModeEnabled'), gpus: j.gpus, outs: sd, nv: nv ? j.nv : null, dvr: j.dvr, plan: pl, ov: Energia.norm(ov), steam, bat: powerMonitor.isOnBatteryPower(), pcie: w, ram: { pct: Math.round((1 - os.freemem() / tot) * 100), top: Ladroes.top(j.procs, x => x.m).filter(x => x.v >= 300).slice(0, 3).map(x => ({ n: x.n, mb: Math.round(x.v) })) },
       cpu: Ladroes.top(j.procs, x => x.c / j.ms / cores * 100).map(x => ({ n: x.n, exe: x.exe, p: Math.round(x.v) })).filter(x => x.p >= 1).slice(0, 6), mem: { run: s.memMHz, rated: s.memRated, mods: s.memMods } };
   });
   on('fps:open', k => k === 'steam' ? shell.openExternal('steam://open/settings').then(() => ({ ok: true })) : { ok: false });
