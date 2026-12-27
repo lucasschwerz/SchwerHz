@@ -32,6 +32,7 @@ export function literal(i: string, s: string, volta = 0): string | null {
   if ((i !== "pt" && i !== "es") || volta > 3) return null; const d = lit[i]!.get(s); if (d) return d;
   if (s.includes(", ")) { const l = s.split(", ").map((x) => lit[i]!.get(x)); if (l.every(Boolean)) return l.join(", "); }
   for (const m of mol[i]!) { const a = m.r.exec(s); if (a) return m.t.replace(/\{(\w)\}/g, (_, c) => { const v = a[m.n.indexOf(c) + 1] ?? ""; return literal(i, v, volta + 1) ?? v; }); }
+  if (/\. [A-Z]/.test(s)) { const l = s.trim().split(/(?<=\.) (?=[A-Z])/).map((x) => lit[i]!.get(x) ?? literal(i, x, 3)); if (l.length > 1 && l.every(Boolean)) return l.join(" "); } // avisos que a biblioteca junta em uma linha só
   if (/ · |; |\n/.test(s)) { let q = false; const r = s.split(/( · |; |\n)/).map((x, n) => { if (n % 2) return x; const y = literal(i, x.trim(), volta + 1); if (y) q = true; return y ?? x; }).join(""); if (q) return r; } return null;
 }
 // um texto que já saiu daqui traduzido não passa de novo pelos moldes: "Apagar o LED ao levantar o mouse" cairia em "{0} mouse"
