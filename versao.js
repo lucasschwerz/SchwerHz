@@ -5,7 +5,12 @@ const newer = (a, b) => { const p = s => String(s).replace(/^v/, '').split('.').
 const TAG = /^v?\d+\.\d+\.\d+$/, EXE = /^[\w.-]*setup[\w.-]*\.exe$/i;
 module.exports = ({ repo, location, json, text, wait = 1500 }) => { // location(url) = para onde a página redireciona; json e text = conteúdo; os três podem falhar
   const web = `https://github.com/${repo}/releases`, no = p => p.catch(() => null), nm = x => x.replace(/[ .]/g, '').toLowerCase();
-  const tag = async () => { const l = await no(location(web + '/latest')), m = l && decodeURIComponent(String(l)).match(/\/releases\/tag\/([^/?#]+)$/); return m && TAG.test(m[1]) ? m[1] : null; };
+  const tag = async () => { // se o repositório mudou de nome, o GitHub manda primeiro para o endereço novo e só depois para a versão
+    for (let u = web + '/latest', i = 0; i < 4; i++) {
+      const l = decodeURIComponent(String(await no(location(u)) || '')), m = l.match(/\/releases\/tag\/([^/?#]+)$/); if (m) return TAG.test(m[1]) ? m[1] : null;
+      if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/latest$/.test(l) || l === u) return null; u = l;
+    } return null;
+  };
   const lines = t => String(t || '').split(/\r?\n/).map(l => l.match(/^\s*([0-9a-f]{64})\s+\*?(.+?)\s*$/i)).filter(Boolean).map(m => ({ sha: m[1].toLowerCase(), name: m[2] }));
   async function api() {
     const j = await no(json(`https://api.github.com/repos/${repo}/releases/latest`)); if (!j || !j.tag_name) return null;

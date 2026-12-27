@@ -439,8 +439,9 @@ ipcMain.handle('cs2:install', async (_e, files) => {
   try { const backups = files.map(f => writeCfg(dir, f.name, f.text)).filter(Boolean).length; return { ok: true, dir, backups }; }
   catch { return { ok: false }; }
 });
-const getJSON = url => new Promise(res => {
+const getJSON = (url, d = 0) => new Promise(res => {
   const rq = require('https').get(url, { headers: { 'User-Agent': 'luquinhas-boost' }, timeout: 6000 }, r => {
+    if ([301, 302, 307, 308].includes(r.statusCode) && r.headers.location && d < 3) { r.resume(); let u = null; try { u = new URL(r.headers.location, url); } catch {} return res(u && u.protocol === 'https:' && u.host === new URL(url).host ? getJSON(u.href, d + 1) : null); } // repositório que mudou de nome: segue só dentro do mesmo site
     let b = ''; r.on('data', d => b += d); r.on('end', () => { try { res(JSON.parse(b)); } catch { res(null); } });
   });
   rq.on('error', () => res(null)); rq.on('timeout', () => { rq.destroy(); res(null); });
