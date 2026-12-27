@@ -30,28 +30,49 @@ jobs:
         run: mkdir -p out && npm test 2>&1 | tee out/unidade.txt
       - name: Instalador
         run: npx electron-builder --publish never 2>&1 | tee out/instalador-log.txt && ls -la dist
-      - name: Atualizar da 1.3.3 instalada
+      - name: Atualizar a 1.3.3 e a 1.6.2 instaladas
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
-          trap { "erro: $_ (linha $($_.InvocationInfo.ScriptLineNumber))" | Tee-Object -Append out/instalador.txt; break }
-          foreach ($i in 1..4) { gh release download v1.3.3 -p '*.exe' -D antiga-exe --clobber; if ($LASTEXITCODE -eq 0) { break }; "download da 1.3.3 falhou, tentativa $i" | Tee-Object -Append out/instalador.txt; Start-Sleep 15 }
-          $exe = "$env:LOCALAPPDATA\Programs\luquinhas-boost\Luquinhas Boost.exe"; $v = (Get-Content package.json | ConvertFrom-Json).version
+          function Diz($t) { $t | Tee-Object -Append out/instalador.txt | Out-Host }
+          trap { Diz "erro: $_ (linha $($_.InvocationInfo.ScriptLineNumber))"; break }
+          $dir = "$env:LOCALAPPDATA\Programs\luquinhas-boost"; $antes = "$dir\Luquinhas Boost.exe"; $exe = "$dir\SchwerHz.exe"; $v = (Get-Content package.json | ConvertFrom-Json).version
+          $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; $dados = "$env:APPDATA\luquinhas-boost"; $plano = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11'
+          $area = [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs')
+          function Atalhos { ($area | ForEach-Object { Get-ChildItem $_ -Recurse -Filter *.lnk -ErrorAction SilentlyContinue } | Where-Object { $_.Name -match 'Luquinhas|Schwer' } | ForEach-Object { $_.Name + ' > ' + (Split-Path (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).TargetPath -Leaf) } | Sort-Object) -join ' | ' }
+          function Inicio { $p = Get-ItemProperty $run -ErrorAction SilentlyContinue; if ($p) { ($p.PSObject.Properties | Where-Object { "$($_.Value)" -match 'luquinhas-boost' } | ForEach-Object { "$($_.Name) = $($_.Value)" }) -join ' | ' } }
+          function Nomes { (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match 'Luquinhas|Schwer' } | ForEach-Object { $_.DisplayName }) -join ' | ' }
           # o instalador silencioso às vezes devolve o controle antes de terminar: espera a versão certa aparecer e tenta de novo se preciso
-          function Instalar($arq, $quer) {
+          function Instalar($arq, $quer, $onde) {
             foreach ($t in 1..3) {
               $p = Start-Process $arq -ArgumentList '/S' -Wait -PassThru; $s = 0
-              while ($s -lt 60) { if ((Test-Path $exe) -and (Get-Item $exe).VersionInfo.ProductVersion.StartsWith($quer)) { Start-Sleep 2; "instalou $quer na tentativa $t, espera de $s s, codigo $($p.ExitCode)" | Tee-Object -Append out/instalador.txt | Out-Host; return }; Start-Sleep 2; $s += 2 }
-              "tentativa $t de $quer nao terminou, codigo $($p.ExitCode)" | Tee-Object -Append out/instalador.txt | Out-Host
+              while ($s -lt 60) { if ((Test-Path $onde) -and (Get-Item $onde).VersionInfo.ProductVersion.StartsWith($quer)) { Start-Sleep 3; Diz "instalou $quer na tentativa $t, espera de $s s, codigo $($p.ExitCode)"; return }; Start-Sleep 2; $s += 2 }
+              Diz "tentativa $t de $quer nao terminou, codigo $($p.ExitCode)"
             }
             throw "instalador da $quer nao funcionou"
           }
-          Instalar (Get-ChildItem antiga-exe/*.exe).FullName '1.3.3'
-          Instalar (Get-ChildItem 'dist/*Setup*.exe').FullName $v
-          $p = Start-Process $exe -PassThru; Start-Sleep 12
-          if (-not (Get-Process 'Luquinhas Boost' -ErrorAction SilentlyContinue)) { 'o programa instalado nao abriu' | Tee-Object -Append out/instalador.txt; exit 1 }
-          'programa instalado abriu' | Tee-Object -Append out/instalador.txt
-          Get-Process 'Luquinhas Boost' | Stop-Process -Force
+          function Abre($onde, $nome) { $null = Start-Process $onde -PassThru; Start-Sleep 20; if (-not (Get-Process $nome -ErrorAction SilentlyContinue)) { throw "$nome instalado nao abriu" }; Get-Process $nome | Stop-Process -Force; Start-Sleep 2 }
+          function Confere($n, $ok, $x) { if ($ok) { Diz "PASS $n $x" } else { Diz "FAIL $n $x"; $script:ruim = 1 } }
+          $ruim = 0; $novoNome = [regex]::Match((Get-Content main.js -Raw -Encoding utf8), "LBN = '([^']+)'").Groups[1].Value
+          foreach ($de in '1.3.3', '1.6.2') {
+            foreach ($i in 1..4) { gh release download "v$de" -p '*.exe' -D "antiga-exe/$de" --clobber; if ($LASTEXITCODE -eq 0) { break }; Diz "download da $de falhou, tentativa $i"; Start-Sleep 15 }
+            Instalar (Get-ChildItem "antiga-exe/$de/*.exe").FullName $de $antes
+            # quem já usava: inicia com o Windows, com o plano de energia do programa e com o nome antigo nele
+            New-Item -ItemType Directory -Force $dados | Out-Null
+            '{"applied":["ultimate"],"orig":{},"planV":2,"fxV":1,"nvV":2,"auto":{"startup":true,"background":true},"marca":"fica"}' | Set-Content "$dados\cfg.json" -Encoding utf8NoBOM
+            powercfg -duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c $plano 2>&1 | Out-Null; powercfg /changename $plano 'Luquinhas Boost'
+            Abre $antes 'Luquinhas Boost'; Diz "antes ($de): atalhos [$(Atalhos)] inicio [$(Inicio)] programas [$(Nomes)]"
+            # a atualização de verdade acontece com o programa aberto
+            $null = Start-Process $antes -ArgumentList '--hidden' -PassThru; Start-Sleep 8
+            Instalar (Get-ChildItem 'dist/*Setup*.exe').FullName $v $exe
+            Confere 'exe antigo saiu' (-not (Test-Path $antes)); $a = Atalhos; Confere 'atalhos so com o nome novo' ($a -eq 'SchwerHz.lnk > SchwerHz.exe | SchwerHz.lnk > SchwerHz.exe') $a; $a = Nomes; Confere 'um programa so na lista do Windows' ($a -match '^SchwerHz [\d.]+$') $a
+            Get-Process 'SchwerHz' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2; Abre $exe 'SchwerHz'
+            $a = Inicio; Confere 'inicia com o Windows pelo exe novo' (($a -match 'SchwerHz\.exe') -and ($a -notmatch 'Luquinhas Boost') -and ($a -notmatch ' \| ')) $a
+            $c = Get-Content "$dados\cfg.json" -Raw -Encoding utf8 | ConvertFrom-Json; Confere 'dados continuam na mesma pasta' ($c.marca -eq 'fica' -and $c.applied -contains 'ultimate')
+            $a = (Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes\$plano").FriendlyName; Confere 'plano de energia com o nome novo' ($a -ceq $novoNome) $a
+            powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e; powercfg /delete $plano; Remove-Item "$dados\cfg.json"
+          }
+          if ($ruim) { exit 1 }
       - name: Teste no Windows, vindo da 1.3.3
         timeout-minutes: 30
         run: |
@@ -86,6 +107,6 @@ jobs:
           if gh release view "$T" >/dev/null 2>&1; then gh release delete "$T" --yes; fi # rascunho que sobrou de uma tentativa anterior
           # impressão digital do instalador, para o programa conferir sem gastar o limite de consultas da API do GitHub
           ls dist/*Setup*.exe | wc -l | grep -qx 1; F=$(ls dist/*Setup*.exe); N=$(basename "$F" | tr ' ' '.'); echo "$(sha256sum < "$F" | cut -d' ' -f1)  $N" > SHA256.txt; cat SHA256.txt
-          gh release create "$T" "$F" SHA256.txt --draft --target "$GITHUB_SHA" --title "Luquinhas Boost $V" --notes-file "docs/notas-$V.md"
+          gh release create "$T" "$F" SHA256.txt --draft --target "$GITHUB_SHA" --title "SchwerHz $V" --notes-file "docs/notas-$V.md"
           gh release view "$T" --json assets --jq '.assets[].name' | grep -Fx "$N" # o nome publicado tem de ser o mesmo do SHA256.txt
           gh release edit "$T" --draft=false --latest

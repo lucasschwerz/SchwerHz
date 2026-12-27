@@ -8,7 +8,7 @@ const lowPriority = () => {
   const P = os.constants.priority.PRIORITY_BELOW_NORMAL, set = pid => { try { os.setPriority(pid, P); } catch {} };
   set(process.pid); try { for (const x of app.getAppMetrics()) set(x.pid); } catch {}
 };
-const BRAND = 'Luquinhas Boost';
+const BRAND = 'SchwerHz';
 const GITHUB_REPO = 'lucasschwerz/luquinhas-boost'; // usuario/repositorio do GitHub (aviso de atualizacao)
 const DISCORD = ''; // cole aqui o link do seu servidor (ex: https://discord.gg/xxxx)
 
@@ -206,10 +206,15 @@ const T = [
 const fxUpgrade = async () => { const c = load(); if (c.fxV || !(c.applied || []).includes('visualfx')) return; const r = await fxSet('-,-,-,-,-,-,-,-,-,-,1,2'); if (r.ok && await run(R(VFX, 'VisualFXSetting', 'REG_DWORD', 3))) { const n = load(); n.fxV = 1; save(n); } };
 // Plano de energia do programa: o Alto desempenho do Windows, com nome próprio e com a tela e a suspensão em "nunca" quando o PC está na tomada.
 // Na bateria fica como o Windows define, para um notebook não descarregar com a tela acesa.
-const LBP = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', LBN = '𝙇𝙪𝙦𝙪𝙞𝙣𝙝𝙖𝙨 𝘽𝙤𝙤𝙨𝙩🧙‍♂️', planTune = async () => {
+const LBP = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11', LBN = '𝙎𝙘𝙝𝙬𝙚𝙧𝙃𝙯 🧙‍♂️', planTune = async () => {
   const set = (sub, v) => runx(`powercfg /setacvalueindex ${LBP} ${sub} ${v} 0`), a = await runx(`powercfg /changename ${LBP} "${LBN}" "Alto desempenho do Windows, com a tela e a suspensão em nunca"`);
   const b = await set('7516b95f-f776-4464-8c53-06167f40cc99', '3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e'), z = await set('238c9fa8-0aad-41ed-83f4-97be242c8f20', '29f6c1db-86da-48c5-9fdb-f2b67b1f44da');
-  if (!z.ok) log('plano de energia: este PC não aceitou a suspensão em nunca. ' + z.err); if (a.ok && b.ok) { const c = load(); c.planV = 2; save(c); } return a.ok && b.ok;
+  if (!z.ok) log('plano de energia: este PC não aceitou a suspensão em nunca. ' + z.err); if (a.ok && b.ok) { const c = load(); c.planV = 2; c.planN = LBN; save(c); } return a.ok && b.ok;
+};
+// até a 1.6.2 o programa se chamava Luquinhas Boost: quem já tem o plano só recebe o nome novo, sem mexer em nada dentro dele
+const planName = async () => {
+  const c = load(); if (c.planN === LBN || !(c.applied || []).includes('ultimate') || !(await out('powercfg', ['/list'])).toLowerCase().includes(LBP)) return;
+  if ((await runx(`powercfg /changename ${LBP} "${LBN}"`)).ok) { const n = load(); n.planN = LBN; save(n); }
 };
 // até a 1.5.0 o plano era cópia do Desempenho Máximo. Quem já usava recebe o novo uma única vez, com as opções que outros ajustes gravaram dentro dele
 const planUpgrade = async () => {
@@ -551,7 +556,7 @@ ipcMain.handle('link', () => DISCORD && shell.openExternal(DISCORD));
 let win = null, mod = null, novos = null, novos3 = null, novos4 = null, novos6 = null, novos8 = null, hidn = null;
 function createWindow(min) {
   min = min === true; if (win && !win.isDestroyed()) { if (min) return win; if (win.isMinimized()) win.restore(); win.show(); win.focus(); return win; }
-  if (!min) slept = false; win = new BrowserWindow({ show: !min, width: 1240, height: 800, minWidth: 1000, minHeight: 640, backgroundColor: '#0a0a0a', autoHideMenuBar: true, titleBarStyle: 'hidden', titleBarOverlay: { color: '#0a0a0a', symbolColor: '#c4b5fd', height: 36 }, icon: path.join(__dirname, 'icon.png'),
+  if (!min) slept = false; win = new BrowserWindow({ show: !min, width: 1240, height: 800, minWidth: 1000, minHeight: 640, backgroundColor: '#0a0a0a', autoHideMenuBar: true, titleBarStyle: 'hidden', titleBarOverlay: { color: '#0a0a0a', symbolColor: '#ffb3b7', height: 36 }, icon: path.join(__dirname, 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, backgroundThrottling: true } });
   if (min) win.minimize(); win.loadFile('index.html'); win.on('closed', () => { win = null; liveStop(); if (hidn) hidn.closeAll(); });
   for (const ev of ['focus', 'blur', 'show', 'hide', 'minimize', 'restore']) win.on(ev, liveSync);
@@ -599,10 +604,10 @@ else {
     // depois da 1a vez que o usuario pediu administrador, abre sempre como administrador
     if (!adminNow && load().alwaysAdmin && !process.argv.includes('--hidden') && await doElevate()) return; // escondido no logon: sem janela de UAC
     if (!process.argv.includes('--hidden')) sys().catch(() => {}); setTimeout(tidy, 60000); // já vai lendo as peças enquanto a janela abre
-    planUpgrade().catch(() => {}).then(fxUpgrade).catch(() => {}).then(nvUpgrade).catch(() => {}).then(() => gbar.sync()).catch(() => {}); // só depois de saber se há permissão de administrador
+    planUpgrade().catch(() => {}).then(planName).catch(() => {}).then(fxUpgrade).catch(() => {}).then(nvUpgrade).catch(() => {}).then(() => gbar.sync()).catch(() => {}); // só depois de saber se há permissão de administrador
     mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), energy: async pw => { const p = FPS.profile(await sys()); return p.power !== 'pmode' ? null : { ok: Energia.fine(String(pw), await regGet(Energia.KEY, Energia.VAL), p.kind) }; }, hags: async () => { const s = await hags(); return { ...s, text: Hags.text(s) }; }, isAdmin: () => adminNow, gameRunning: () => game.running() });
     novos = require('./novos')({ fala, game, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => game.running(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysP = null; }, ver: app.getVersion(), logPath, T });
-    novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, playing: () => game.running(), isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'Luquinhas Boost', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
+    novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, playing: () => game.running(), isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'SchwerHz', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
     novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start(); require('./novos5')({ psx: wt.ps, out, regGet, sys, plan: plan0, steamPath, load, log }); require('./novos7')({ log }); novos8 = require('./novos8')({ log, win: () => win });
     novos6 = require('./novos6')({ T, fala, psx: wt.ps, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver: app.getVersion(), logPath, plan: activePlan, monitors: () => novos4.monitors(), isAdmin: () => adminNow, win: () => win, showWindow: createWindow, send: sendAll }); novos6.start();
     // aba Mouse: a janela só enxerga aparelhos das marcas que a biblioteca conhece, e só a página do próprio programa

@@ -1,4 +1,4 @@
-// O "Bridge" é um programa à parte do OpenMouse, que troca perfis por jogo e guarda macros no PC. O Luquinhas Boost não usa: o que depende dele fica desligado.
+// O "Bridge" é um programa à parte do OpenMouse, que troca perfis por jogo e guarda macros no PC. O SchwerHz não usa: o que depende dele fica desligado.
 const nao = async (): Promise<never> => { throw new BridgeHttpError(503, "Sem Bridge."); };
 export class BridgeHttpError extends Error { status: number; constructor(status: number, message = "") { super(message); this.status = status; } }
 export const isBridgeHidActive = () => false, bridgeEmptyResultMessage = (_d: unknown) => "";

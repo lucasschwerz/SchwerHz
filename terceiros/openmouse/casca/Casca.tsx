@@ -1,4 +1,4 @@
-// Casca.tsx - a aba Mouse do Luquinhas Boost: cabeçalho, escolha do mouse, abas e avisos com a cara do app. Os cartões de cada ajuste são os do OpenMouse.
+// Casca.tsx - a aba Mouse do SchwerHz: cabeçalho, escolha do mouse, abas e avisos com a cara do app. Os cartões de cada ajuste são os do OpenMouse.
 import { Activity, ChevronDown, ChevronRight, Check, Heart, Info, Mouse, RotateCw, Ruler, Save, Search, Undo2, Usb, Wifi } from "lucide-react";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as control from "../fonte/src/device/controller";

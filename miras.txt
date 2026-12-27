@@ -1,4 +1,4 @@
-# Miras dos jogadores profissionais usadas pelo Luquinhas Boost.
+# Miras dos jogadores profissionais usadas pelo SchwerHz.
 # O programa baixa este arquivo sozinho. Salvou aqui na branch main, todo mundo recebe em até 3 horas, sem versão nova.
 #
 # Uma linha por jogador: nome | código da mira

@@ -1,6 +1,6 @@
 {
   "name": "luquinhas-boost",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "main": "app.js",
   "scripts": {
     "start": "electron .",
@@ -17,7 +17,7 @@
     "preact": "10.29.8"
   },
   "build": {
-    "productName": "Luquinhas Boost",
+    "productName": "SchwerHz",
     "appId": "com.luquinhas.boost",
     "win": {
       "icon": "icon.ico",
@@ -26,14 +26,14 @@
       ],
       "requestedExecutionLevel": "asInvoker"
     },
-    "copyright": "Luquinhas Boost",
+    "copyright": "SchwerHz",
     "nsis": {
       "oneClick": true,
       "perMachine": false,
       "deleteAppDataOnUninstall": false,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "shortcutName": "Luquinhas Boost",
+      "shortcutName": "SchwerHz",
       "runAfterFinish": true
     },
     "files": [

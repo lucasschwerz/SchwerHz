@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s), RAD = Math.PI / 180, B = document.body, cfg = await api.cfg(), { Motor } = MOTOR, seq = (cfg.seq || []).filter(id => CENAS.POR[id]), LI = { en: 0, es: 1 }[cfg.lang];
   window.I18N = {}; /* o arquivo de textos do programa se junta a ele */ if (LI !== undefined) await new Promise(ok => { const s = document.createElement('script'); s.src = '../idiomas.js'; s.onload = s.onerror = ok; document.head.append(s); });
   const DIC = LI !== undefined && typeof IDIOMAS !== 'undefined' ? IDIOMAS : null, t = (s, ...a) => { let v = DIC && DIC[s] ? DIC[s][LI] : s; a.forEach((x, i) => { v = v.split('{' + i + '}').join(x); }); return v; };
-  const nf = (v, d = 0) => Number(v).toLocaleString(cfg.lang === 'en' ? 'en-US' : cfg.lang === 'es' ? 'es-ES' : 'pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true }), ac = cfg.acento || [168, 85, 247];
+  const nf = (v, d = 0) => Number(v).toLocaleString(cfg.lang === 'en' ? 'en-US' : cfg.lang === 'es' ? 'es-ES' : 'pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true }), ac = cfg.acento || [239, 43, 54];
   document.documentElement.style.setProperty('--ac', ac.join(',')); if (cfg.onac) document.documentElement.style.setProperty('--onac', cfg.onac); document.documentElement.lang = cfg.lang || 'pt-BR'; if (cfg.calmo) B.classList.add('calmo');
 
   // ---------- tela ----------

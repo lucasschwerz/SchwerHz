@@ -22,7 +22,7 @@ module.exports = function (X) {
     const ok = Object.values(res).filter(Boolean).length, c = load(); c.auto = { ...autoGet(), last: Date.now() }; save(c);
     c.lastClean = Date.now(); save(c); act('clean', `Limpeza rápida: ${ok} ${ok === 1 ? 'item' : 'itens'}`, true);
     log(`limpeza automática: ${ok}/${items.length} ${JSON.stringify(res)}`);
-    try { new Notification({ title: 'Luquinhas Boost', body: fala('Limpeza automática: {0} de {1} itens concluídos.', ok, items.length) }).show(); } catch {}
+    try { new Notification({ title: 'SchwerHz', body: fala('Limpeza automática: {0} de {1} itens concluídos.', ok, items.length) }).show(); } catch {}
     return { ok, total: items.length };
   }
   // A limpeza automática usa o disco: se um jogo estiver aberto, ela espera (tenta de novo a cada 30 min) para não causar travadas.
@@ -41,11 +41,11 @@ module.exports = function (X) {
     let img = nativeImage.createFromPath(path.join(__dirname, process.platform === 'win32' ? 'icon.ico' : 'icon.png'));
     if (img.isEmpty()) img = nativeImage.createFromPath(path.join(__dirname, 'icon.png')).resize({ width: 32, height: 32 });
     tray = new Tray(img);
-    tray.setToolTip('Luquinhas Boost');
+    tray.setToolTip('SchwerHz');
     trayMenu();
     tray.on('click', showWindow); tray.on('double-click', showWindow);
   }
-  const trayMenu = () => { if (tray && !tray.isDestroyed()) tray.setContextMenu(Menu.buildFromTemplate([{ label: fala('Abrir Luquinhas Boost'), click: showWindow }, { type: 'separator' }, { label: fala('Encerrar'), click: () => app.quit() }])); };
+  const trayMenu = () => { if (tray && !tray.isDestroyed()) tray.setContextMenu(Menu.buildFromTemplate([{ label: fala('Abrir SchwerHz'), click: showWindow }, { type: 'separator' }, { label: fala('Encerrar'), click: () => app.quit() }])); };
   function setupMonitor() {
     const a = autoGet(), on = a.freq !== 'never';
     ensureTray(); // a bandeja existe sempre; so o agendamento da limpeza depende da frequencia
@@ -55,7 +55,7 @@ module.exports = function (X) {
   // chamado quando a janela fecha e o programa segue na bandeja (aviso so na primeira vez)
   function onHidden() {
     const c = load(); if (c.trayHint) return; c.trayHint = true; save(c);
-    try { new Notification({ title: 'Luquinhas Boost', body: fala('O programa continua em segundo plano na bandeja (perto do relógio). Para fechar de vez: botão direito no ícone → Encerrar.') }).show(); } catch {}
+    try { new Notification({ title: 'SchwerHz', body: fala('O programa continua em segundo plano na bandeja (perto do relógio). Para fechar de vez: botão direito no ícone → Encerrar.') }).show(); } catch {}
   }
   // ---------- Iniciar com o Windows ----------
   // Abre sempre SEM administrador. Até a 1.3.3 usava uma tarefa agendada com privilégio máximo; como o .exe fica numa pasta
@@ -249,7 +249,7 @@ module.exports = function (X) {
     if (!m || m[1] !== '2') { log('driver: ' + r.out.slice(0, 300)); const n = load(); if (n.drv && n.drv.upd[key]) { n.drv.upd[key].bad = 1; save(n); } return { ok: false, bad: true, err: 'O Windows Update recusou esse driver e nada mudou. Tente pelo próprio Windows Update.' }; }
     const n = load(); if (n.drv) { delete n.drv.upd[key]; save(n); } act('drivers', `Atualizou o driver "${u.n}"`); return { ok: true, reboot: m[2] === 'True', rp };
   });
-  async function drvDue() { const c = load(), d = DAYS[c.drvFreq]; if (!d || Date.now() - ((c.drv || {}).t || 0) < d * 864e5 || await gameRunning()) return; const l = Drv.parseScan((await psT(Drv.SCAN, 180000)).out); if (!l) return; const r = await drvCheck(l), k = Object.keys(r.upd).filter(i => Drv.main((l.find(d => d.key === i) || {}).cls)).length; /* som, bluetooth e o resto não viram aviso */ if (k) try { new Notification({ title: 'Luquinhas Boost', body: k === 1 ? fala('1 driver de vídeo, chipset ou rede tem versão nova. Nada foi instalado.') : fala('{0} drivers de vídeo, chipset ou rede têm versão nova. Nada foi instalado.', k) }).show(); } catch {} }
+  async function drvDue() { const c = load(), d = DAYS[c.drvFreq]; if (!d || Date.now() - ((c.drv || {}).t || 0) < d * 864e5 || await gameRunning()) return; const l = Drv.parseScan((await psT(Drv.SCAN, 180000)).out); if (!l) return; const r = await drvCheck(l), k = Object.keys(r.upd).filter(i => Drv.main((l.find(d => d.key === i) || {}).cls)).length; /* som, bluetooth e o resto não viram aviso */ if (k) try { new Notification({ title: 'SchwerHz', body: k === 1 ? fala('1 driver de vídeo, chipset ou rede tem versão nova. Nada foi instalado.') : fala('{0} drivers de vídeo, chipset ou rede têm versão nova. Nada foi instalado.', k) }).show(); } catch {} }
   setInterval(() => drvDue().catch(() => {}), 60 * 60 * 1000); setTimeout(() => drvDue().catch(() => {}), 3 * 60 * 1000);
 
   // ---------- Análise de BIOS / hardware ----------
@@ -299,10 +299,10 @@ module.exports = function (X) {
     add('memint', 'Integridade da Memória (Isolamento de Núcleo)', onoff(hv, 1, 0), 'windows', hv === null ? 'Valor não encontrado; o estado real é desconhecido.' : `Enabled = ${hv}`, 'É uma proteção de segurança. Desativá-la dá ganho pequeno e fica nas Otimizações, com aviso.');
     const gm = await regGet('HKCU\\Software\\Microsoft\\GameBar', 'AutoGameModeEnabled');
     add('gamemode', 'Modo de Jogo do Windows', onoff(gm, 1, 0), 'windows', gm === null ? 'Não definido: o Windows usa o padrão.' : `AutoGameModeEnabled = ${gm}`, '');
-    const pw = (await out('powercfg', ['/getactivescheme'])).trim(), pn = /7c1b5e30/i.test(pw) ? 'Luquinhas Boost' : (pw.match(/\(([^()]*)\)[^()]*$/) || [0, 'sem nome'])[1];
+    const pw = (await out('powercfg', ['/getactivescheme'])).trim(), pn = /7c1b5e30/i.test(pw) ? 'SchwerHz' : (pw.match(/\(([^()]*)\)[^()]*$/) || [0, 'sem nome'])[1];
     const en = X.energy ? await X.energy(pw) : null; // em notebook, Intel com dois tipos de núcleo e Ryzen de dois chips, o plano certo é outro
     if (en) add('power', 'Plano de energia', en.ok ? 'on' : pw ? 'off' : 'unknown', 'windows', pw ? `Plano ativo: ${pn}.` : 'Não consegui ler o plano ativo.', 'Para o seu processador, o indicado é o "Modo de Energia para Jogos", na aba Hardware, em CPU.');
-    else add('power', 'Plano de energia', /8c5e7fda|7c1b5e30|e9a42b02/i.test(pw) ? 'on' : pw ? 'off' : 'unknown', 'windows', pw ? `Plano ativo: ${pn}.` : 'Não consegui ler o plano ativo.', 'Os planos Luquinhas Boost e Alto Desempenho evitam que a CPU reduza o clock durante o jogo.');
+    else add('power', 'Plano de energia', /8c5e7fda|7c1b5e30|e9a42b02/i.test(pw) ? 'on' : pw ? 'off' : 'unknown', 'windows', pw ? `Plano ativo: ${pn}.` : 'Não consegui ler o plano ativo.', 'Os planos SchwerHz e Alto Desempenho evitam que a CPU reduza o clock durante o jogo.');
     const sb = (await ps('try{Confirm-SecureBootUEFI}catch{"ERR"}')).out;
     add('secureboot', 'Inicialização Segura (Secure Boot)', sb === 'True' ? 'on' : sb === 'False' ? 'off' : 'unknown', 'windows', sb === 'True' || sb === 'False' ? `Confirm-SecureBootUEFI = ${sb}` : 'Não foi possível consultar (BIOS legada ou falta de administrador).', 'Alguns anti-cheats (como o Vanguard do VALORANT no Windows 11) exigem Secure Boot e TPM 2.0.');
 
@@ -356,7 +356,7 @@ module.exports = function (X) {
     try {
       const i = found && Date.now() - found.t < 36e5 ? found.i : await Ver.info(app.getVersion()); if (!i || !i.asset) return { ok: false, err: 'A Release não tem um instalador (arquivo "Setup ... .exe").' };
       if (!i.asset.sha256) return { ok: false, err: 'A Release não traz o checksum SHA-256. Por segurança, a instalação automática foi bloqueada; baixe pela página da Release.' };
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-upd-')), dest = path.join(dir, 'LuquinhasBoost-Setup-' + i.v.replace(/[^\w.-]/g, '') + '.exe');
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-upd-')), dest = path.join(dir, 'SchwerHz-Setup-' + i.v.replace(/[^\w.-]/g, '') + '.exe');
       const r = await download(i.asset.url, dest, (g, t) => { try { e.sender.send('upd:progress', { g, t: t || i.asset.size }); } catch {} });
       if (r.sha.toLowerCase() !== i.asset.sha256.toLowerCase() || (i.asset.size && r.size !== i.asset.size)) { fs.rmSync(dir, { recursive: true, force: true }); return { ok: false, err: 'O arquivo baixado não confere com o checksum publicado. Download descartado.' }; }
       const sig = (await ps(`(Get-AuthenticodeSignature -LiteralPath '${dest.replace(/'/g, "''")}').Status`)).out || 'Unknown';

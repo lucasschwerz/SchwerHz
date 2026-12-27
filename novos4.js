@@ -45,12 +45,12 @@ module.exports = function ({ T, psx, load, save, log, act, win, game, repo, fetc
   // ---------- Backup ----------
   const opt = () => ({ tweaks: T.map(t => t.id), launch }); let last = null;
   on('bk:save', async d => {
-    const day = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), { filePath } = await dialog.showSaveDialog({ defaultPath: `backup-luquinhas-boost-${day}.json`, filters: [{ name: 'Backup do Luquinhas Boost', extensions: ['json'] }] }); if (!filePath) return { ok: false, cancel: true };
+    const day = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), { filePath } = await dialog.showSaveDialog({ defaultPath: `backup-schwerhz-${day}.json`, filters: [{ name: 'Backup do SchwerHz', extensions: ['json'] }] }); if (!filePath) return { ok: false, cancel: true };
     const c = load(), g = game.state().conf, a = c.auto || {}; fs.writeFileSync(filePath, Copia.pack({ ...d, tweaks: (c.applied || []).filter(i => T.some(t => t.id === i)), nv: c.nvSel, game: { report: g.report, extra: g.extra }, auto: { freq: a.freq, items: a.items, background: a.background } }, ver, Date.now()));
     act('cfg', 'Salvou um backup do programa'); return { ok: true, file: path.basename(filePath) };
   });
   on('bk:open', async () => {
-    const { filePaths } = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Backup do Luquinhas Boost', extensions: ['json'] }] }); if (!filePaths || !filePaths[0]) return { ok: false, cancel: true };
+    const { filePaths } = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Backup do SchwerHz', extensions: ['json'] }] }); if (!filePaths || !filePaths[0]) return { ok: false, cancel: true };
     if (fs.statSync(filePaths[0]).size > 1e6) return { ok: false, err: 'Este arquivo é grande demais para ser um backup do programa.' };
     const r = Copia.open(fs.readFileSync(filePaths[0], 'utf8'), opt()); last = r.ok ? r.data : null; return r;
   });

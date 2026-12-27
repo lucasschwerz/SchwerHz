@@ -1,4 +1,4 @@
-// Conversa com a janela do Luquinhas Boost, que é quem fala com o Windows. Só os pedidos que ela aceita (telas10.js) funcionam.
+// Conversa com a janela do SchwerHz, que é quem fala com o Windows. Só os pedidos que ela aceita (telas10.js) funcionam.
 type Resp = { mz: "r"; id: number; ok: boolean; v?: unknown };
 let n = 0; const espera = new Map<number, { ok: (v: any) => void; no: (e: Error) => void }>(), ouvintes = new Map<string, (d: any) => void>();
 export const dizer = (t: string, d: Record<string, unknown> = {}) => window.parent.postMessage({ mz: t, ...d }, "*");

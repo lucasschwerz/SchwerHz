@@ -1,5 +1,5 @@
 /* treino.css - 1.6.0: telas do treino (antes, pausa e resultado). Durante o treino nada disto existe na tela. 1rem = 16 px em 1080p e cresce junto com a tela */
-*{box-sizing:border-box;margin:0;padding:0}html{font-size:clamp(11px,min(1.4815vh,.8334vw),32px);--ac:168,85,247;--tx:#fff;--mu:#a7a3b8;--ok:#34d399;--am:#fbbf24;--no:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}html{font-size:clamp(11px,min(1.4815vh,.8334vw),32px);--ac:239,43,54;--tx:#fff;--mu:#a7a3b8;--ok:#34d399;--am:#fbbf24;--no:#fb7185}
 body{background:#000;color:var(--tx);font:400 1rem/1.5 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;overflow:hidden;user-select:none;height:100vh;-webkit-font-smoothing:antialiased}
 canvas#c{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
 #v{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .22s;background:rgba(8,8,9,.8)}

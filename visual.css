@@ -23,7 +23,7 @@ button.card:hover:not(:disabled),a.card:hover,.big2:hover,.hwb:hover,.adr:hover,
 .opH .ptile:not(.duo){width:40px;height:40px}.opH .ptile svg{width:20px;height:20px}
 .oh svg,.osec .oh svg,.osec.s-ok .oh svg,.osec.s-care .oh svg,.osec.s-lock .oh svg{padding:0;width:16px;height:16px;background:none;border:0;color:var(--mu)}.osec.s-ok .oh svg{color:var(--ok)}.osec.s-care .oh svg{color:#d99a2b}.osec.s-lock .oh svg{color:#e5686b}
 .vf.ok>span:first-child{color:var(--ok)!important}.vf.bad>span:first-child{color:#d99a2b!important}.lock .ptile{color:#e5686b!important}.gdt.g{color:var(--ok)!important}.gdt.y{color:#d99a2b!important}
-.lgB,.spm .spB{filter:none}
+
 .orb i,.orb .dot{display:none}.orb{width:auto;height:auto}.orb .oc{position:static;transform:none;width:64px;height:64px;border-radius:16px;border:0;background:var(--alt);color:var(--tx);box-shadow:none;display:grid;place-items:center}.orb .oc svg{width:28px;height:28px;filter:none}
 
 /* títulos de seção em caixa normal */
@@ -116,3 +116,8 @@ html[data-mode=light] .cs2c .cd .hl{color:var(--tx)}
 @media(max-width:1120px){.c2cf{grid-template-columns:minmax(0,1fr)}.lob .lof{grid-template-columns:minmax(0,1fr) auto auto}.lob .loc{grid-column:1/-1;grid-row:1}.c2vg{grid-template-columns:minmax(0,1fr)}}
 /* caixas de marcar no tom do tema */
 html:not([data-mode=light]) input[type=checkbox]{color-scheme:dark}
+.lnk.mut{color:var(--mu)}.lnk.mut:hover{color:var(--tx)}
+/* com a cor do programa em vermelho, perigo não pode depender só do vermelho: o selo fica cheio e o botão, só com contorno */
+html.acr .rsel.r{background:#ffd7d4!important;padding:0 8px;color:#7d0d10;font-weight:700}html.acr .rsel.r svg{color:#b3141a}html.acr[data-mode=light] .rsel.r{background:#7d0d10!important;color:#fff}html.acr[data-mode=light] .rsel.r svg{color:#ffc9c5}
+html.acr .tw.on .state{color:var(--tx)}
+html.acr .btn.red{background:none;color:#ffb4ae;box-shadow:inset 0 0 0 1.5px #f87171}html.acr .btn.red:hover{background:rgba(248,113,113,.14)}html.acr[data-mode=light] .btn.red{color:#8f1015;box-shadow:inset 0 0 0 1.5px #b3141a}

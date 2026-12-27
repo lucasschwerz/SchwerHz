@@ -5,7 +5,7 @@ $u=(Get-ItemProperty 'HKCU:\\Software\\Valve\\Steam\\ActiveProcess').ActiveUser;
 $l=@(foreach($i in $b.Keys){$p=$b[$i];$x=0;if($c.ContainsKey($i) -and $null -ne $c[$i]){$x=$p.TotalProcessorTime.TotalMilliseconds-$c[$i]};if($x -gt 20 -or $p.PrivateMemorySize64 -gt 100MB){@{n=$p.ProcessName;c=[math]::Round([math]::Max(0,$x));m=[math]::Round($p.PrivateMemorySize64/1MB);d=$(if($x -gt 60 -or $p.PrivateMemorySize64 -gt 300MB){[string]$p.Description}else{''})}}})
 @{gpus=$g;h=$d.HistoricalCaptureEnabled;ac=$d.AppCaptureEnabled;nv=$n;u=$u;ms=[math]::Round($m);p=$l}|ConvertTo-Json -Depth 3 -Compress #LBFPS`;
 // este programa, o próprio teste e partes do Windows que não dá para fechar ficam de fora
-const SKIP = /^(idle|system|registry|memory compression|secure system|dwm|csrss|wmiprvse|lsass|services|svchost|smss|wininit|winlogon|fontdrvhost|powershell|pwsh|conhost|luquinhas boost|electron|audiodg)$/i;
+const SKIP = /^(idle|system|registry|memory compression|secure system|dwm|csrss|wmiprvse|lsass|services|svchost|smss|wininit|winlogon|fontdrvhost|powershell|pwsh|conhost|luquinhas boost|schwerhz|electron|audiodg)$/i;
 const GAME = /^(cs2|valorant|fortniteclient|r5apex|rainbowsix|tslgame|cod\d*|vgc|easyanticheat|beservice)/i;
 function parse(out) {
   let j; try { j = JSON.parse(out); } catch { return null; } if (!j || !(j.ms > 0)) return null;

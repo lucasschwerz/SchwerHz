@@ -25,7 +25,7 @@ document.addEventListener("error", (e) => { const i = e.target as HTMLImageEleme
 
 // a janela manda o idioma, as cores do tema e, nos testes, um mouse de mentira
 const PREFS = "openmouse-interface-settings-v1"; let ligado = false;
-const pintar = (v: Record<string, string>, modo: string, calmo: boolean) => { const r = document.documentElement; for (const [k, x] of Object.entries(v)) r.style.setProperty(k, x); r.style.setProperty("--accent-rgb", (v["--acrgb"] || "168,85,247").split(",").join(" ")); r.dataset.mode = modo; r.dataset.interfaceTheme = modo === "light" ? "light" : "lb"; r.classList.toggle("reduce-interface-motion", calmo); };
+const pintar = (v: Record<string, string>, modo: string, calmo: boolean) => { const r = document.documentElement; for (const [k, x] of Object.entries(v)) r.style.setProperty(k, x); r.style.setProperty("--accent-rgb", (v["--acrgb"] || "239,43,54").split(",").join(" ")); r.dataset.mode = modo; r.dataset.interfaceTheme = modo === "light" ? "light" : "lb"; r.classList.toggle("reduce-interface-motion", calmo); };
 ouvir("tema", (d) => pintar(d.v, d.modo, d.calmo));
 ouvir("cfg", async (d) => {
   pintar(d.v, d.modo, d.calmo); if (ligado) return; ligado = true;

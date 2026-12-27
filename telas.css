@@ -150,7 +150,7 @@ html[data-mode=light] .ico[data-ic=gclub]{background:#15121b}
 @media(max-width:1120px){.gpg{grid-template-columns:1fr}.gmb{flex-wrap:wrap}}
 .bhero.gph{justify-content:flex-start}.gph .bhx{max-width:640px}.thc #thx{width:104px;min-width:0;flex:none}
 /* cor neutra (branco, prata): o botão das chaves e o raio da logo precisam contrastar */
-html.mono .sw.on::after,html.mono .sw.on::before{background:var(--onac)}html.mono:not([data-mode=light]) .lgL path{fill:#85858f}html.mono:not([data-mode=light]) .spL path{fill:#85858f}
+html.mono .sw.on::after,html.mono .sw.on::before{background:var(--onac)}html.mono:not([data-mode=light]) .lgL path{stroke:#85858f}html.mono:not([data-mode=light]) .spL path{stroke:#85858f}
 /* ===== 1.4.4 ===== */
 .c4{--nc:#f87171}.nvn{padding:12px 0 16px;border-top:1px solid var(--line)}
 /* anel e medidor da tela inicial: o brilho passa da borda do desenho sem ser cortado */

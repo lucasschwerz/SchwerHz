@@ -8,7 +8,7 @@ function hide(s, { user, host } = {}) {
 }
 const line = (a, b) => b === undefined || b === null || b === '' ? null : `${a}: ${b}`, block = (t, l) => l && l.length ? ['', t, ...l.map(x => '- ' + x)] : [];
 function build(d, now = new Date()) {
-  const s = d.sys || {}, l = [`Luquinhas Boost ${d.ver}`, now.toLocaleString('pt-BR'), '',
+  const s = d.sys || {}, l = [`SchwerHz ${d.ver}`, now.toLocaleString('pt-BR'), '',
     line('Windows', [s.os, s.dver, d.os].filter(Boolean).join(', ')), line('Processador', s.cpu), line('Placa de vídeo', [].concat(s.gpus || []).map(g => g.Name).filter(Boolean).join(', ') || s.gpu), line('Driver NVIDIA', d.drv),
     line('Memória', `${Math.round(parseFloat(s.ram) || 0)} GB ${s.memType || ''}, ${s.memMHz || '?'} MHz de ${s.memRated || '?'}, ${s.memMods || '?'} pente(s)`), line('Disco', [s.disk, s.dtype].filter(Boolean).join(', ')), line('Monitores', (d.mons || []).map(m => `${m.w}x${m.h} ${m.cur} Hz${m.low ? ` (aceita ${m.max})` : ''}`).join(', ')),
     line('Cabos de vídeo', d.outs ? d.outs.map(o => `${o.n || 'monitor sem nome'} em ${o.port || 'saída virtual'} de ${o.gpu || 'placa desconhecida'}${o.on ? '' : ' (desligado)'}`).join(', ') : 'o Windows não informou'),

@@ -12,7 +12,7 @@ const RULES = [ // [tipo, o que procurar no nome, no programa e na empresa]
   ['drv', /realtek|rtkaud|nahimic|\bwaves\b|dolby|synaptics|\belan\b|touchpad|precision touch|sound ?blaster|voicemeeter|\bvb-audio/i], ['sync', /onedrive|dropbox|google ?drive|drivefs|icloud|megasync/i],
   ['ok', /discord|steam|epicgames|epic games|eadesktop|ea app|ubisoft|upc\.exe|battle\.net|spotify|teams|skype|msedge|chrome|opera|brave|whatsapp|telegram|zoom|adobe|ccleaner|utorrent|bittorrent|itunes|cortana|gog ?galaxy|riotclient|overwolf|medal|curseforge|jusched|java update/i],
 ];
-const kind = e => { const s = [e.n, e.c, e.f, e.p].join(' '); if (/luquinhas/i.test(s)) return 'me'; const r = RULES.find(x => x[1].test(s)); return r ? r[0] : ''; };
+const kind = e => { const s = [e.n, e.c, e.f, e.p].join(' '); if (/luquinhas|schwerhz/i.test(s)) return 'me'; const r = RULES.find(x => x[1].test(s)); return r ? r[0] : ''; };
 const isOn = e => e.s === 'app' ? e.b === 2 || e.b === 4 : e.b < 0 || e.b % 2 === 0;
 const nice = e => { if (e.s === 'app') { const f = e.n.split('\\')[0].split('_')[0].split('.'); return f[f.length - 1].replace(/([a-z])([A-Z])/g, '$1 $2'); } const n = e.n.replace(/\.(lnk|url|exe|bat|cmd)$/i, '').replace(/_[0-9A-F]{16,}$/i, ''); return e.f && e.f.length > 2 && e.f.length < 48 && !/^(electron|squirrel|update|microsoft® windows)/i.test(e.f) ? e.f : n; };
 function parse(txt) {

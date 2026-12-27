@@ -1,4 +1,4 @@
-// gerar.mjs - junta a interface do OpenMouse (openmouse.tgz, sem mudanças) com a casca do Luquinhas Boost (pasta casca) e grava ../../mouse/.
+// gerar.mjs - junta a interface do OpenMouse (openmouse.tgz, sem mudanças) com a casca do SchwerHz (pasta casca) e grava ../../mouse/.
 // Uso, na raiz do projeto: node terceiros/openmouse/gerar.mjs [pasta de saída]. OM_TESTE=1 inclui os mouses de demonstração do OpenMouse, só para testes.
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
@@ -12,9 +12,9 @@ rmSync(FONTE, { recursive: true, force: true }); mkdirSync(FONTE); execFileSync(
 const TROCAS = { 'platform/analytics': 'sem-estatisticas.ts', 'platform/sound-manager': 'sem-som.ts', 'features/bridge/bridge': 'sem-bridge.ts', 'features/bridge/bridge-hid': 'sem-bridge.ts', 'features/bridge/bridge-status-store': 'sem-bridge.ts', 'shared/device-images': 'imagens.ts', 'shared/social-links': 'links.ts', 'features/devices/cards/KeyboardPanel': 'sem-teclado.ts' };
 const VAZIO = /\/(locales\/(fr|de|zh|ja|ko|ru|vi|ar|tr)|features\/(news|games)\/[^/]+)(\.tsx?)?$/, PREVIA = /\/preview\/(?!preview-modes)[^/]+(\.ts)?$/;
 const REMENDOS = [
-  ['device/device-clients.ts', 'export function createKeyboardClient(device: HIDDevice): KeyboardClient | null {', 'export function createKeyboardClient(device: HIDDevice): KeyboardClient | null {\n  if (true as boolean) return null; // Luquinhas Boost: só mouses'],
-  ['device/controller.ts', 'if (hasPendingChanges()) event.preventDefault();', '/* Luquinhas Boost: não prende o fechamento da janela */'],
-  ['device/controller.ts', 'if (status.batteryPercent === null || status.batteryState === "Full") return null;', 'if (status.batteryPercent === null || status.batteryState === "Full" || (globalThis as any).__lbPilha(status)) return null; // Luquinhas Boost: com pilha, o tempo restante seria chute'],
+  ['device/device-clients.ts', 'export function createKeyboardClient(device: HIDDevice): KeyboardClient | null {', 'export function createKeyboardClient(device: HIDDevice): KeyboardClient | null {\n  if (true as boolean) return null; // SchwerHz: só mouses'],
+  ['device/controller.ts', 'if (hasPendingChanges()) event.preventDefault();', '/* SchwerHz: não prende o fechamento da janela */'],
+  ['device/controller.ts', 'if (status.batteryPercent === null || status.batteryState === "Full") return null;', 'if (status.batteryPercent === null || status.batteryState === "Full" || (globalThis as any).__lbPilha(status)) return null; // SchwerHz: com pilha, o tempo restante seria chute'],
   ['i18n/index.ts', 'tables[locale] = table;', 'tables[locale] = (globalThis as any).__lbTextos.tabela(locale, table);'],
   ['i18n/index.ts', 'if (locale === "en") return en[key] ?? key;', 'if (locale === "en") return ((globalThis as any).__lbEn ??= (globalThis as any).__lbTextos.tabela("en", en))[key] ?? key;'],
   ['i18n/index.ts', 'export function tp(locale: InterfaceLocale, key: I18nKey, vars: Record<string, string | number>): string {', 'export function tp(locale: InterfaceLocale, key: I18nKey, vars: Record<string, string | number>): string { return (globalThis as any).__lbTextos.feito(tpBase(locale, key, Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, typeof v === "string" ? (globalThis as any).__lbTextos.exato(locale, v) ?? v : v])))); }\nfunction tpBase(locale: InterfaceLocale, key: I18nKey, vars: Record<string, string | number>): string {'],

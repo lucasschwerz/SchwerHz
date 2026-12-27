@@ -95,7 +95,7 @@ const riotClient = () => { try { const j = JSON.parse(fs.readFileSync(path.join(
   on('dns:set', async k => { if (!isAdmin()) return NEED; const d = await dnsRead(); if (!d) return dnsOut(d); if (k !== 'auto' && !DNS[k]) return { ok: false }; const i = parseInt(d.i); const r = await ps(k === 'auto' ? `Set-DnsClientServerAddress -InterfaceIndex ${i} -ResetServerAddresses -ErrorAction Stop` : `Set-DnsClientServerAddress -InterfaceIndex ${i} -ServerAddresses ${DNS[k].map(x => `'${x}'`).join(',')} -ErrorAction Stop`); await runx('ipconfig /flushdns'); const n = dnsOut(await dnsRead()); if (r.ok) act('utils', k === 'auto' ? 'Voltou o DNS para automático' : 'Trocou o DNS'); return r.ok && n.cur === k ? n : { ...n, ok: false, err: 'O Windows não aceitou o DNS.' }; });
 
   // ---------- Utilitários ----------
-  const con = c => run(`start "Luquinhas Boost" cmd /k "${c}"`).then(ok => ({ ok }));
+  const con = c => run(`start "SchwerHz" cmd /k "${c}"`).then(ok => ({ ok }));
   const U = {
     sfc: [1, () => con('sfc /scannow')], dism: [1, () => con('dism /online /cleanup-image /restorehealth')], chkdsk: [1, () => con('chkdsk C: /scan')],
     audio: [1, async () => { await runx('net stop Audiosrv /y'); await runx('net stop AudioEndpointBuilder /y'); await runx('net start AudioEndpointBuilder'); return runx('net start Audiosrv'); }],

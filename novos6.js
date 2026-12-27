@@ -56,14 +56,14 @@ module.exports = ({ T, fala, psx, out, load, save, log, act, engine, svcCapOf, r
     if (play && !cur) begin(play).catch(e => log('relatório da partida: ' + e.message));
     else if (!play && cur) {
       const r = finish(); if (!r || r.short) return;
-      try { const n = new Notification({ title: 'Luquinhas Boost', body: `${fala('Relatório da partida')}: ${r.name}. ${r.limit ? fala(SAY[r.limit]) + ' ' : ''}${r.notes.includes('hot') ? fala('A placa esquentou demais.') + ' ' : ''}${fala('Clique para ver.')}`.trim() }); n.on('click', () => { goTo = 'rep'; showWindow(); send('go:to', 'rep'); }); n.show(); } catch {}
+      try { const n = new Notification({ title: 'SchwerHz', body: `${fala('Relatório da partida')}: ${r.name}. ${r.limit ? fala(SAY[r.limit]) + ' ' : ''}${r.notes.includes('hot') ? fala('A placa esquentou demais.') + ' ' : ''}${fala('Clique para ver.')}`.trim() }); n.on('click', () => { goTo = 'rep'; showWindow(); send('go:to', 'rep'); }); n.show(); } catch {}
     }
   }
   on('rep:list', () => list()); on('rep:del', at => { put(list().filter(x => x.at !== at)); return list(); });
   on('go:pend', () => { const g = goTo, c = load(), a = c.after; goTo = null; if (a) upd(n => { delete n.after; }); return g || (a && isAdmin() && Date.now() - a.t < 18e4 ? a.k : null); }); // a janela foi aberta por um aviso: em que tela ela deve começar
 
   // ---------- texto para pedir ajuda ----------
-  const planName = async () => { const g = String(await plan() || '').toLowerCase(), N = { '381b4222': 'Equilibrado', '8c5e7fda': 'Alto desempenho', 'a1841308': 'Economia de energia', 'e9a42b02': 'Desempenho máximo', '7c1b5e30': 'Luquinhas Boost' }; return N[g.slice(0, 8)] || (g ? 'outro (' + g.slice(0, 8) + ')' : ''); };
+  const planName = async () => { const g = String(await plan() || '').toLowerCase(), N = { '381b4222': 'Equilibrado', '8c5e7fda': 'Alto desempenho', 'a1841308': 'Economia de energia', 'e9a42b02': 'Desempenho máximo', '7c1b5e30': 'SchwerHz' }; return N[g.slice(0, 8)] || (g ? 'outro (' + g.slice(0, 8) + ')' : ''); };
   async function report(x) {
     x = x || {}; const c = load(), nm = i => (T.find(t => t.id === i) || { n: i }).n, dt = t => new Date(t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }), m = list()[0];
     let lg = []; try { lg = fs.readFileSync(logPath(), 'utf8').split('\n').filter(Boolean).slice(-40); } catch {}

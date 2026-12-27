@@ -543,7 +543,6 @@ function liveOff() { api.liveStop(); }
   const s = document.createElement('style');
   s.textContent = `.bg{background:none}
 aside{overflow-y:auto;scrollbar-width:none;background:none;box-shadow:none}.logo{padding-bottom:16px;margin-bottom:4px}.logo::after{content:none}
-html:not([data-mode=light]) .logo img{filter:hue-rotate(var(--hr))}
 #nav{flex:1;gap:1px}.ng{display:block;margin:18px 0 6px 10px;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--mu);opacity:.75}.ng:first-of-type{margin-top:6px}
 .nv{padding:8px 10px;gap:11px;border:0;border-radius:8px;font-size:13.5px;transform:none!important;box-shadow:none}.nv svg,.nv .cs2i{width:17px;height:17px}
 .nv:hover{background:var(--hov);color:var(--tx)}.nv.on{background:var(--hov);color:var(--tx);font-weight:600}.nv.on svg,.nv.on .cs2i{color:var(--ac)}

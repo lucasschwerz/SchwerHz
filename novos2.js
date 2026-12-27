@@ -89,7 +89,7 @@ module.exports = function ({ onLang, restartExplorer, report, gameOn, run, runx,
   on('cfg:logs', () => { shell.openPath(UD); return { ok: true }; });
   on('cfg:set', p => { if (p.lang) setImmediate(onLang); upd(c => { if (['pt', 'en', 'es'].includes(p.lang)) c.lang = p.lang; if (typeof p.tray === 'boolean') c.tray = p.tray; if (typeof p.diag === 'boolean') { c.diag = p.diag; if (!p.diag) delete c.use; } }); return { ok: true }; });
   on('cfg:report', async x => { // nada é enviado: a pessoa salva o arquivo e manda se quiser
-    const { filePath } = await dialog.showSaveDialog({ defaultPath: 'relatorio-luquinhas-boost.txt', filters: [{ name: 'Texto', extensions: ['txt'] }] }); if (!filePath) return { ok: false, cancel: true };
+    const { filePath } = await dialog.showSaveDialog({ defaultPath: 'relatorio-schwerhz.txt', filters: [{ name: 'Texto', extensions: ['txt'] }] }); if (!filePath) return { ok: false, cancel: true };
     fs.writeFileSync(filePath, (await report(x)).replace(/\n/g, '\r\n')); return { ok: true };
   });
 };

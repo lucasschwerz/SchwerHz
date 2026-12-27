@@ -19,7 +19,7 @@ let ps, fila = []; const abrePs = () => new Promise(ok => { const g = path.join(
 const foto = n => { try { execFileSync('powershell', ['-NoProfile', '-Command', `Add-Type -A System.Windows.Forms,System.Drawing;$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;[Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size);$i.Save('${path.join(out, n + '.png')}')`], { windowsHide: true }); } catch (e) { say('sem foto', n); } };
 if (modo !== 'pacote') require('../mira/processo');
 else app.whenReady().then(async () => {
-  const X = path.join(__dirname, '..', 'dist', 'win-unpacked', 'Luquinhas Boost.exe'), p = spawn(X, ['--mira=' + f], { stdio: 'ignore' }); let c = null; p.on('exit', v => { c = v; }); await wait(12000); foto('mira_pacote'); const t = execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue).MainWindowHandle`]).toString().trim();
+  const X = path.join(__dirname, '..', 'dist', 'win-unpacked', 'SchwerHz.exe'), p = spawn(X, ['--mira=' + f], { stdio: 'ignore' }); let c = null; p.on('exit', v => { c = v; }); await wait(12000); foto('mira_pacote'); const t = execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${p.pid} -ErrorAction SilentlyContinue).MainWindowHandle`]).toString().trim();
   chk('o .exe montado abre a janela do treino', c === null && /^[1-9]\d*$/.test(t), `saiu com ${c}, janela ${t}`); chk('perfil separado', fs.existsSync(path.join(dir, 'motor'))); try { p.kill(); } catch {} await wait(1500); fim();
 });
 if (modo !== 'pacote') (async () => {

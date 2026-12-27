@@ -1,6 +1,8 @@
-# Luquinhas Boost
+<img src="logo-wide.svg" alt="SchwerHz" height="96">
 
-Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com visual escuro (ou claro), cor personalizável e animações discretas. Disponível em português, inglês e espanhol.
+# SchwerHz
+
+Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com visual escuro (ou claro), cor personalizável e animações discretas. Disponível em português, inglês e espanhol. Até a versão 1.6.2 ele se chamava Luquinhas Boost.
 
 ## O que ele faz
 
@@ -47,7 +49,7 @@ O **Vigia de ajustes** confere se o Windows desfez algo que você ligou e mostra
 
 ## Como baixar
 
-Entre em **Releases**, baixe o instalador (`Luquinhas Boost Setup`) da versão mais recente e abra.
+Entre em **Releases**, baixe o instalador (`SchwerHz Setup`) da versão mais recente e abra.
 
 ### Aviso do Windows / antivírus
 
