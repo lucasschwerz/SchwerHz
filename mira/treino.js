@@ -65,8 +65,8 @@
 
   // ---------- o quadro ----------
   let ant = 0, raf = 0, evL = 0, marca = 0, medT = 0, ticT = 0, demo = null, prox = 0, aceso = 0; const AC1 = ac.map(v => v / 255), BRA = [1, 1, 1];
-  // No modo livre não existe teto de propósito. Medido no Windows: pular um desenho derruba para 56 quadros por segundo, e esperar em uma fila faz o Windows parar de entregar
-  // o mouse. Pedir o próximo quadro na primeira linha e sempre desenhar deu mais de 1000 por segundo, com o movimento esperando menos de 1 ms
+  // No modo livre não existe teto de propósito. Medido no Windows: pular um desenho derruba para 56 quadros por segundo, e contar o tempo em uma fila faz o Windows parar de entregar
+  // o mouse. O certo é pedir o próximo quadro na primeira linha, sempre desenhar e esperar a placa no fim (M.espera), para nunca haver mais de um quadro na fila
   function quadro(dt) { // só desenha
     M.camera(demo ? demo.y * .55 - .2 : yaw, demo ? demo.p * .55 : pit, cfg.fov); M.cena(st, dt); if (demo) return;
     if (marca > 0) M.cola('marca', (W >> 1) - Math.round(13 * U), (H >> 1) - Math.round(13 * U), Math.min(1, marca * 9)); M.cola('mira', (W >> 1) - miraT, (H >> 1) - miraT, 1);
@@ -81,9 +81,9 @@
     const n = performance.now(); let dt = n - ant; ant = n; if (dt > 0 && est === 'jogo') { HF[Math.min(3999, dt / .025 | 0)]++; hfN++; } if (evT) { HA[Math.min(1999, Math.max(0, (n - (evT + evU) / 2) / .05) | 0)]++; haN++; evT = 0; } dt = Math.min(.1, dt / 1000); T.quadros++;
     if (n - hzT > 500) { hzM = evN > 20 ? Math.round(evN / (n - hzT) * 1000) : 0; evN = 0; hzT = n; if (cfg.med) desenhaMed(); }
     if (marca > 0) marca -= dt;
-    if (est === 'conta') { contaT += dt; const k = 3 - Math.floor(contaT / .6); if (k <= 0) { est = 'jogo'; toca('vai'); hudK = ''; desenhaHud(); ant = performance.now(); } else if (k !== contaN) { poeNum(k); toca('conta'); } return quadro(dt); }
+    if (est === 'conta') { contaT += dt; const k = 3 - Math.floor(contaT / .6); if (k <= 0) { est = 'jogo'; toca('vai'); hudK = ''; desenhaHud(); ant = performance.now(); } else if (k !== contaN) { poeNum(k); toca('conta'); } quadro(dt); return M.espera(); }
     CENAS.passo(st, dt, yaw, pit, seg); if (st.C.tipo === 'segura' && seg && st.seq > 0) { ticT -= dt; if (ticT <= 0) { ticT = .085; toca('tic', 1 + Math.min(.5, st.seq * .05)); } } else ticT = 0; eventos(); if (n - medT > 90) { medT = n; desenhaHud(); }
-    quadro(dt); if (st.agora) { st.agora = 0; aceso = performance.now(); } if (st.fim) acaba();
+    quadro(dt); M.espera(); if (st.agora) { st.agora = 0; aceso = performance.now(); } if (st.fim) acaba();
   }
   function tiro(ts) { if (st.C.tipo === 'reacao') { if (st.T[0].s === 1) { st.ms = Math.max(1, ts - aceso); if (st.ms < 90) { st.T[0].s = 0; st.T[0].bri = .16; } } } CENAS.atira(st, yaw, pit); eventos(); if (st.fim && est === 'jogo') acaba(); }
 
