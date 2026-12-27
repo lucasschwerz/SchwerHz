@@ -55,10 +55,21 @@ const hmLive = () => {
   return `<section class="card hmo st" aria-label="Uso agora">${r('gpu', 'Placa de vídeo', hmPc(d.gpu), S.hmTmp ? S.hmTmp + ' °C' : '')}${r('cpu', 'Processador', hmPc(d.cpu), '')}${r('ram', 'Memória', hmGB(d.ramUsed), tot ? tf('de {0} GB', Math.round(tot)) : '')}</section>`;
 };
 const hmPc = v => v == null ? '—' : v + '%', hmGB = v => v == null ? '—' : v.toFixed(1).replace('.', DEC()), hmDot = a => (100 - Math.min(100, a.length ? a[a.length - 1] : 0) * .9).toFixed(1);
-// miras dos pros: o botão vira dois, um para cada jogo
-const hmPros = () => S.hmPro ? `<div class="hmp2" role="group" aria-label="Miras dos pros"><button data-hmgo="cs2"><span class="cs2i"></span><span>CS2</span></button><button data-hmgo="val"><span class="cs2i vali"></span><span>VALORANT</span></button></div>` : `<button data-hmpro aria-expanded="false">${ico('aim')}<span>Miras dos pros</span></button>`;
-const hmProSet = (v, foco) => { if (!!S.hmPro === v) return; S.hmPro = v; const e = document.querySelector('.hmp2,[data-hmpro]'); if (!e) return; e.outerHTML = hmPros(); const n = document.querySelector('.hmp2,[data-hmpro]'); i18n(n.parentElement); if (foco) (n.matches('button') ? n : n.querySelector('button')).focus({ preventScroll: true }); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.hmPro && page === 'home') hmProSet(false, true); });
+// miras dos pros: menu pequeno em cima do botão, com os dois jogos
+const hmPros = () => `<div class="hmpw${S.hmPro ? ' on' : ''}"><button data-hmpro aria-haspopup="menu" aria-expanded="${!!S.hmPro}">${ico('aim')}<span>Miras dos pros</span><svg class="hmpc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>${S.hmPro ? hmProM() : ''}</div>`;
+const hmProM = () => `<div class="hmp2" role="menu" aria-label="Miras dos pros"><button role="menuitem" data-hmgo="cs2"><span class="cs2i"></span><span>CS2</span></button><button role="menuitem" data-hmgo="val"><span class="cs2i vali"></span><span>VALORANT</span></button></div>`;
+const hmProSet = (v, foco) => {
+  if (!!S.hmPro === v) return; S.hmPro = v; const w = document.querySelector('.hmpw'); if (!w) return;
+  const b = w.querySelector('[data-hmpro]'); w.classList.toggle('on', v); b.setAttribute('aria-expanded', v); w.querySelectorAll('.hmp2').forEach(m => v ? m.remove() : (m.classList.add('sai'), setTimeout(() => m.remove(), 130)));
+  if (v) { w.insertAdjacentHTML('beforeend', hmProM()); w.lastElementChild.classList.add('abre'); i18n(w); }
+  if (foco) (v ? w.querySelector('[data-hmgo]') : b).focus({ preventScroll: true });
+};
+document.addEventListener('keydown', e => {
+  if (!S.hmPro || page !== 'home') return;
+  if (e.key === 'Escape') return hmProSet(false, true);
+  if (e.key === 'Tab') return hmProSet(false, true);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const o = [...document.querySelectorAll('.hmp2:not(.sai) button')]; e.preventDefault(); o[(o.indexOf(document.activeElement) + 1) % o.length].focus({ preventScroll: true }); }
+});
 const hmLinks = ok => `<div class="hmk st">${[ok ? ['go', 'sens', 'ruler', 'Converter sensibilidade'] : ['go', 'mira', 'alvo', 'Aquecer a mira'], null, ['go', 'clean', 'trash', 'Limpar temporários'], ['go', 'net', 'wifi', 'Testar a conexão']].map(x => { if (!x) return hmPros(); const [a, k, i, t] = x; return `<button data-${a}="${k}">${ico(i)}<span>${t}</span></button>`; }).join('')}</div>`;
 
 PG.home = () => {
@@ -128,7 +139,7 @@ document.addEventListener('click', async e => {
   if (el = c('[data-hmhow]')) { S.hmHow = S.hmHow === el.dataset.hmhow ? '' : el.dataset.hmhow; return hmDraw(); }
   if (el = c('[data-hmx]')) { const i = el.dataset.hmx; if (i === 'hz') { const m = hmMons().find(x => x.low); if (m) S.mon = await api.monSkip(m.dev); } else stSet({ skip: { ...hmSkip(), [i]: 1 } }); toast('Certo, fica como está'); return hmDraw(); }
   if (c('[data-hmback]')) { stSet({ skip: {} }); return hmDraw(); }
-  if (c('[data-hmpro]')) return hmProSet(true, true);
+  if (c('[data-hmpro]')) return hmProSet(!S.hmPro, true);
   if (el = c('[data-hmgo]')) { S.hmPro = false; if (el.dataset.hmgo === 'cs2') { S.c2 = 'mira'; return go('cs2'); } go('val'); const m = $('#main'); let y = 0; for (let e = $('[data-mbx="val"]'); e && e !== m; e = e.offsetParent) y += e.offsetTop; m.scrollTop = Math.max(0, y - 16); return; } // offsetTop não conta o deslize da entrada
   if (S.hmPro) hmProSet(false); // clicou fora
 });
