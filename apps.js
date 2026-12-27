@@ -7,7 +7,7 @@ operagx|n|Opera GX|Opera.OperaGX|https://www.opera.com/gx|Navegador com limite d
 brave|n|Brave|Brave.Brave|https://brave.com/download/|Bloqueia anúncios sem instalar nada.
 opera|n|Opera|Opera.Opera|https://www.opera.com|Navegador com VPN e barra lateral.|^Opera Stable
 discord|c|Discord|Discord.Discord|https://discord.com/download|Voz e chat para jogar em equipe.
-whatsapp|c|WhatsApp|WhatsApp.WhatsApp|https://www.whatsapp.com/download|Mensagens e chamadas no computador.
+whatsapp|c|WhatsApp|9NKSQGP7F2NH|https://www.whatsapp.com/download|Mensagens e chamadas no computador.
 telegram|c|Telegram|Telegram.TelegramDesktop|https://desktop.telegram.org|Mensagens com versão para desktop.
 zoom|c|Zoom|Zoom.Zoom|https://zoom.us/download|Reuniões por vídeo.
 teams|c|Microsoft Teams|Microsoft.Teams|https://www.microsoft.com/microsoft-teams|Reuniões e chat de trabalho ou escola.
@@ -16,7 +16,7 @@ obs|m|OBS Studio|OBSProject.OBSStudio|https://obsproject.com/download|Gravação
 vlc|m|VLC|VideoLAN.VLC|https://www.videolan.org/vlc/|Abre quase qualquer vídeo.|VLC media
 spotify|m|Spotify|Spotify.Spotify|https://www.spotify.com/download/|Música por streaming. Pode falhar se o programa estiver como administrador.
 capcut|m|CapCut|ByteDance.CapCut|https://www.capcut.com|Edita vídeos e clipes com facilidade.
-medal|m|Medal|Medal.TV|https://medal.tv|Grava clipes das suas jogadas.
+medal|m|Medal|MedalB.V.Medal|https://medal.tv|Grava clipes das suas jogadas.
 audacity|m|Audacity|Audacity.Audacity|https://www.audacityteam.org/download/|Grava e edita áudio.
 gimp|m|GIMP|GIMP.GIMP|https://www.gimp.org/downloads/|Editor de fotos completo e gratuito.
 paintnet|m|Paint.NET|dotPDN.PaintDotNet|https://www.getpaint.net|Edição rápida de imagens.

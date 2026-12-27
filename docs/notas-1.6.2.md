@@ -4,5 +4,6 @@
 - **Se você já tinha colado a linha antiga na Steam,** ela não atrapalha, mas pode copiar a nova na aba CS2 e colar no lugar.
 - **Aplicativos:** a lista passou de 135 para 70, com os mais usados de cada setor. Entraram CapCut, Roblox, Ubisoft Connect, Corsair iCUE, Adobe Acrobat Reader e Google Drive.
 - **Selo Instalado:** agora reconhece também o Firefox e o Visual Studio Code.
+- **WhatsApp e Medal:** voltam a instalar pela lista. O pacote deles tinha mudado de nome.
 
 Nenhum programa seu é desinstalado: muda só a lista da aba.
