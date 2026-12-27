@@ -1,0 +1,4 @@
+
+main,1,1,1,1 2000 a cada 1000us {"fps":75,"pior1":31,"quadros":166,"idade":0.7,"idade99":9.7,"N":2000,"X":2000,"gap":32.6}
+main,1,1,1,1 12000 a cada 125us {"fps":82,"pior1":29,"quadros":605,"idade":0.7,"idade99":9.4,"N":12000,"X":12000,"gap":34.9}
+main,1,1,1,1 2000 a cada 1000us {"fps":85,"pior1":31,"quadros":165,"idade":0.7,"idade99":9.3,"N":2000,"X":2000,"gap":33.5}
