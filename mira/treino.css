@@ -1,7 +1,7 @@
 /* treino.css - 1.6.0: telas do treino (antes, pausa e resultado). Durante o treino nada disto existe na tela. 1rem = 16 px em 1080p e cresce junto com a tela */
 *{box-sizing:border-box;margin:0;padding:0}html{font-size:clamp(11px,min(1.4815vh,.8334vw),32px);--ac:168,85,247;--tx:#fff;--mu:#a7a3b8;--ok:#34d399;--am:#fbbf24;--no:#fb7185}
-body{background:#07060c;color:var(--tx);font:400 1rem/1.5 Inter,'Segoe UI',sans-serif;overflow:hidden;user-select:none;height:100vh;-webkit-font-smoothing:antialiased}
-canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+body{background:#000;color:var(--tx);font:400 1rem/1.5 Inter,'Segoe UI',sans-serif;overflow:hidden;user-select:none;height:100vh;-webkit-font-smoothing:antialiased}
+canvas#c{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
 #v{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .22s;background:radial-gradient(60rem 34rem at 50% 108%,rgba(var(--ac),.26),transparent 70%),linear-gradient(180deg,rgba(6,5,11,.66),rgba(6,5,11,.86))}
 body.par #v{opacity:1}body.dem #v{background:linear-gradient(90deg,rgba(6,5,11,.93) 0,rgba(6,5,11,.78) 34%,rgba(6,5,11,.12) 68%,rgba(6,5,11,.25)),radial-gradient(48rem 30rem at 0 100%,rgba(var(--ac),.3),transparent 70%)}
 #ui{position:fixed;inset:0;display:none}body.par #ui{display:block}body.jog{cursor:none}body.jog #v{display:none}

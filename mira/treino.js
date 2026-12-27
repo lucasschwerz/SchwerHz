@@ -7,7 +7,7 @@
   document.documentElement.style.setProperty('--ac', ac.join(',')); if (cfg.onac) document.documentElement.style.setProperty('--onac', cfg.onac); document.documentElement.lang = cfg.lang || 'pt-BR'; if (cfg.calmo) B.classList.add('calmo');
 
   // ---------- tela ----------
-  const cv = $('#c'), ui = $('#ui'), op = { cor: cfg.cor, amb: cfg.amb, acento: ac.map(v => v / 255), leve: !!cfg.leve }; let M = null, erro = '';
+  const cv = $('#c'), ui = $('#ui'), op = { cor: cfg.cor, amb: cfg.amb, sala: cfg.sala, acento: ac.map(v => v / 255), leve: !!cfg.leve }; let M = null, erro = '';
   try { M = Motor(cv, op); if (!M) erro = 'gl'; } catch (e) { erro = 'gl'; console.log(String(e)); }
   const tela = (h, cls) => { B.className = (cfg.calmo ? 'calmo ' : '') + (h ? 'par ' : 'jog ') + (cls || ''); ui.innerHTML = h || ''; };
   const KB = (k, x) => `<span><kbd>${k}</kbd>${t(x)}</span>`, SAIR = `<button class="bt b2" data-a="sai">${t('Sair')}<kbd>Esc</kbd></button>`;
@@ -35,9 +35,7 @@
   // tudo é calculado uma vez, no começo: na hora do acerto só toca
   let AC = null, som = {}, vol = null; const V = Math.max(0, Math.min(1, cfg.vol == null ? .6 : cfg.vol));
   function sons() {
-    if (AC || !V) return; try { AC = new AudioContext({ latencyHint: 'interactive' }); } catch { return; } vol = AC.createGain(); vol.gain.value = V * V * .9; vol.connect(AC.destination); const R = AC.sampleRate, faz = (d, f) => { const b = AC.createBuffer(1, Math.ceil(R * d), R), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = f(i / R) * Math.min(1, i / (R * .0012)); return b; }, S = (f, q) => Math.sin(6.28318 * f * q);
-    som.mata = faz(.11, q => (S(880, q) * .5 + S(1320, q) * .32) * Math.exp(-q * 42)); som.cab = faz(.2, q => (S(1568, q) * .42 + S(2349, q) * .3 + S(3136, q) * .14) * Math.exp(-q * 24)); som.corpo = faz(.07, q => S(300, q) * .5 * Math.exp(-q * 60)); som.erro = faz(.06, q => (S(150, q) * .4 + (Math.random() - .5) * .18) * Math.exp(-q * 70));
-    som.fuga = faz(.16, q => S(330 - q * 900, q) * .3 * Math.exp(-q * 20)); som.cedo = faz(.22, q => (S(196, q) + S(185, q)) * .28 * Math.exp(-q * 12)); som.tic = faz(.02, q => S(1900, q) * .16 * Math.exp(-q * 220)); som.conta = faz(.09, q => S(660, q) * .4 * Math.exp(-q * 34)); som.vai = faz(.22, q => (S(990, q) * .4 + S(1485, q) * .22) * Math.exp(-q * 16)); som.fim = faz(.7, q => (S(659, q) * .3 + (q > .09 ? S(988, q - .09) * .3 : 0) + (q > .18 ? S(1319, q - .18) * .3 : 0)) * Math.exp(-q * 5));
+    if (AC || !V) return; try { AC = new AudioContext({ latencyHint: 'interactive' }); } catch { return; } vol = AC.createGain(); vol.gain.value = Math.pow(V, 1.5) * 1.05; vol.connect(AC.destination); som = SONS.prepara(AC, cfg.som); if (cfg.somErro === false) som.erro = null;
   }
   const toca = (k, r) => { if (!AC || !som[k]) return; const s = AC.createBufferSource(); s.buffer = som[k]; if (r) s.playbackRate.value = r; s.connect(vol); s.start(); };
 
@@ -51,7 +49,7 @@
     M.textura('mira', k.c); miraT = R;
     const h = Math.round(13 * U), q = tex(h * 2, h * 2), z = q.x; z.translate(h, h); z.strokeStyle = '#fff'; z.lineWidth = Math.max(1.5, 1.9 * U); z.lineCap = 'round'; for (const a of [45, 135, 225, 315]) { const c = Math.cos(a * RAD), s = Math.sin(a * RAD); z.beginPath(); z.moveTo(c * h * .48, s * h * .48); z.lineTo(c * h * .86, s * h * .86); z.stroke(); } M.textura('marca', q.c);
   }
-  const FN = `Bahnschrift,'Segoe UI Semibold','Segoe UI',sans-serif`, claro = cfg.amb === 'dia', TX = claro ? '#191527' : '#ffffff', MU = claro ? 'rgba(25,21,39,.62)' : 'rgba(255,255,255,.62)';
+  const FN = `Bahnschrift,'Segoe UI Semibold','Segoe UI',sans-serif`, claro = MOTOR.paleta(cfg.amb).claro, TX = claro ? '#191527' : '#ffffff', MU = claro ? 'rgba(25,21,39,.62)' : 'rgba(255,255,255,.62)';
   function desenhaHud(força) {
     const C = st.C, s = C.tipo === 'reacao' ? `${Math.min(st.reac.length + 1, C.vezes)}/${C.vezes}` : String(Math.max(0, Math.ceil(st.dur - st.t))), a = C.tipo === 'reacao' ? (st.reac.length ? Math.round(st.reac[st.reac.length - 1]) + ' ms' : '—') : nf(Math.round(st.pts)), b = C.tipo === 'reacao' ? (st.reac.length ? Math.round(CENAS.med(st.reac)) + ' ms' : '—') : C.tipo === 'segura' ? (st.t > .3 ? Math.round(st.noAlvo / st.t * 100) : 0) + '%' : st.tiros ? Math.round(st.acertos / st.tiros * 100) + '%' : '—', k = s + '|' + a + '|' + b; if (k === hudK && !força) return; hudK = k;
     const w = hud.c.width, h = hud.c.height, x = hud.x; x.clearRect(0, 0, w, h); x.textBaseline = 'alphabetic'; x.textAlign = 'center'; x.fillStyle = TX; x.font = `600 ${Math.round(44 * U)}px ${FN}`; x.fillText(s, w / 2, 46 * U); x.font = `600 ${Math.round(27 * U)}px ${FN}`; x.textAlign = 'right'; x.fillText(a, w / 2 - 92 * U, 38 * U); x.textAlign = 'left'; x.fillText(b, w / 2 + 92 * U, 38 * U);
@@ -59,7 +57,11 @@
   }
   const medidas = () => ({ fps: hfN ? 1000 / (faixa(HF, hfN, .5, .025) || 1) : 0, pior: hfN ? 1000 / (faixa(HF, hfN, .99, .025) || 1) : 0, atraso: faixa(HA, haN, .5, .05), atraso99: faixa(HA, haN, .99, .05), hz: hzM, n: hfN, m: haN }); let hzM = 0, hzT = 0;
   function desenhaMed() { const m = medidas(), l = [`${nf(m.fps)} FPS`, `1%: ${nf(m.pior)}`, m.m ? `${t('mouse até o quadro')}: ${nf(m.atraso, 2)} ms` : '', hzM ? `${nf(hzM)} Hz` : ''].filter(Boolean).join('    '), x = med.x; x.clearRect(0, 0, med.c.width, med.c.height); x.font = `600 ${Math.round(15 * U)}px ${FN}`; x.fillStyle = MU; x.textBaseline = 'middle'; x.fillText(l, 0, med.c.height / 2); M.textura('med', med.c); }
-  function ajusta() { const w = Math.max(320, innerWidth), h = Math.max(240, innerHeight); if (w === W && h === H) return; W = w; H = h; U = Math.max(.6, Math.min(H / 1080, W / 1600)); M.tamanho(W, H); hud = tex(Math.round(620 * U), Math.round(70 * U)); num = tex(Math.round(220 * U), Math.round(220 * U)); med = tex(Math.round(620 * U), Math.round(26 * U)); hudK = ''; desenhaMira(); if (st) desenhaHud(true); if (cfg.med) desenhaMed(); if (est === 'conta') { const n = contaN; contaN = 0; poeNum(n); } }
+  // resolução do treino: o desenho é feito no tamanho pedido e a placa estica até a tela, ou deixa barras pretas dos lados. O Windows continua na resolução dele
+  function ajusta() {
+    const L = Math.max(320, innerWidth), A = Math.max(240, innerHeight), w = cfg.res ? cfg.res[0] : L, h = cfg.res ? cfg.res[1] : A, k = cfg.barras ? Math.min(L / w, A / h) : 0, cw = k ? Math.round(w * k) : L, ch = k ? Math.round(h * k) : A;
+    cv.style.cssText = `left:${(L - cw) >> 1}px;top:${(A - ch) >> 1}px;width:${cw}px;height:${ch}px`; if (w === W && h === H) return; W = w; H = h; U = Math.max(.6, Math.min(H / 1080, W / 1600)); M.tamanho(W, H); hud = tex(Math.round(620 * U), Math.round(70 * U)); num = tex(Math.round(220 * U), Math.round(220 * U)); med = tex(Math.round(620 * U), Math.round(26 * U)); hudK = ''; desenhaMira(); if (st) desenhaHud(true); if (cfg.med) desenhaMed(); if (est === 'conta') { const n = contaN; contaN = 0; poeNum(n); }
+  }
   addEventListener('resize', () => { if (M) { ajusta(); if (est !== 'jogo' && est !== 'conta') quadro(0); } });
   let contaT = 0, contaN = 0; const poeNum = n => { if (n === contaN) return; contaN = n; const x = num.x, w = num.c.width; x.clearRect(0, 0, w, w); x.font = `600 ${Math.round(150 * U)}px ${FN}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = TX; x.globalAlpha = .92; x.fillText(String(n), w / 2, w / 2 + 6 * U); x.globalAlpha = 1; M.textura('num', num.c); };
 
@@ -74,7 +76,7 @@
     if (cfg.med) M.cola('med', Math.round(22 * U), Math.round(18 * U), 1);
   }
   function eventos() { // acertos e erros desde o último quadro viram som, partículas e marca na mira
-    for (; evL < st.evN; evL++) { const e = st.ev[evL % st.ev.length], k = e.k; if (k === 'cab' || k === 'mata') { M.estoura(e.x, e.y, e.z, st.C.hp || st.C.tipo === 'reacao' ? .5 : .34, k === 'cab'); marca = .16; } toca(k === 'cab' && st.C.tipo !== 'reacao' && !st.T[0].bot ? 'mata' : k, k === 'mata' || k === 'cab' ? 1 + Math.min(.35, st.seq * .012) : 0); }
+    for (; evL < st.evN; evL++) { const e = st.ev[evL % st.ev.length], k = e.k; if (k === 'cab' || k === 'mata') { M.estoura(e.x, e.y, e.z, st.C.hp || st.C.tipo === 'reacao' ? .5 : .34, k === 'cab'); marca = .16; } toca(k === 'cab' && st.C.tipo !== 'reacao' && !st.T[0].bot ? 'mata' : k, cfg.somTom !== false && (k === 'mata' || k === 'cab') ? 1 + Math.min(.35, st.seq * .012) : 0); }
   }
   function laco(agora) {
     if (est === 'erro') return; raf = requestAnimationFrame(laco); if (est !== 'jogo' && est !== 'conta') { if (demo && agora >= prox) { prox = agora + 15; const dt = Math.max(0, Math.min(.05, (agora - ant) / 1000)); ant = agora; for (let i = 0; i < 4; i++) { if (CENAS.piloto(st, demo, dt / 4, .5)) CENAS.atira(st, demo.y, demo.p); CENAS.passo(st, dt / 4, demo.y, demo.p, demo.seg); } while (evL < st.evN) { const e = st.ev[evL++ % st.ev.length]; if (e.k === 'cab' || e.k === 'mata') M.estoura(e.x, e.y, e.z, .4, 0); } if (st.fim) inicia(true); quadro(dt); } return; }
