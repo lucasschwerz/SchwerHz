@@ -3,10 +3,10 @@ const O = require('../opcoes'), Mon = require('../monitor'), Copia = require('..
 const OPT = { tweaks: ['telemetry', 'visualfx', 'defender'], launch: O.LOPT.map(o => o.id) }, NOW = Date.UTC(2026, 11, 23, 21);
 
 test('opções de inicialização: só sai o que está ligado, com o +exec no fim e sem comando que não existe no CS2', () => {
-  assert.equal(O.loLine({}, 'lucas'), '+fps_max 0 -fullscreen -novid -nojoy -forcenovsync +exec lucas');
-  assert.equal(O.loLine({ exec: false, fps: false, fs: false, novid: false, nojoy: false, vsync: false }, 'x'), '');
-  const all = O.loLine(Object.fromEntries(O.LOPT.map(o => [o.id, true])), 'x'); for (const o of O.LOPT) assert.ok(all.split(' ').includes(o.c.split(' ')[0])); assert.doesNotMatch(all, /fps_max_menu/);
-  assert.equal(new Set(O.LOPT.map(o => o.id)).size, O.LOPT.length); assert.equal(O.LOPT.filter(o => !o.old).length % 2, 0); assert.equal(O.LOPT.filter(o => o.old).length % 2, 0); // grade de duas colunas sem buraco
+  assert.equal(O.loLine({}, 'lucas'), '+fps_max 0 -fullscreen +exec lucas');
+  assert.equal(O.loLine({ exec: false, fps: false, fs: false }, 'x'), '');
+  const all = O.loLine(Object.fromEntries(O.LOPT.map(o => [o.id, true])), 'x'); for (const o of O.LOPT) assert.ok(all.split(' ').includes(o.c.split(' ')[0])); assert.doesNotMatch(all, /fps_max_menu|novid|nojoy|vsync|tickrate|threads|freq/); assert.equal(O.loLine({ exec: false, novid: true, nojoy: true, vsync: true }, 'x'), '+fps_max 0 -fullscreen'); // quem tinha as antigas ligadas não leva nenhuma
+  assert.equal(new Set(O.LOPT.map(o => o.id)).size, O.LOPT.length);
   assert.equal(O.LOPT.find(o => o.id === 'third').on, 0); for (const o of O.LOPT) assert.ok(o.n && o.d, o.id);
 });
 

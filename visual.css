@@ -114,3 +114,5 @@ html .amco button.on,html[data-mode=light] .amco button.on,.amcc.on{box-shadow:0
 .c2vd{display:flex;align-items:center;gap:16px;padding:16px 20px}.c2vd>div{flex:1;min-width:0}.c2vd h3{margin:0 0 2px}.c2vd .btn{margin:0}.c2lg{display:flex;gap:8px}.c2lg .ptile{width:44px;height:44px;background:#19191c!important}.c2lg img{width:26px;height:26px}.c2vg{align-items:start}.c2vg .osec{margin:18px 0 10px}.c2ft{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
 html[data-mode=light] .cs2c .cd .hl{color:var(--tx)}
 @media(max-width:1120px){.c2cf{grid-template-columns:minmax(0,1fr)}.lob .lof{grid-template-columns:minmax(0,1fr) auto auto}.lob .loc{grid-column:1/-1;grid-row:1}.c2vg{grid-template-columns:minmax(0,1fr)}}
+/* caixas de marcar no tom do tema */
+html:not([data-mode=light]) input[type=checkbox]{color-scheme:dark}

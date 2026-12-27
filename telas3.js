@@ -57,7 +57,7 @@ PG.utils = () => {
 const dpdPlan = () => { const c = S.pln ? S.pln.cur : null; return dd('plan', c || 'x', (c && PLN.some(p => p[0] === c) ? [] : [['x', c === 'other' ? 'Outro plano' : 'Lendo...']]).concat(PLN), 'up'); };
 
 // ---------- Aplicativos ----------
-const HCI = { 'Navegadores': 'search', 'Comunicação': 'bell', 'Multimídia': 'play', 'Jogos': 'game', 'Desenvolvimento': 'term', 'Utilitários': 'tool', 'Periféricos': 'mouse', 'Produtividade': 'file', 'Privacidade e Segurança': 'shield', 'Python': 'term' };
+const HCI = { 'Navegadores': 'search', 'Comunicação': 'bell', 'Multimídia': 'play', 'Jogos': 'game', 'Desenvolvimento': 'term', 'Utilitários': 'tool', 'Periféricos': 'mouse', 'Produtividade': 'file', 'Privacidade e Segurança': 'shield' };
 const apps0 = PG.apps;
 PG.apps = () => {
   if (S.appTab !== 'apps') S.appTab = 'hub'; const hub = S.appTab === 'hub', seg = `<div class="seg st"><button class="sg ${hub ? 'on' : ''}" data-tab="hub">Instalar</button><button class="sg ${hub ? '' : 'on'}" data-tab="apps">Desinstalar</button></div>`;
