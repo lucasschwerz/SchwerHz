@@ -48,9 +48,9 @@ uniform vec4 uX;out vec2 q;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)
   const FS_TX = `#version 300 es
 precision mediump float;in vec2 q;uniform sampler2D uS;uniform vec4 uC;out vec4 o;void main(){o=uC.a>=0.?texture(uS,q)*uC.a:vec4(uC.rgb,1.)*-uC.a;}`;
 
-  // op: { cor, amb, acento, leve, baixa (menos atraso) }
+  // op: { cor, amb, acento, leve }. Sem desynchronized de propósito: medido no Windows, ele prende o modo livre em 58 quadros, e sem ele passam de 580
   function Motor(canvas, op) {
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: !op.leve, depth: false, stencil: false, powerPreference: 'high-performance', desynchronized: !!op.baixa, preserveDrawingBuffer: !!(op.foto || op.baixa), premultipliedAlpha: true }); if (!gl) return null;
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: !op.leve, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!op.foto, premultipliedAlpha: true }); if (!gl) return null;
     const prog = (v, f, u) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error('motor: ' + (gl.getProgramInfoLog(p) || gl.getAttachedShaders(p).map(x => gl.getShaderInfoLog(x)).join(' '))); return { p, ...Object.fromEntries(u.map(n => [n, gl.getUniformLocation(p, n)])) }; };
     const pS = prog(VS_SALA, FS_SALA, ['uR', 'uT', 'uF', 'uL', 'uN', 'uA', 'uB', 'uQ', 'uP', 'uC']), pA = prog(VS_ALVO, FS_ALVO, ['uR', 'uT']), pC = prog(VS_CX, FS_CX, ['uR', 'uT', 'uK', 'uA', 'uB']), pP = prog(VS_PO, FS_PO, ['uR', 'uT']), pT = prog(VS_TX, FS_TX, ['uX', 'uC']);
     const NA = 48, NP = 160, da = new Float32Array(NA * 16), dc = new Float32Array(8 * 6), dp = new Float32Array(NP * 8), P = Array.from({ length: NP }, () => ({ v: 0, x: 0, y: 0, z: 0, a: 0, b: 0, c: 0, t: 0, s: 0 })), R = new Float32Array(9), T = new Float32Array(2), luz = new Float32Array(24), ord = new Int32Array(NA), dis = new Float32Array(NA), tmp = new Float32Array(NA * 16);

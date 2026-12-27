@@ -7,7 +7,7 @@
   document.documentElement.style.setProperty('--ac', ac.join(',')); if (cfg.onac) document.documentElement.style.setProperty('--onac', cfg.onac); document.documentElement.lang = cfg.lang || 'pt-BR'; if (cfg.calmo) B.classList.add('calmo');
 
   // ---------- tela ----------
-  const cv = $('#c'), ui = $('#ui'), op = { cor: cfg.cor, amb: cfg.amb, acento: ac.map(v => v / 255), leve: !!cfg.leve, baixa: !!cfg.livre }; let M = null, erro = '';
+  const cv = $('#c'), ui = $('#ui'), op = { cor: cfg.cor, amb: cfg.amb, acento: ac.map(v => v / 255), leve: !!cfg.leve }; let M = null, erro = '';
   try { M = Motor(cv, op); if (!M) erro = 'gl'; } catch (e) { erro = 'gl'; console.log(String(e)); }
   const tela = (h, cls) => { B.className = (cfg.calmo ? 'calmo ' : '') + (h ? 'par ' : 'jog ') + (cls || ''); ui.innerHTML = h || ''; };
   const KB = (k, x) => `<span><kbd>${k}</kbd>${t(x)}</span>`, SAIR = `<button class="bt b2" data-a="sai">${t('Sair')}<kbd>Esc</kbd></button>`;
