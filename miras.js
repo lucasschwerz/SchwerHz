@@ -71,18 +71,20 @@ const Mira = (() => {
   const dec = (g, code) => g === 'val' ? decVal(code) : decCs(code), layers = (g, code, H) => { if (g === 'minha') return drawMia(code, H); if (g === 'cruz' || g === 'ponto') return drawFixa(g === 'ponto', H); const c = dec(g, code); return c ? (g === 'val' ? drawVal(c) : drawCs(c, H)) : null; };
   const reach = ls => Math.max(1, ...ls.flatMap(l => l.l.map(s => s[0] === 'r' ? Math.max(-s[1], -s[2], s[1] + s[3], s[2] + s[4]) : s[3] + 1))); // do centro até a ponta mais longe
   const arc = ([, x, y, R, w, deg]) => { const r = R - w / 2; if (r <= 0 || deg <= 0) return ''; if (deg >= 360) return `<circle cx="${x}" cy="${y}" r="${r}" stroke-width="${w}"/>`; return [45, 135, 225, 315].map(m => { const p = d => { const t = (d - 90) * Math.PI / 180; return `${(x + r * Math.cos(t)).toFixed(3)} ${(y + r * Math.sin(t)).toFixed(3)}`; }; return `<path d="M${p(m - deg / 2)}A${r} ${r} 0 0 1 ${p(m + deg / 2)}" stroke-width="${w}"/>`; }).join(''); };
+  // meio: em mira de espessura ímpar o centro é um pixel, e não o encontro de quatro. Sem contar isso ela aparece meio pixel para o lado
+  const meio = ls => { const r = ls.flatMap(l => l.l).filter(s => s[0] === 'r'), a = ls.flatMap(l => l.l).find(s => s[0] === 'a'); if (!r.length) return a ? a[1] : 0; const c = (Math.min(...r.map(s => s[1])) + Math.max(...r.map(s => s[1] + s[3]))) / 2; return Math.max(-.5, Math.min(.5, c)); };
   // a mira pronta em um canvas, pixel a pixel, com o centro em R,R
   function tela(ls) {
     const R = Math.min(400, Math.ceil(reach(ls)) + 3), novo = () => { const c = document.createElement('canvas'); c.width = c.height = R * 2; const x = c.getContext('2d', { willReadFrequently: true }); return { c, x }; }, k = novo();
     for (const l of ls) { const { c, x } = novo(); x.translate(R, R); x.fillStyle = x.strokeStyle = `rgb(${l.col.join(',')})`; for (const s of l.l) { if (s[0] === 'r') { x.fillRect(s[1], s[2], s[3], s[4]); continue; } const r = s[3] - s[4] / 2, q = g => (g - 90) * Math.PI / 180; if (r <= 0) continue; x.lineWidth = s[4]; if (s[5] >= 360) { x.beginPath(); x.arc(s[1], s[2], r, 0, 7); x.stroke(); } else for (const g of [45, 135, 225, 315]) { x.beginPath(); x.arc(s[1], s[2], r, q(g - s[5] / 2), q(g + s[5] / 2)); x.stroke(); } } k.x.globalAlpha = l.a; k.x.drawImage(c, 0, 0); }
-    return { c: k.c, R, al: ls.al == null ? 1 : ls.al };
+    return { c: k.c, R, al: ls.al == null ? 1 : ls.al, m: meio(ls) };
   }
   // win = pixels do jogo que cabem no quadro (par); z = quantos pixels da tela para cada pixel do jogo
   function svg(g, code, win, z, H) {
-    const ls = layers(g, code, H); if (!ls) return ''; const col = l => `rgb(${l.col.join(' ')})`;
-    return `<svg class="mxs" width="${win * z}" height="${win * z}" viewBox="${-win / 2} ${-win / 2} ${win} ${win}" aria-hidden="true"${ls.al < 1 ? ` style="opacity:${ls.al}"` : ''}>${ls.map(l => `<g fill="${col(l)}" stroke="none" opacity="${+l.a.toFixed(3)}" shape-rendering="crispEdges">${l.l.filter(s => s[0] === 'r').map(s => `<rect x="${s[1]}" y="${s[2]}" width="${s[3]}" height="${s[4]}"/>`).join('')}</g>${l.l.some(s => s[0] === 'a') ? `<g fill="none" stroke="${col(l)}" opacity="${+l.a.toFixed(3)}">${l.l.filter(s => s[0] === 'a').map(arc).join('')}</g>` : ''}`).join('')}</svg>`;
+    const ls = layers(g, code, H); if (!ls) return ''; const mm = meio(ls); const col = l => `rgb(${l.col.join(' ')})`;
+    return `<svg class="mxs" width="${win * z}" height="${win * z}" viewBox="${-win / 2 + mm} ${-win / 2 + mm} ${win} ${win}" aria-hidden="true"${ls.al < 1 ? ` style="opacity:${ls.al}"` : ''}>${ls.map(l => `<g fill="${col(l)}" stroke="none" opacity="${+l.a.toFixed(3)}" shape-rendering="crispEdges">${l.l.filter(s => s[0] === 'r').map(s => `<rect x="${s[1]}" y="${s[2]}" width="${s[3]}" height="${s[4]}"/>`).join('')}</g>${l.l.some(s => s[0] === 'a') ? `<g fill="none" stroke="${col(l)}" opacity="${+l.a.toFixed(3)}">${l.l.filter(s => s[0] === 'a').map(arc).join('')}</g>` : ''}`).join('')}</svg>`;
   }
-  return { dec, fit, layers, reach, svg, tela, limpa, MIA, MLIM };
+  return { dec, fit, meio, layers, reach, svg, tela, limpa, MIA, MLIM };
 })();
 // lê o miras.txt. Linha com defeito é pulada (e listada em bad), para um erro de digitação não derrubar a lista toda.
 function parseMiras(text) {

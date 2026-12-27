@@ -1,0 +1,100 @@
+/* visual.css - 1.6.1: a aparência do programa inteiro, em um lugar só. Superfície lisa, linha fina e uma cor de destaque, que aparece apenas em três casos:
+   o botão principal, o que está ligado e o item aberto no menu. Sem brilho, sem degradê, sem sombra colorida. Sombra só no que flutua (menu e janela). */
+:root{--bg:#0c0c0d;--card:#141416;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.16);--tx:#f4f4f5;--mu:#98989f;--hov:rgba(255,255,255,.045);--hov2:rgba(255,255,255,.03);--alt:#222225;--sel:#2b2b2f;--sw:#3b3b41;--inset:#0f0f11;--elev:#19191c;--shadow:rgba(0,0,0,.5);--r:10px;--rs:8px;--t:.14s cubic-bezier(.2,.6,.3,1)}
+html[data-mode=light]{--bg:#f6f6f7;--card:#fff;--line:rgba(20,20,28,.1);--line2:rgba(20,20,28,.22);--tx:#18181b;--mu:#62626b;--hov:rgba(20,20,28,.045);--hov2:rgba(20,20,28,.03);--alt:#ececef;--sel:#fff;--sw:#c6c6cd;--inset:#f1f1f3;--elev:#fff;--shadow:rgba(20,20,30,.16)}
+body{font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+body h1,body h2,body h3,.amb h2,.hh h1{font-family:'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;font-weight:600;letter-spacing:-.012em;font-variation-settings:normal}
+.opT h1{font-size:24px;line-height:1.2}.opT p{font-size:13.5px}b,strong{font-weight:600}
+/* número é texto do programa, não de terminal: mesma letra, com algarismos da mesma largura */
+.rgc b,.scr,.tmr b,.hwn1 .p,.stc b,.hit time,.ddt,.dchip,.num,.amk b,.dvw code,.vv{font-family:'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* superfícies */
+.card,.bl,.bhero,.bhero.hx1,.csum,.hban,.hdual>.card,.dcard,.dcard.dfeat,.dcard.dsys,.dcard.dwu,.hwi1,.big2,.tw,.itc,.ccard,.acc,.opbar,.hwb,.vf,.adr,.list,.hero,.hero2,.binfo,.topt,.pz,.pbc,.cgm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:none}
+html[data-mode=light] .card{box-shadow:none}.dcard.dfeat::after,.hdual .rgc::before,.orb::before{display:none}
+.card,.bl,.bhero,.tw,.itc,.dcard,.hwb,.big2,.acc,.adr,.vf,.ccard{transition:border-color var(--t),background-color var(--t)}
+.card:hover,.dcard:hover,.bhero:hover,.csum:hover,.hban:hover,.hdual>.card:hover,.dcard.dfeat:hover,.dcard.dsys:hover,.dcard.dwu:hover{background:var(--card);border-color:var(--line);box-shadow:none;transform:none}
+button.card:hover:not(:disabled),a.card:hover,.big2:hover,.hwb:hover,.adr:hover,.acc:hover,.ccard:hover,.card.apc:hover,.amc:hover:not(:disabled),.cgm:hover,.pbc:hover,.topt:hover,.prw:hover,.qa:hover{border-color:var(--line2);background:color-mix(in srgb,var(--tx) 3%,var(--card));transform:none;box-shadow:none}
+.tw.on,.itc.on,.ccard.on,.adr.on,.topt.on,.tw.fps,.tw.fps.on,.gmb.on,.apc.on,.tw.fps:hover,.tw.fps.on:hover{background:var(--card);border-color:var(--line2);box-shadow:none}
+.dcard.dwu{border-left:1px solid var(--line)}.hwb.on{background:var(--sel);border-color:var(--line2);box-shadow:none}
+.ccard.on,.adr.on,.topt.on,.apc.on{border-color:rgba(var(--acrgb),.7)}
+
+/* ícones: sem quadradinho aceso atrás. O desenho basta */
+.ptile,.opH .ptile,.bl .ptile,.hban .ptile,.opH:has(+.bhero) .ptile,.opH:has(+.csum) .ptile,.opH:has(+#drbox) .ptile,.opH:has(+.opbar) .ptile,.opH:has(+.cs2g) .ptile,.hwn1 .ptile,.hwn2 .ptile,.mi,.mi2,.dfeat .mi.vc,.csum .mi,.dcard.dsys .mi,.dcard.dwu .mi,.hdual .mk2 svg,.dvi,.vf>span:first-child,.hi,.hw .hwi,.gdt,.big1 .ptile{color:var(--tx)!important;background:var(--alt)!important;border:0!important;box-shadow:none!important;border-radius:var(--rs)}
+.opH .ptile:not(.duo){width:40px;height:40px}.opH .ptile svg{width:20px;height:20px}
+.oh svg,.osec .oh svg,.osec.s-ok .oh svg,.osec.s-care .oh svg,.osec.s-lock .oh svg{padding:0;width:16px;height:16px;background:none;border:0;color:var(--mu)}.osec.s-ok .oh svg{color:var(--ok)}.osec.s-care .oh svg{color:#d99a2b}.osec.s-lock .oh svg{color:#e5686b}
+.vf.ok>span:first-child{color:var(--ok)!important}.vf.bad>span:first-child{color:#d99a2b!important}.lock .ptile{color:#e5686b!important}.gdt.g{color:var(--ok)!important}.gdt.y{color:#d99a2b!important}
+.lgB,.spm .spB{filter:none}
+.orb i,.orb .dot{display:none}.orb{width:auto;height:auto}.orb .oc{position:static;transform:none;width:64px;height:64px;border-radius:16px;border:0;background:var(--alt);color:var(--tx);box-shadow:none;display:grid;place-items:center}.orb .oc svg{width:28px;height:28px;filter:none}
+
+/* títulos de seção em caixa normal */
+.oh,#nav .ng,.bkick,.stt,.dk,.omh,.hsl,.vtag,.hsec span{letter-spacing:0!important;text-transform:none!important;font-weight:600}
+.oh{font-size:15px}#nav .ng{font-size:12px;color:var(--mu);font-weight:500}.stt,.dk{font-size:12.5px;color:var(--mu)}.bkick{font-size:13px;color:var(--mu)}.bkick i{display:none}.osec{margin:26px 0 12px}
+
+/* botões: um principal de cor cheia; o resto neutro */
+.btn,.bl .btn,.bhero .btn,.hban .btn,.hdual .btn,.csum .btn,.dcard .btn{background:var(--ac);color:var(--onac);border-radius:var(--rs);box-shadow:none;font-weight:600;transition:background-color var(--t),opacity var(--t),filter var(--t)}
+.btn:hover:not(:disabled){filter:brightness(1.08);transform:none}.btn:active:not(:disabled){transform:none;filter:brightness(.94)}
+.btn.alt,.bl .btn.alt,.bhero .btn.alt,.obtn,.a3 .btn:not(.pri){background:var(--alt);color:var(--tx);border:0;border-radius:var(--rs);box-shadow:none}.btn.alt:hover:not(:disabled),.obtn:hover,.obtn.on,.omw.on .obtn,.a3 .btn:not(.pri):hover{background:color-mix(in srgb,var(--tx) 9%,var(--alt));filter:none}.obtn svg{color:var(--mu)}
+.btn.red{background:#c62b2b;color:#fff}.btn:disabled{opacity:.45}
+.lnk{font-weight:500}.ibk{border:0;background:var(--alt);color:var(--tx);border-radius:var(--rs)}.ibk:hover{background:color-mix(in srgb,var(--tx) 9%,var(--alt));transform:none}
+
+/* escolhas: o escolhido fica mais claro, sem virar um bloco de cor */
+.seg{padding:3px;border-radius:9px;background:var(--inset);border:1px solid var(--line)}.sg,.seg .sg{border-radius:6px;font-weight:500;transition:color var(--t),background-color var(--t)}.sg.on,.seg .sg.on,.amb .seg .sg.on{background:var(--sel);color:var(--tx);box-shadow:0 1px 2px var(--shadow)}
+.chip{border-radius:var(--rs);background:var(--card)}.chip.on{background:var(--sel);border-color:var(--line2);color:var(--tx)}
+.inp,.osr,.ddb,.search,.fld input{border-radius:var(--rs);background:var(--inset)}.ddb:hover,.dpd.open .ddb{border-color:var(--line2)}.inp:focus,.osr:focus-within,.search:focus{border-color:var(--ac);box-shadow:none}
+.ddm,.omenu,.mmenu{border:1px solid var(--line2);border-radius:var(--r);background:var(--elev);box-shadow:0 12px 32px var(--shadow)}.ddm button,.oit{border-radius:6px}.ddm button.on{background:var(--hov);color:var(--tx);font-weight:600}
+.sw{box-shadow:none;transition:background-color var(--t)}.sw::after{transition:left .18s cubic-bezier(.3,.7,.3,1)}
+.mbox{border-radius:14px;border:1px solid var(--line2);background:var(--elev);box-shadow:0 24px 64px var(--shadow)}
+.tt{border-color:var(--line2);background:var(--elev);border-radius:var(--r)}#tip{border-color:var(--line2);border-radius:var(--rs)}
+
+/* etiquetas: discretas, sem contorno */
+.tg2,.bd,.tag,.vtag,.spill,.stp,.dchip,.adm{border:0!important;border-radius:6px;font-weight:500;letter-spacing:0}.tg2{background:var(--alt);color:var(--tx)}.tg2.n{color:var(--mu)}.spill{background:var(--alt)}.stp{background:var(--alt)}.stp.run{color:var(--tx)}
+.tw .tags .tag{padding:0;background:none;color:var(--mu);font-size:12px}.tw .tags{gap:12px}.rsel{background:none!important;padding:0;height:22px;font-weight:500}.rsel.s,.rsel.b{padding:0;color:var(--mu)}.rsels{gap:14px}
+.gr{background:none;-webkit-background-clip:border-box;color:inherit}
+
+/* menu */
+aside{background:var(--bg)}#nav .nv{border-radius:var(--rs);font-weight:500;color:color-mix(in srgb,var(--tx) 78%,var(--bg))}#nav .nv svg,#nav .nv .cs2i{transition:none}
+#pill{background:#1c1c1f;border:0;border-radius:var(--rs);box-shadow:none}html[data-mode=light] #pill{background:#e9e9ec;border:0;box-shadow:none}#nav #ind{box-shadow:none;border-radius:2px}
+
+/* aviso de cima e preset */
+.warn.wat,.warn.upd{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}.pz.lq{border-color:var(--line);box-shadow:none}.lqav{box-shadow:none}.lqbg{opacity:.32}
+
+/* movimento. Tudo responde a um gesto e para: nada fica pulsando no fundo. Curva única, que sai rápido e pousa devagar.
+   --dx e --dy vêm do visual.js: a seção nova entra pelo lado para onde você foi; a página nova sobe em cascata */
+:root{--mola:cubic-bezier(.22,1,.36,1);--dx:0px;--dy:14px}
+.st{animation:surge .52s var(--mola) both;animation-delay:calc(min(var(--i,0),12)*32ms)}@keyframes surge{from{opacity:0;translate:var(--dx) var(--dy);scale:.985}55%{opacity:1}to{opacity:1;translate:0 0;scale:1}}
+.opH .ptile{animation:pousa .5s var(--mola) both}@keyframes pousa{from{opacity:0;scale:.6;rotate:-10deg}}
+/* o fundo do escolhido é um pedaço à parte, que desliza de uma opção para a outra */
+.sg,.seg .sg,.amg button,.mzs button{position:relative;isolation:isolate}.sg.on,.seg .sg.on,.amb .seg .sg.on,.amg button.on,.mzs button.on{background:none!important;box-shadow:none!important}.sg.on::before,.amg button.on::before,.mzs button.on::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:6px;background:var(--sel);box-shadow:0 1px 2px var(--shadow);transform-origin:0 50%}
+.amg button.on svg{animation:pousa .4s var(--mola)}
+/* botões e chaves cedem ao toque */
+.btn,.obtn,.ibk,.chip,.amc,.big2,.hwb,.cgm,.mtl,.amtl button{transition:background-color .16s,border-color .16s,color .16s,filter .16s,scale .35s var(--mola)}.btn:active:not(:disabled),.obtn:active,.chip:active,.ibk:active{scale:.965;transition-duration:.16s,.16s,.16s,.16s,.08s}.big2:active,.hwb:active,.cgm:active,.amc:active:not(:disabled),.mtl:active,.amtl button:active{scale:.985}
+.sw::after{transition:left .34s var(--mola),width .2s var(--mola)}.sw:active::after{width:22px}.sw.on:active::after{left:17px}
+.b2f svg,.cgm>svg,.btn svg{transition:translate .35s var(--mola)}.big2:hover .b2f svg,.cgm:hover>svg{translate:4px 0}
+/* miniaturas dos treinos chegam mais perto, e o botão de começar sobe */
+.amim{overflow:hidden}.amim canvas{transition:opacity .35s,scale .7s var(--mola)}.amc:hover:not(:disabled) .amim canvas{scale:1.05}.amc .amim i{translate:0 10px;transition:opacity .25s,translate .45s var(--mola),transform .45s var(--mola)}.amc:hover .amim i,.amc:focus-visible .amim i{translate:0 0}
+.amct .amx b{transition:translate .4s var(--mola)}.amct:hover .amx b{translate:3px 0}
+/* menus e janelas */
+.ddm,.omenu{transform-origin:50% 0;transition:opacity .16s,transform .32s var(--mola)}.dpd:not(.open) .ddm{transform:translateY(-8px) scale(.97)}.dpd.open .ddm button{animation:desce .34s var(--mola) both}.dpd.open .ddm button:nth-child(2){animation-delay:20ms}.dpd.open .ddm button:nth-child(3){animation-delay:40ms}.dpd.open .ddm button:nth-child(4){animation-delay:60ms}.dpd.open .ddm button:nth-child(5){animation-delay:80ms}.dpd.open .ddm button:nth-child(n+6){animation-delay:100ms}@keyframes desce{from{opacity:0;translate:0 -6px}}
+.mdl .mbox{transition:opacity .22s,transform .42s var(--mola)}.mdl:not(.on) .mbox{transform:translateY(18px) scale(.965)}
+.tt{animation:chega .5s var(--mola) both}@keyframes chega{from{opacity:0;translate:28px 0;scale:.96}}
+.accb{transition:grid-template-rows .42s var(--mola),visibility 0s .42s}.acc.open .accb{transition:grid-template-rows .42s var(--mola)}.accv svg{transition:transform .42s var(--mola)}
+.stb i,.prog i,.cgp u{transition:width .9s var(--mola)}.cgp u{animation:enche 1s var(--mola) both .2s}@keyframes enche{from{width:0}}
+#mtli .aml .st{--dy:22px}
+
+/* restos de cor de fundo */
+.bhero>.orb,.bhero .bhx+.orb{display:none}.lop.on,.nnr span.on,.mfo.on,.card.apc.on,.mopt.on,.arp .ao.on,.arp .ai.on,#ap-sel.on{background:var(--card);border-color:var(--line2);box-shadow:none;color:inherit}.lop.on .lot code,.cd,.cmd,.pth,.kc{color:var(--tx)}.cmd,.pth{background:var(--alt)}
+.mzs{border-radius:9px;background:var(--inset)}.mzs button{border-radius:6px;font-weight:500}.mzs button.on{background:var(--sel);color:var(--tx)}.mtl{border-radius:var(--rs);background:var(--inset)}.mtl.on,.mtl.on:hover{background:var(--sel);border-color:var(--ac);outline:1px solid var(--ac);outline-offset:-2px}.mtl:hover{border-color:var(--line2)}.mtl b{font-weight:500}
+.cgp,.prog,.stb{background:var(--alt)!important}.stb i{box-shadow:none}.cvi,.cv{background:var(--alt)}
+
+/* treino de mira */
+.amg{padding:3px;border-radius:var(--r);background:var(--inset)}.amg button{height:38px;border-radius:7px;font-weight:500}.amg button.on{color:var(--tx)}
+.amh{border-color:var(--line);background:#0c0c0d;box-shadow:none}.amh::after{background:linear-gradient(90deg,rgba(12,12,13,.94) 0,rgba(12,12,13,.8) 34%,rgba(12,12,13,.08) 66%,transparent)}.amp span{border-radius:6px;background:rgba(255,255,255,.08);font-weight:500}.amp span.on{background:rgba(255,255,255,.2);box-shadow:none}
+.ampv,.ameq,.amc,.amct.on,.amtl button.on{box-shadow:none}.ampv,.ameq{border:1px solid var(--line)}.amtl button{border-radius:var(--rs);font-weight:500}.amtl button.on{border-color:var(--ac);outline:1px solid var(--ac);outline-offset:-2px}.amct.on{border-color:var(--ac);background:var(--card)}.amct em{color:var(--mu);font-weight:500}.amtl svg,.amr svg{color:var(--mu)!important}
+.amim em,.ampv small,.ameq small{border-radius:6px;font-weight:500}.amim i{box-shadow:none}.amsl::-webkit-slider-runnable-track{height:4px}.amsl::-webkit-slider-thumb,.amsl:hover::-webkit-slider-thumb{margin-top:-6px;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 1px 4px rgba(0,0,0,.4)}
+html .amco button.on,html[data-mode=light] .amco button.on,.amcc.on{box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--tx)}
+.ams{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto}.amfo{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) 54px;gap:26px;align-items:end;padding-top:16px;border-top:1px solid var(--line)}.amfo .seg{margin:0;width:auto;max-width:none}.amfo .sg{white-space:nowrap}.amfo>b{align-self:center;text-align:right;font-size:18px;font-variant-numeric:tabular-nums}.amfo .amfv{height:44px}
+@media(max-width:1180px){.ams{grid-template-columns:repeat(3,minmax(0,1fr))}.ams>.snl:nth-child(4){grid-column:auto}.amfo{gap:16px}}
+/* cartões de peça do Início */
+.mc .mk{letter-spacing:0;font-size:12.5px;font-weight:500;color:var(--mu)}.mc .mk svg{background:none;border:0;padding:0;box-shadow:none;width:16px;height:16px;color:var(--mu)}.mc .mt{border:0;padding:0;background:none;color:var(--mu);letter-spacing:0;font-size:12px;font-weight:500}.mc .mv{font-family:'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}.mc .spk{opacity:.75}
+.gg .vl,.act .gg svg{color:var(--mu)}
+.acc.open,.acc:hover{border-color:var(--line2)}.stc .stt svg{color:var(--mu)}.hwb svg,[style*="--mc"] .stt svg{color:rgb(var(--mc))}html:not([data-mode=light]) .thl input{color-scheme:dark}
