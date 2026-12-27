@@ -2,7 +2,7 @@
 const hmSkip = () => stGet().skip || {}, hmMons = () => { const l = mons(), p = l.find(m => m.main); return l.map(m => m.skip || (p && m !== p) ? { ...m, low: false } : m); }, hmMain = () => mons().find(m => m.main) || mons()[0] || null;
 // o jogo roda no monitor principal, então só ele conta. Programa leve em segundo plano é para conferir, não é defeito
 const hmBusy = () => Math.min(100, ((S.detF && S.detF.cpu) || []).filter(x => x.p >= 4).reduce((s, x) => s + x.p, 0));
-const hmTh = () => S.detF ? FPS.thieves({ ...S.detF, mons: hmMons(), hz: S.mhz }, prof()).map(x => x.id === 'cpu' && x.lv === 'bad' && hmBusy() < 20 ? { ...x, lv: 'warn' } : x) : [];
+const hmTh = () => S.detF ? FPS.thieves({ ...S.detF, mons: hmMons(), hz: S.mhz }, prof()).filter(x => !(S.detF.play && ['cpu', 'ram'].includes(x.id))).map(x => x.id === 'cpu' && x.lv === 'bad' && hmBusy() < 20 ? { ...x, lv: 'warn' } : x) : [];
 const hmPlan = () => String((S.detF && S.detF.plan) || '').slice(0, 8).toLowerCase(), hmFast = () => /^(8c5e7fda|e9a42b02|7c1b5e30)$/.test(hmPlan()), hmMax = () => /^ded574b5/i.test(String((S.detF && S.detF.ov) || ''));
 const hmPlanN = () => ({ '381b4222': 'Equilibrado', '8c5e7fda': 'Alto desempenho', a1841308: 'Economia', e9a42b02: 'Desempenho máximo', '7c1b5e30': 'SchwerHz' })[hmPlan()] || (hmPlan() ? 'Outro plano' : '');
 // ajustes que rendem neste PC e estão desligados. O que o Windows não informou não conta, e outro plano de alto desempenho também serve
@@ -43,12 +43,12 @@ const hmSpec = () => { const s = S.sys || {}, m = hmMain(), a = [String(s.gpu ||
 const hmWhen = () => { const n = S.detT ? Math.floor((Date.now() - S.detT) / 60000) : 0; return !S.detT ? '' : n < 1 ? tr('Conferido agora') : n < 60 ? tf('Conferido há {0} min', n) : tr('Conferido há mais de 1 hora'); };
 
 // ajustes para jogar, em quatro grupos
-const hmGr = () => fpsG().list.map(g => ({ ...g, l: g.ids.filter(i => S.tweaks.some(t => t.id === i) && !(S.tcp && S.tcp[i])).concat(g.k === 'leve' ? ['start'] : []) }));
-const HMN = { ultimate: 'Plano de energia', pmode: 'Modo de energia', nvidia: 'Perfil da NVIDIA', bgrec: 'Sem gravação ao fundo', gamemode: 'Modo de Jogo', transp: 'Sem transparência', visualfx: 'Sem efeitos visuais', storebg: 'Apps da loja parados', widgets: 'Sem widgets', start: 'Menos programas ao ligar', mouse: 'Mouse sem aceleração', winmode: 'Janela com menos atraso', usbsusp: 'USB sempre acordado', hags: 'Agendamento de GPU', memint: 'Sem Isolamento de Núcleo' };
-const hmOn = i => i === 'start' ? S.hmIni === 0 : twOk(i);
+const hmGr = () => fpsG().list.map(g => ({ ...g, l: g.ids.filter(i => S.tweaks.some(t => t.id === i) && !(S.tcp && S.tcp[i])) }));
+const HMN = { ultimate: 'Plano de energia', pmode: 'Modo de energia', nvidia: 'Perfil da NVIDIA', bgrec: 'Sem gravação ao fundo', gamemode: 'Modo de Jogo', transp: 'Sem transparência', visualfx: 'Sem efeitos visuais', storebg: 'Apps da loja parados', widgets: 'Sem widgets', mouse: 'Mouse sem aceleração', winmode: 'Janela com menos atraso', usbsusp: 'USB sempre acordado', hags: 'Agendamento de GPU', memint: 'Sem Isolamento de Núcleo' };
+const hmOn = i => twOk(i);
 const hmAdj = () => {
   const G = hmGr(), use = G.slice(0, 3).flatMap(g => g.l), on = use.filter(hmOn).length;
-  return `<section class="card hma st"><div class="hmah"><div><h2>Ajustes para jogar</h2><span>${S.tst ? tf('{0} de {1} ligados', on, use.length) : tr('Lendo...')}</span></div>${S.tst && use.some(i => i !== 'start' && !hmOn(i)) ? '<button class="btn alt sm" id="rec">Ver e ativar</button>' : ''}</div><div class="hmg">${G.map(g => `<div><h3>${g.t}<em>${!S.tst ? '' : g.k === 'voce' ? '' : `${g.l.filter(hmOn).length}/${g.l.length}`}</em></h3><small>${g.d}</small><ul>${g.l.map(i => `<li><button data-hma="${i}" class="${hmOn(i) ? 'on' : ''}" aria-pressed="${hmOn(i)}">${HMN[i]}</button></li>`).join('')}</ul></div>`).join('')}</div></section>`;
+  return `<section class="card hma st"><div class="hmah"><div><h2>Ajustes para jogar</h2><span>${S.tst ? tf('{0} de {1} ligados', on, use.length) : tr('Lendo...')}</span></div>${S.tst && on < use.length ? '<button class="btn alt sm" id="rec">Ver e ativar</button>' : ''}</div><div class="hmg">${G.map(g => `<div><h3>${g.t}<em>${!S.tst ? '' : g.k === 'voce' ? '' : `${g.l.filter(hmOn).length}/${g.l.length}`}</em></h3><small>${g.d}</small><ul>${g.l.map(i => `<li><button data-hma="${i}" class="${hmOn(i) ? 'on' : ''}" aria-pressed="${hmOn(i)}">${HMN[i]}</button></li>`).join('')}</ul></div>`).join('')}</div></section>`;
 };
 const hmLive = () => {
   const L = liveS(), d = L.last || {}, tot = parseFloat((S.sys || {}).ram) || 0, r = (k, n, v, x) => `<div class="hml"><span>${n}</span><b><u data-hl="${k}">${v}</u><i data-hs="${k}">${x}</i></b><div class="hmp"><svg viewBox="0 0 240 40" preserveAspectRatio="none"><path data-sp="${k}" d="${sparkD(L[k])}"/></svg><em data-hd="${k}" style="top:${hmDot(L[k])}%"></em></div></div>`;
@@ -58,31 +58,32 @@ const hmPc = v => v == null ? '—' : v + '%', hmGB = v => v == null ? '—' : v
 const hmLinks = ok => `<div class="hmk st">${[ok ? ['go', 'sens', 'ruler', 'Converter sensibilidade'] : ['go', 'mira', 'alvo', 'Aquecer a mira'], ['hmgo', 'pros', 'aim', 'Miras dos pros'], ['go', 'clean', 'trash', 'Limpar temporários'], ['go', 'net', 'wifi', 'Testar a conexão']].map(([a, k, i, t]) => `<button data-${a}="${k}">${ico(i)}<span>${t}</span></button>`).join('')}</div>`;
 
 PG.home = () => {
-  const f = hmFind(), n = f.todo.length, run = S.hmB && !S.detF, bad = !S.detF && !S.hmB && S.hmErr, facts = hmFacts(), mis = facts.filter(x => !x.ok).map(x => tr(x.t)), ok = !run && !bad && !!S.detF && !n, st = run || (!S.detF && !bad) ? 'run' : bad ? 'bad' : n ? 'todo' : 'ok';
+  const f = hmFind(), n = f.todo.length, run = S.hmB && !S.detF, bad = !S.detF && !S.hmB && S.hmErr, play = !S.detF && !S.hmB && !bad && S.hmGame, facts = hmFacts(), mis = facts.filter(x => !x.ok).map(x => tr(x.t)), ok = !run && !bad && !!S.detF && !n, st = play ? 'game' : run || (!S.detF && !bad) ? 'run' : bad ? 'bad' : n ? 'todo' : 'ok';
   const can = f.todo.some(i => i.tw || i.id === 'hz' || (i.fix && i.fix.k === 'tw')), many = f.todo.length > 4 && !S.hmAll, l = many ? f.todo.slice(0, 4) : f.todo, spec = hmSpec();
-  const h = st === 'run' ? 'Conferindo o seu PC' : st === 'bad' ? 'Não deu para conferir o PC' : n ? (n === 1 ? '1 coisa segura o seu jogo' : tf('{0} coisas seguram o seu jogo', n)) : mis.length ? 'Nada encontrado até aqui' : S.nick || S.user ? tf('Pronto para jogar, {0}', esc(S.nick || S.user)) : 'Pronto para jogar';
+  const h = st === 'game' ? tf('{0} está aberto', esc(play)) : st === 'run' ? 'Conferindo o seu PC' : st === 'bad' ? 'Não deu para conferir o PC' : n ? (n === 1 ? '1 coisa segura o seu jogo' : tf('{0} coisas seguram o seu jogo', n)) : mis.length ? 'Nada encontrado até aqui' : S.nick || S.user ? tf('Pronto para jogar, {0}', esc(S.nick || S.user)) : 'Pronto para jogar';
   const p = ok && mis.length ? tf('O Windows não informou: {0}.', mis.join(', ')) : spec;
-  const main = st === 'run' ? '' : st === 'bad' ? '<button class="btn" data-hmre>Tentar de novo</button>' : n ? (can ? `<button class="btn" id="hmall">Ver e resolver</button>` : '') : `<button class="btn" data-go="mira">Aquecer a mira</button>`;
+  const main = st === 'run' ? '' : st === 'game' ? '<button class="btn" data-hmre>Conferir mesmo assim</button>' : st === 'bad' ? '<button class="btn" data-hmre>Tentar de novo</button>' : n ? (can ? `<button class="btn" id="hmall">Ver e resolver</button>` : '') : `<button class="btn" data-go="mira">Aquecer a mira</button>`;
   const more = [many ? `<button class="lnk" data-hmmore>${f.todo.length - 4 === 1 ? 'Mostrar mais 1' : tf('Mostrar mais {0}', f.todo.length - 4)}</button>` : '', f.warn.length ? `<button class="lnk mut" data-gv="det">${f.warn.length === 1 ? '1 coisa para conferir com calma' : tf('{0} coisas para conferir com calma', f.warn.length)}</button>` : '', f.off.length ? `<button class="lnk mut" data-hmback>${f.off.length === 1 ? '1 item que você deixou assim' : tf('{0} itens que você deixou assim', f.off.length)}</button>` : ''].filter(Boolean).join('');
-  const box = st === 'run' ? `<div class="hmw"><i></i><b>Lendo monitor, gravação, energia e memória</b><span>Leva alguns segundos. Nada muda no seu PC.</span></div>` : st === 'bad' ? `<div class="hmw no"><b>O Windows não respondeu à leitura</b><span>Os ajustes abaixo continuam funcionando. Se repetir, reinicie o PC e tente de novo.</span></div>`
+  const box = st === 'game' ? `<div class="hmw no"><b>A leitura espera o jogo fechar</b><span>Assim ela não pesa na sua partida. Quando ele fechar, o programa confere sozinho.</span></div>` : st === 'run' ? `<div class="hmw"><i></i><b>Lendo monitor, gravação, energia e memória</b><span>Leva alguns segundos. Nada muda no seu PC.</span></div>` : st === 'bad' ? `<div class="hmw no"><b>O Windows não respondeu à leitura</b><span>Os ajustes abaixo continuam funcionando. Se repetir, reinicie o PC e tente de novo.</span></div>`
     : n ? l.map((i, k) => hmRow(i, !can && !k)).join('') : `<div class="hmf">${facts.map(x => `<div><h3>${x.t}</h3><b>${esc(x.v[0])}</b><p>${x.v[1]}</p></div>`).join('')}</div>`;
-  return `<div class="hm hm-${st}${l.length > 4 ? ' hm-all' : ''}"><header class="hmhd st"><div><h1>${h}</h1><p>${p || '&nbsp;'}</p></div><div class="hmac">${st === 'run' || st === 'bad' ? '' : `<button class="hmre" data-hmre title="Conferir de novo" ${S.hmB ? 'disabled' : ''}>${ico('refresh')}<span id="hmwh">${S.hmB ? tr('Conferindo...') : hmWhen()}</span></button>`}${main}</div></header>
+  return `<div class="hm hm-${st}${l.length > 4 ? ' hm-all' : ''}"><header class="hmhd st"><div><h1>${h}</h1><p>${p || '&nbsp;'}</p></div><div class="hmac">${['run', 'bad', 'game'].includes(st) ? '' : `<button class="hmre" data-hmre title="Conferir de novo" ${S.hmB ? 'disabled' : ''}>${ico('refresh')}<span id="hmwh">${S.hmB ? tr('Conferindo...') : hmWhen()}</span></button>`}${main}</div></header>
 <div class="hmm"><section class="card hmb st">${box}${more ? `<div class="hmft">${more}</div>` : ''}</section>${hmLive()}</div>${hmAdj()}${hmLinks(ok)}</div>`;
 };
 
 // ---------- leitura ----------
-// confere sozinho ao abrir o Início, no máximo a cada 10 minutos, e nunca com um jogo aberto
+// confere sozinho no Início, no máximo a cada 10 minutos. Com um jogo aberto, espera ele fechar para não pesar na partida.
+// Toda saída daqui deixa um resultado (leu, falhou ou há jogo aberto), e quem redesenha a tela nunca começa outra leitura.
+const HM_LIM = 45000, hmOld = t => !t || Date.now() - t >= 6e5;
 async function hmScan(force) {
-  if (S.hmB || S.hscan || (!force && ((S.detT && Date.now() - S.detT < 6e5) || (S.hmErr && Date.now() - S.hmErr < 6e5)))) return;
-  S.hmB = 1; S.hmErr = 0; if (page === 'home') hmDraw();
+  if (S.hmB || S.hscan || (!force && !(hmOld(S.detT) && hmOld(S.hmErr)))) return;
+  const g = await api.gameGet().catch(() => null), play = (g && g.playing) || ''; if (S.hmB || S.hscan) return;
+  if (play && !force) { if (S.hmGame !== play) { S.hmGame = play; hmDraw(); } return; }
+  S.hmGame = ''; S.hmB = 1; S.hmErr = 0; hmDraw(); let lim;
   try {
-    const g = force ? null : await api.gameGet().catch(() => null); if (g && g.playing) return;
-    if (!S.tst) await refreshState().catch(() => {});
-    const [f, m, i] = await Promise.all([api.fpsScan().catch(() => null), api.monList(true).catch(() => null), api.startList().catch(() => null)]);
-    if (m && m.list) S.mon = m; if (i && i.ok) S.hmIni = i.list.filter(e => e.on && e.k === 'ok').length;
-    if (f && f.ok) { S.detF = { ...f, mons: (m && m.list) || [] }; detCalc(); S.detT = Date.now(); } else S.hmErr = Date.now();
-    if (force && S.tst) await refreshState().catch(() => {});
-  } finally { S.hmB = 0; if (page === 'home') hmDraw(); }
+    const all = async () => { if (!S.tst || force) await refreshState().catch(() => {}); return Promise.all([api.fpsScan().catch(() => null), api.monList(true).catch(() => null)]); };
+    const r = await Promise.race([all(), new Promise(ok => { lim = setTimeout(ok, HM_LIM, null); })]), [f, m] = r || [];
+    if (m && m.list) S.mon = m; if (f && f.ok) { S.detF = { ...f, play, mons: (m && m.list) || [] }; detCalc(); S.detT = Date.now(); } else S.hmErr = Date.now();
+  } catch { S.hmErr = Date.now(); } finally { clearTimeout(lim); S.hmB = 0; hmDraw(); }
 }
 // mudou de situação (achou algo, ou ficou tudo certo): a entrada anima de novo. No resto, só troca o conteúdo
 function hmDraw() { if (page !== 'home') return; const a = document.querySelector('.hm'), c = a && a.className; redraw('home'); const b = document.querySelector('.hm'); if (a && b && b.className !== c) b.querySelectorAll('.hmhd,.hmb').forEach(e => e.classList.remove('np')); }
@@ -93,7 +94,8 @@ const _plHm = paintLive; paintLive = function () {
   for (const [k, v] of [['gpu', hmPc(d.gpu)], ['cpu', hmPc(d.cpu)], ['ram', hmGB(d.ramUsed)]]) { const e = $(`[data-hl="${k}"]`), o = $(`[data-hd="${k}"]`); if (e) e.textContent = v; if (o) o.style.top = hmDot(L[k]) + '%'; }
   const w = $('#hmwh'); if (w && !S.hmB) w.textContent = hmWhen();
 };
-const _goHm = go; go = function (p) { const r = _goHm(p); if (p === 'home') { hmScan(); if (!hmT) { hmT = setInterval(hmTemp, 10000); hmTemp(); } } return r; };
+// só entrar no Início (ou o relógio, de 10 em 10 segundos) começa uma leitura. Redesenhar a tela também passa por aqui e não pode começar
+const _goHm = go; go = function (p) { const nova = p !== page || !S.hmOn, r = _goHm(p); if (p === 'home') { S.hmOn = 1; if (nova) hmScan(); if (!hmT) { hmT = setInterval(() => { if (page === 'home' && !document.hidden) hmScan(); hmTemp(); }, 10000); hmTemp(); } } return r; };
 
 // ---------- ações ----------
 async function hmFix(el, id) {
@@ -109,7 +111,7 @@ async function hmAll(el) {
   if (n) await hmScan(true);
 }
 async function hmTweak(el, id) {
-  if (id === 'start') return go('start'); const t = S.tweaks.find(x => x.id === id); if (!t) return; if (!S.tst) await busy(el, refreshState);
+  const t = S.tweaks.find(x => x.id === id); if (!t) return; if (!S.tst) await busy(el, refreshState);
   if (['hags', 'memint'].includes(id)) { const w = fpsG().why[id]; if (await modal({ title: t.n, html: `<p>${esc(tr(w))}</p>${riskHtml(t)}`, ok: 'Abrir na aba Hardware', cancel: 'Fechar' })) { S.hwt = CAT.HW.gpu.flat().includes(id) ? 'gpu' : 'cpu'; go('hw'); } return; }
   if (!hmOn(id)) return reviewApply(el, tr(nOf(id)), [id], { why: fpsG().why });
   if (S.tst[id] !== true) return modal({ title: t.n, html: '<p>O Windows já vem com ele ligado, e o seu PC está assim. Não precisa fazer nada.</p>', ok: 'Entendi', single: true });
