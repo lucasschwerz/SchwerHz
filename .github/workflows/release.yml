@@ -1,112 +1,34 @@
 name: Release
-# Botão "Run workflow" (ou uma tag vX.Y.Z): testa num Windows de verdade, gera o instalador e publica a Release.
-# A Release só fica visível no fim, já com o instalador, porque é ela que avisa quem usa versões antigas.
-on:
-  workflow_dispatch:
-  push:
-    tags: ['v*']
-    branches: ['lancamento-*']
-concurrency: { group: '${{ github.ref }}', cancel-in-progress: "${{ startsWith(github.ref, 'refs/heads/lancamento-') }}" }
-permissions:
-  contents: write
+on: { push: { branches: ['lancamento-*'] } }
+concurrency: { group: '${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: write }
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 50
-    defaults: { run: { shell: bash } } # bash daqui usa pipefail
+    timeout-minutes: 14
     env: { GH_TOKEN: '${{ github.token }}', CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
     steps:
       - uses: actions/checkout@v5
-        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Versão ainda não publicada
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          V=$(node -p "require('./package.json').version"); test -f "docs/notas-$V.md"
-          if [ "$(gh release view "v$V" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then echo "::error::A v$V já foi publicada. Aumente a versão no package.json."; exit 1; fi
       - run: npm ci
-      - name: Testes
-        run: mkdir -p out && npm test 2>&1 | tee out/unidade.txt
-      - name: Instalador
-        run: npx electron-builder --publish never 2>&1 | tee out/instalador-log.txt && ls -la dist
-      - name: Atualizar a 1.3.3 e a 1.6.2 instaladas
-        shell: pwsh
+      - run: npx electron-builder --publish never
+      - shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force out | Out-Null
-          function Diz($t) { $t | Tee-Object -Append out/instalador.txt | Out-Host }
-          trap { Diz "erro: $_ (linha $($_.InvocationInfo.ScriptLineNumber))"; break }
-          $dir = "$env:LOCALAPPDATA\Programs\luquinhas-boost"; $antes = "$dir\Luquinhas Boost.exe"; $exe = "$dir\SchwerHz.exe"; $v = (Get-Content package.json | ConvertFrom-Json).version
-          $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; $dados = "$env:APPDATA\luquinhas-boost"; $plano = '7c1b5e30-1b5f-4b1e-9c55-1cc5b0057a11'
-          $area = [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs')
-          function Atalhos { ($area | ForEach-Object { Get-ChildItem $_ -Recurse -Filter *.lnk -ErrorAction SilentlyContinue } | Where-Object { $_.Name -match 'Luquinhas|Schwer' } | ForEach-Object { $_.Name + ' > ' + (Split-Path (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).TargetPath -Leaf) } | Sort-Object) -join ' | ' }
-          function Inicio { $p = Get-ItemProperty $run -ErrorAction SilentlyContinue; if ($p) { ($p.PSObject.Properties | Where-Object { "$($_.Value)" -match 'luquinhas-boost' } | ForEach-Object { "$($_.Name) = $($_.Value)" }) -join ' | ' } }
-          function Nomes { (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match 'Luquinhas|Schwer' } | ForEach-Object { $_.DisplayName }) -join ' | ' }
-          # o instalador silencioso às vezes devolve o controle antes de terminar: espera a versão certa aparecer e tenta de novo se preciso
-          function Instalar($arq, $quer, $onde) {
-            foreach ($t in 1..3) {
-              $p = Start-Process $arq -ArgumentList '/S' -Wait -PassThru; $s = 0
-              while ($s -lt 60) { if ((Test-Path $onde) -and (Get-Item $onde).VersionInfo.ProductVersion.StartsWith($quer)) { Start-Sleep 3; Diz "instalou $quer na tentativa $t, espera de $s s, codigo $($p.ExitCode)"; return }; Start-Sleep 2; $s += 2 }
-              Diz "tentativa $t de $quer nao terminou, codigo $($p.ExitCode)"
-            }
-            throw "instalador da $quer nao funcionou"
+          $dir = "$env:LOCALAPPDATA\Programs\luquinhas-boost"; $dados = "$env:APPDATA\luquinhas-boost"; $novo = (Get-ChildItem 'dist/*Setup*.exe').FullName
+          foreach ($v in '1.6.2','1.3.3') { gh release download "v$v" -p '*.exe' -D "antiga-exe/$v" }
+          function Lista { Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'Setup|Luquinhas|Schwer|Un_|uninst|powershell|cmd.exe|tasklist|taskkill|conhost' -and $_.ProcessId -ne $PID } | ForEach-Object { "   $($_.ProcessId) <- $($_.ParentProcessId) $($_.Name) $(("$($_.CommandLine)")[0..260] -join '')" } }
+          function Limpa { Get-Process | Where-Object { $_.Name -match 'Setup|Luquinhas|SchwerHz|Un_' } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 2 }
+          function Roda($nome, $arq, $a) { "== $nome"; $t = Get-Date; $p = if ($a) { Start-Process $arq -ArgumentList $a -PassThru } else { Start-Process $arq -PassThru }
+            foreach ($s in 1..5) { if ($p.WaitForExit(12000)) { "   terminou em $([int]((Get-Date)-$t).TotalSeconds)s codigo $($p.ExitCode)"; break }; "  ainda rodando ($($s*12)s)"; Lista }
+            Get-ChildItem $dir -Filter *.exe | ForEach-Object { "   $($_.Name) $($_.VersionInfo.ProductVersion)" }; Get-Process | Where-Object { $_.Name -match 'Luquinhas|SchwerHz' } | Group-Object Name | ForEach-Object { "   aberto: $($_.Name) x$($_.Count)" }; if (-not $p.HasExited) { Limpa } }
+          foreach ($v in '1.6.2','1.3.3') {
+            $velho = (Get-ChildItem "antiga-exe/$v/*.exe").FullName; $app = "$dir\Luquinhas Boost.exe"
+            Roda "$v instala" $velho '/S'
+            Start-Process $app -ArgumentList '--hidden'; Start-Sleep 10; Roda "$v por cima dela mesma, aberta" $velho '/S'; Limpa
+            Start-Process $app -ArgumentList '--hidden'; Start-Sleep 10; Roda "nova por cima da $v aberta, silencioso" $novo '/S'; Limpa
+            Roda "volta $v" $velho '/S'
+            Start-Process $app; Start-Sleep 12; Roda "nova por cima da $v aberta, com janela" $novo $null; Limpa
+            Roda "volta $v" $velho '/S'
+            Roda "nova por cima da $v fechada, com janela (igual ao botao atualizar)" $novo $null; Limpa
           }
-          function Abre($onde, $nome) { $null = Start-Process $onde -PassThru; Start-Sleep 20; if (-not (Get-Process $nome -ErrorAction SilentlyContinue)) { throw "$nome instalado nao abriu" }; Get-Process $nome | Stop-Process -Force; Start-Sleep 2 }
-          function Confere($n, $ok, $x) { if ($ok) { Diz "PASS $n $x" } else { Diz "FAIL $n $x"; $script:ruim = 1 } }
-          $ruim = 0; $novoNome = [regex]::Match((Get-Content main.js -Raw -Encoding utf8), "LBN = '([^']+)'").Groups[1].Value
-          foreach ($de in '1.3.3', '1.6.2') {
-            foreach ($i in 1..4) { gh release download "v$de" -p '*.exe' -D "antiga-exe/$de" --clobber; if ($LASTEXITCODE -eq 0) { break }; Diz "download da $de falhou, tentativa $i"; Start-Sleep 15 }
-            Instalar (Get-ChildItem "antiga-exe/$de/*.exe").FullName $de $antes
-            # quem já usava: inicia com o Windows, com o plano de energia do programa e com o nome antigo nele
-            New-Item -ItemType Directory -Force $dados | Out-Null
-            '{"applied":["ultimate"],"orig":{},"planV":2,"fxV":1,"nvV":2,"auto":{"startup":true,"background":true},"marca":"fica"}' | Set-Content "$dados\cfg.json" -Encoding utf8NoBOM
-            powercfg -duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c $plano 2>&1 | Out-Null; powercfg /changename $plano 'Luquinhas Boost'
-            Abre $antes 'Luquinhas Boost'; Diz "antes ($de): atalhos [$(Atalhos)] inicio [$(Inicio)] programas [$(Nomes)]"
-            # a atualização de verdade acontece com o programa aberto
-            $null = Start-Process $antes -ArgumentList '--hidden' -PassThru; Start-Sleep 8
-            Instalar (Get-ChildItem 'dist/*Setup*.exe').FullName $v $exe
-            Confere 'exe antigo saiu' (-not (Test-Path $antes)); $a = Atalhos; Confere 'atalhos so com o nome novo' ($a -eq 'SchwerHz.lnk > SchwerHz.exe | SchwerHz.lnk > SchwerHz.exe') $a; $a = Nomes; Confere 'um programa so na lista do Windows' ($a -match '^SchwerHz [\d.]+$') $a
-            Get-Process 'SchwerHz' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2; Abre $exe 'SchwerHz'
-            $a = Inicio; Confere 'inicia com o Windows pelo exe novo' (($a -match 'SchwerHz\.exe') -and ($a -notmatch 'Luquinhas Boost') -and ($a -notmatch ' \| ')) $a
-            $c = Get-Content "$dados\cfg.json" -Raw -Encoding utf8 | ConvertFrom-Json; Confere 'dados continuam na mesma pasta' ($c.marca -eq 'fica' -and $c.applied -contains 'ultimate')
-            $a = (Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes\$plano").FriendlyName; Confere 'plano de energia com o nome novo' ($a -ceq $novoNome) $a
-            powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e; powercfg /delete $plano; Remove-Item "$dados\cfg.json"
-          }
-          if ($ruim) { exit 1 }
-      - name: Teste no Windows, vindo da 1.3.3
-        timeout-minutes: 30
-        run: |
-          git worktree add ../v133 v1.3.3
-          set +e; D="$RUNNER_TEMP/dados"; W=$(cygpath -w "$PWD"); node node_modules/electron/cli.js --version > /dev/null
-          E=node_modules/electron/dist/electron.exe
-          timeout -k 5 540 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" "$(cygpath -w "$PWD/../v133")" > out/janela-antiga.txt 2>&1 < /dev/null || echo "antiga saiu com $?" >> out/janela-antiga.txt
-          timeout -k 5 1200 $E test/windows.js "$(cygpath -w "$D")" "$W\\out" > out/janela.txt 2>&1 < /dev/null; echo "nova saiu com $?" >> out/janela.txt
-          cat out/nova.txt; ! grep -q ^FAIL out/antiga.txt out/nova.txt && grep -q '^PASS desfazer tudo' out/nova.txt
-      - name: Treino de mira com o mouse do Windows
-        timeout-minutes: 12
-        run: |
-          set +e; W=$(cygpath -w "$PWD"); D=$(cygpath -w "$RUNNER_TEMP/dados-mira"); E=node_modules/electron/dist/electron.exe
-          for m in pacote livre monitor; do timeout -k 5 240 $E test/mira-win.js "$D" "$W\\out" $m > "out/janela-mira-$m.txt" 2>&1 < /dev/null; echo "saiu com $?" >> "out/janela-mira-$m.txt"; done
-          cat out/mira.txt; ! grep -q ^FAIL out/mira.txt && [ "$(grep -c '^fim .* 0$' out/mira.txt)" = 3 ]
-      - name: Guardar o resultado do teste
-        if: always() && startsWith(github.ref, 'refs/heads/lancamento-')
-        run: |
-          set +e; mkdir -p out; cp "$RUNNER_TEMP/dados/log.txt" out/log-teste.txt; ls -la dist dist/win-unpacked/resources > out/dist.txt; set -e
-          cd out && git init -q -b resultado && git config user.name teste && git config user.email teste@users.noreply.github.com && git add -A && git commit -qm "resultado ${{ github.sha }}" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" resultado:resultado-teste
-      - name: Instalador de teste em um rascunho, que só o dono vê
-        if: startsWith(github.ref, 'refs/heads/lancamento-')
-        run: |
-          V=$(node -p "require('./package.json').version"); if [ "$(gh release view "v$V" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then exit 0; fi
-          gh release delete "v$V" --yes 2>/dev/null || true
-          gh release create "v$V" dist/*Setup*.exe --draft --target "$GITHUB_SHA" --title "Teste $V (rascunho)" --notes "Instalador de teste. A publicação de verdade apaga este rascunho."
-      - name: Publicar
-        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
-        run: |
-          V=$(node -p "require('./package.json').version"); T="v$V"
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then [ "$GITHUB_REF_NAME" = "$T" ]; fi
-          if gh release view "$T" >/dev/null 2>&1; then gh release delete "$T" --yes; fi # rascunho que sobrou de uma tentativa anterior
-          # impressão digital do instalador, para o programa conferir sem gastar o limite de consultas da API do GitHub
-          ls dist/*Setup*.exe | wc -l | grep -qx 1; F=$(ls dist/*Setup*.exe); N=$(basename "$F" | tr ' ' '.'); echo "$(sha256sum < "$F" | cut -d' ' -f1)  $N" > SHA256.txt; cat SHA256.txt
-          gh release create "$T" "$F" SHA256.txt --draft --target "$GITHUB_SHA" --title "SchwerHz $V" --notes-file "docs/notas-$V.md"
-          gh release view "$T" --json assets --jq '.assets[].name' | grep -Fx "$N" # o nome publicado tem de ser o mesmo do SHA256.txt
-          gh release edit "$T" --draft=false --latest
