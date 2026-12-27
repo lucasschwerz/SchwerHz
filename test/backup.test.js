@@ -5,7 +5,7 @@ const OPT = { tweaks: ['telemetry', 'visualfx', 'defender'], launch: O.LOPT.map(
 test('opções de inicialização: só sai o que está ligado, com o +exec no fim e sem comando que não existe no CS2', () => {
   assert.equal(O.loLine({}, 'lucas'), '+fps_max 0 -fullscreen +exec lucas');
   assert.equal(O.loLine({ exec: false, fps: false, fs: false }, 'x'), '');
-  const all = O.loLine(Object.fromEntries(O.LOPT.map(o => [o.id, true])), 'x'); for (const o of O.LOPT) assert.ok(all.split(' ').includes(o.c.split(' ')[0])); assert.doesNotMatch(all, /fps_max_menu|novid|nojoy|vsync|tickrate|threads|freq/); assert.equal(O.loLine({ exec: false, novid: true, nojoy: true, vsync: true }, 'x'), '+fps_max 0 -fullscreen'); // quem tinha as antigas ligadas não leva nenhuma
+  const all = O.loLine(Object.fromEntries(O.LOPT.map(o => [o.id, true])), 'x'); for (const o of O.LOPT) assert.ok(all.split(' ').includes(o.c.split(' ')[0])); assert.doesNotMatch(all, /fps_max_menu|novid|nojoy|vsync|high|tickrate|threads|freq/); assert.equal(O.loLine({ exec: false, novid: true, nojoy: true, vsync: true, high: true }, 'x'), '+fps_max 0 -fullscreen'); // quem tinha as antigas ligadas não leva nenhuma
   assert.equal(new Set(O.LOPT.map(o => o.id)).size, O.LOPT.length);
   assert.equal(O.LOPT.find(o => o.id === 'third').on, 0); for (const o of O.LOPT) assert.ok(o.n && o.d, o.id);
 });
@@ -22,14 +22,14 @@ test('monitor: o comando só aceita um monitor e uma taxa de verdade', () => {
 });
 
 test('backup: vai e volta igual', () => {
-  const d = { prefs: { nick: 'Lucas', lang: 'en', cfgName: 'lucas', sens: '0.9', binds: { he: 'g', flash: 'mouse5' }, tName: 'treino', tbinds: { noclip: 'x' }, opts: { jump: false }, lo: { high: true }, mira: 'ropz', theme: { mode: 'light', hex: '#AABBCC' } }, mira: { val: 'aspas', fav: { cs2: ['donk', 'donk'], val: [] } }, cols: ['#112233'], presets: [{ n: 'Meu', d: '', ids: ['telemetry'] }], calm: true, tweaks: ['telemetry', 'visualfx'], game: { auto: true, extra: [{ exe: 'jogo.exe', n: 'Jogo' }] }, auto: { freq: 'weekly', items: ['temp', 'bin'], background: true } };
+  const d = { prefs: { nick: 'Lucas', lang: 'en', cfgName: 'lucas', sens: '0.9', binds: { he: 'g', flash: 'mouse5' }, tName: 'treino', tbinds: { noclip: 'x' }, opts: { jump: false }, lo: { con: true, high: true }, mira: 'ropz', theme: { mode: 'light', hex: '#AABBCC' } }, mira: { val: 'aspas', fav: { cs2: ['donk', 'donk'], val: [] } }, cols: ['#112233'], presets: [{ n: 'Meu', d: '', ids: ['telemetry'] }], calm: true, tweaks: ['telemetry', 'visualfx'], game: { auto: true, extra: [{ exe: 'jogo.exe', n: 'Jogo' }] }, auto: { freq: 'weekly', items: ['temp', 'bin'], background: true } };
   const r = Copia.open(Copia.pack(d, '1.4.6', NOW), OPT); assert.ok(r.ok); assert.equal(r.at, NOW); assert.equal(r.ver, '1.4.6'); const x = r.data;
-  assert.deepEqual(x.look, { nick: 'Lucas', lang: 'en', theme: { mode: 'light', hex: '#aabbcc' }, calm: true, cols: ['#112233'] }); assert.deepEqual(x.cs2, { cfgName: 'lucas', tName: 'treino', binds: { he: 'g', flash: 'mouse5' }, tbinds: { noclip: 'x' }, opts: { jump: false }, lo: { high: true }, sens: '0.9' });
+  assert.deepEqual(x.look, { nick: 'Lucas', lang: 'en', theme: { mode: 'light', hex: '#aabbcc' }, calm: true, cols: ['#112233'] }); assert.deepEqual(x.cs2, { cfgName: 'lucas', tName: 'treino', binds: { he: 'g', flash: 'mouse5' }, tbinds: { noclip: 'x' }, opts: { jump: false }, lo: { con: true }, sens: '0.9' });
   assert.deepEqual(x.mira, { cs2: 'ropz', val: 'aspas', fav: { cs2: ['donk'], val: [] } }); assert.deepEqual(x.presets, [{ n: 'Meu', d: '', ids: ['telemetry'] }]); assert.deepEqual(x.tweaks, ['telemetry', 'visualfx']);
   assert.deepEqual(x.auto, { freq: 'weekly', items: ['temp'], background: true }); // a Lixeira nunca volta sozinha
 });
 test('backup: arquivo de outra pessoa não traz comando, tecla nem ajuste estranho', () => {
-  const evil = { prefs: { nick: '<img src=x onerror=1>', cfgName: '../../x"; quit', sens: '1"; quit', binds: { he: '"; quit; "', voice: 'v', outro: 'v' }, theme: { hex: 'red;}', h: 'a' }, lo: { high: 'sim', x: true }, lang: 'xx' }, cols: ['red', 5], presets: [{ n: 'a', ids: ['naoexiste'] }, null, { n: '<b>b</b>', ids: ['telemetry', 7] }], tweaks: ['format', 'telemetry', 'telemetry'], game: { auto: 'x', extra: [{ exe: '..\\cmd.exe' }, { exe: 'a.exe', n: '<i>' }] } };
+  const evil = { prefs: { nick: '<img src=x onerror=1>', cfgName: '../../x"; quit', sens: '1"; quit', binds: { he: '"; quit; "', voice: 'v', outro: 'v' }, theme: { hex: 'red;}', h: 'a' }, lo: { con: 'sim', x: true }, lang: 'xx' }, cols: ['red', 5], presets: [{ n: 'a', ids: ['naoexiste'] }, null, { n: '<b>b</b>', ids: ['telemetry', 7] }], tweaks: ['format', 'telemetry', 'telemetry'], game: { auto: 'x', extra: [{ exe: '..\\cmd.exe' }, { exe: 'a.exe', n: '<i>' }] } };
   const x = Copia.open(Copia.pack(evil, 'x', NOW), OPT).data; assert.doesNotMatch(JSON.stringify(x), /; quit|[<>]|naoexiste|format|cmd\.exe/); assert.deepEqual(x.cs2.binds, { voice: 'v' }); assert.equal(x.cs2.sens, undefined); assert.equal(x.cs2.cfgName, 'xquit'); assert.deepEqual(x.cs2.lo, {}); assert.deepEqual(x.tweaks, ['telemetry']); assert.equal(x.look.lang, 'pt'); assert.deepEqual(x.game, { extra: [{ exe: 'a.exe', n: 'i' }] });
 });
 test('backup: recusa o que não é backup, o que é grande demais e o de versão mais nova', () => {
