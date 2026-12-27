@@ -56,7 +56,7 @@ aside{background:var(--bg)}#nav .nv{border-radius:var(--rs);font-weight:500;colo
 #pill{background:#1c1c1f;border:0;border-radius:var(--rs);box-shadow:none}html[data-mode=light] #pill{background:#e9e9ec;border:0;box-shadow:none}#nav #ind{box-shadow:none;border-radius:2px}
 
 /* aviso de cima e preset */
-.warn.wat,.warn.upd{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}.pz.lq{border-color:var(--line);box-shadow:none}.lqav{box-shadow:none}.lqbg{opacity:.32}
+.warn.wat,.warn.upd{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}.pz.lq{border-color:var(--line);box-shadow:none}.lqav{box-shadow:none}
 
 /* movimento. Tudo responde a um gesto e para: nada fica pulsando no fundo. Curva única, que sai rápido e pousa devagar.
    --dx e --dy vêm do visual.js: a seção nova entra pelo lado para onde você foi; a página nova sobe em cascata */

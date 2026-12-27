@@ -27,8 +27,6 @@
 (function () {
   const s = document.createElement('style');
   s.textContent = `.pz.lq{position:relative;overflow:hidden;border-color:transparent;isolation:isolate;box-shadow:none}
-.lqbg{position:absolute;inset:0 0 0 48%;z-index:0;background:url(preset-luquinhas.jpg) 40% 30%/cover;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.pz.lq:hover .lqbg{transform:scale(1.08);opacity:.85}
 .lqx{position:relative;z-index:2}.lqx .sm{max-width:55%}
 .lqav{width:46px;height:46px;border-radius:13px;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(var(--acrgb),.8)}.lqav img{width:100%;height:100%;object-fit:cover;display:block}
 .pz.lq h3{margin:0 0 4px;font-size:16px}
@@ -282,7 +280,7 @@ Object.assign(IC, {
 .omh{padding:8px 10px 8px;font-size:10.5px;letter-spacing:.12em;color:var(--mu);font-weight:700}
 .oit{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:1px solid transparent;border-radius:11px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:.2s}.oit:hover{background:var(--hov)}.oit b{display:block;font-size:13.5px}.oit small{display:block;color:var(--mu);font-size:11.5px;margin-top:2px;line-height:1.35}.oit .ico{width:40px;height:40px}
 .oit.lqi{margin-bottom:4px;overflow:hidden;isolation:isolate;border-color:rgba(var(--acrgb),.25)}
-.oit.lqi .lqbg{inset:0 0 0 50%;opacity:.4}.oit.lqi:hover .lqbg{opacity:.75;transform:scale(1.06)}.oit.lqi>span{position:relative;z-index:2}.lqav.sm{width:40px;height:40px;border-radius:11px}
+.oit.lqi>span{position:relative;z-index:2}.lqav.sm{width:40px;height:40px;border-radius:11px}
 .ofilt{padding:6px 2px 0}.ofilt[hidden]{display:none}
 .osec{margin:22px 0 12px}.oh{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.1em}.oh svg{width:15px;height:15px;color:var(--ac);padding:4px;box-sizing:content-box;border-radius:7px;background:rgba(var(--acrgb),.14)}
 .og{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
@@ -312,7 +310,7 @@ Object.assign(IC, {
 // ---- Otimizações ----
 const OPT_ORDER = ['Desempenho', 'Privacidade', 'Aparência', 'Crítico'], OPT_ICO = { Desempenho: 'bolt', Privacidade: 'shield', 'Aparência': 'img', 'Crítico': 'warn' };
 const optSec = t => ['Crítico', 'Privacidade', 'Desempenho', 'Aparência'].find(k => t.c.includes(k)) || t.c[0] || 'Desempenho';
-const profMenu = () => `<div class="omh">PERFIS DE OTIMIZAÇÃO</div><button class="oit lqi" data-preset="luquinhas"><div class="lqbg"></div><div class="lqfx"></div><span class="lqav sm"><img src="preset-luquinhas.jpg" alt=""></span><span><b class="gr">Configs do Luquinhas</b><small>Preset do criador: CS2 + ajustes extras do Windows. Você confere cada um antes</small></span></button><button class="oit" data-preset="cs2"><span class="ico" data-ic="game_cs2"><b>CS2</b></span><span><b>Otimização para CS2</b><small>Ajustes recomendados de FPS e latência para o CS2</small></span></button>`;
+const profMenu = () => `<div class="omh">PERFIS DE OTIMIZAÇÃO</div><button class="oit lqi" data-preset="luquinhas"><span class="lqav sm"><img src="criador.jpg" alt=""></span><span><b class="gr">Configs do Luquinhas</b><small>Preset do criador: CS2 + ajustes extras do Windows. Você confere cada um antes</small></span></button><button class="oit" data-preset="cs2"><span class="ico" data-ic="game_cs2"><b>CS2</b></span><span><b>Otimização para CS2</b><small>Ajustes recomendados de FPS e latência para o CS2</small></span></button>`;
 PG.opt = () => {
   const cats = ['Todos', ...new Set(S.tweaks.flatMap(t => t.c))];
   return `<div class="opH st"><div class="opT"><span class="ptile">${ico('bolt')}</span><div><h1>Otimizações</h1><p class="mu">${tf('Otimize seu sistema com {0} ajustes disponíveis', S.tweaks.length)}</p></div></div><span class="spill"><b>${S.tweaks.length}</b> disponíveis · <b id="ac">${S.applied.size}</b> ativos</span></div>
