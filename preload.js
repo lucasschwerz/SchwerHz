@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer: r } = require('electron');
 contextBridge.exposeInMainWorld('api', {
-  init: () => r.invoke('init'),
+  init: () => r.invoke('init'), miraAbre: o => r.invoke('mira:abre', o), miraNotas: () => r.invoke('mira:notas'), miraZera: () => r.invoke('mira:zera'), onMiraFim: f => r.on('mira:fim', (_e, d) => f(d)),
   tweaks: (ids, en) => r.invoke('tweaks', ids, en),
   clean: ids => r.invoke('clean', ids), cleanScan: () => r.invoke('clean:scan'), liveStart: () => r.invoke('live:start'), liveStop: () => r.invoke('live:stop'), onLive: f => r.on('live:tick', (_e, d) => f(d)), admSet: on => r.invoke('adm:set', on),
   restore: (a, n) => r.invoke('restore', a, n),

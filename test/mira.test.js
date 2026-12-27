@@ -1,0 +1,40 @@
+// treino de mira: contas dos treinos, notas, pedido e textos
+const { test } = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), A = path.join(__dirname, '..');
+const C = require('../mira/cenas'), N = require('../mira/notas'), pedido = require('../mira/pedido'), SENSI = require('../sensi'), ler = f => fs.readFileSync(path.join(A, f), 'utf8');
+const joga = (id, nv, hz, sem = 7, dur = 30, hab = 1, cada) => { const st = C.novo(id, nv, sem, dur), a = { y: 0, p: 0, vy: 0, vp: 0, esp: 0 }; let n = 0; while (!st.fim && n++ < 240 * hz) { if (C.piloto(st, a, 1 / hz, hab)) C.atira(st, a.y, a.p); C.passo(st, 1 / hz, a.y, a.p, a.seg); if (cada) cada(st, a); } return st; };
+
+test('todo treino termina, dá para acertar e não gera número quebrado', () => {
+  for (const c of C.LISTA) for (let nv = 0; nv < 3; nv++) for (const sem of [1, 99, 4242]) {
+    const st = joga(c.id, nv, 240, sem, 30, 1, s => { for (const o of s.T) if (o.on) assert.ok(Number.isFinite(o.x + o.y + o.z + o.r), c.id); }), p = C.placar(st); assert.ok(st.fim, c.id); assert.ok(p.pts > 0 && Number.isFinite(p.pts), c.id + nv); JSON.stringify(p);
+    for (const k of ['pc', 'passou', 'faltou']) if (p[k] != null) assert.ok(p[k] >= 0 && p[k] <= 100, c.id + k + p[k]);
+  }
+});
+test('a taxa de quadros não muda o resultado', () => { for (const c of C.LISTA.filter(c => c.tipo === 'segura')) { const a = C.placar(joga(c.id, 1, 120)), b = C.placar(joga(c.id, 1, 960)); assert.ok(Math.abs(a.pc - b.pc) < 8, `${c.id}: ${a.pc} e ${b.pc}`); } const a = C.placar(joga('grade', 1, 240)).mortos, b = C.placar(joga('grade', 1, 960)).mortos; assert.ok(Math.abs(a - b) <= 6); });
+test('os alvos nascem dentro da sala e no campo de visão', () => { for (const c of C.LISTA) for (let nv = 0; nv < 3; nv++) joga(c.id, nv, 120, 5, 60, 1, s => { for (const o of s.T) { if (!o.on) continue; assert.ok(Math.abs(o.x) < 18.5 && o.y < 8 && o.z < -1 && o.z > -20.5, `${c.id} ${o.x} ${o.y} ${o.z}`); assert.ok(Math.abs(C.ang(o)) < 62 * Math.PI / 180 || c.id === 'pulo', c.id); } }); });
+test('acerto: centro sim, fora não, atrás da parede não, no corpo não conta', () => {
+  const st = C.novo('grade', 1, 3, 30), o = st.T[0], y = C.ang(o), p = C.alt(o), r = Math.asin(o.r / Math.hypot(o.x, o.y, o.z)); assert.strictEqual(C.sob(st, y, p).o, o); assert.strictEqual(C.sob(st, y, p + r * .97).o, o); st.T[1].on = st.T[2].on = 0; assert.strictEqual(C.sob(st, y, p + r * 1.03), null);
+  const e = C.novo('espreita', 0, 3, 30); while (!e.T[0].on) C.passo(e, .01, 0, 0, false); assert.strictEqual(C.visivel(e, e.T[0]), false); assert.strictEqual(C.sob(e, C.ang(e.T[0]), C.alt(e.T[0])), null); for (let i = 0; i < 60 && e.T[0].s === 0; i++) C.passo(e, .01, 0, 0, false); assert.strictEqual(C.visivel(e, e.T[0]), true);
+  const c = C.novo('cabeca', 1, 3, 30), b = c.T[0]; C.atira(c, C.ang(b), Math.atan2(b.y + .9, Math.hypot(b.x, b.z))); assert.strictEqual(c.mortos, 0); assert.strictEqual(c.corpo, 1); C.atira(c, C.ang(b), C.alt(b)); assert.strictEqual(c.mortos, 1);
+});
+test('atirar no nada tira pontos, mas nunca fica negativo', () => { const st = C.novo('grade', 1, 3, 30); for (let i = 0; i < 9; i++) C.atira(st, 1.2, 1.2); assert.strictEqual(st.pts, 0); assert.strictEqual(C.placar(st).pc, 0); });
+test('reação: clicar antes da hora não conta, e o tempo é o do clique', () => { const st = C.novo('reacao', 1, 3, 0), o = st.T[0]; C.atira(st, C.ang(o), C.alt(o)); assert.strictEqual(st.cedo, 1); assert.strictEqual(st.reac.length, 0); while (o.s === 0) C.passo(st, .001, 0, 0, false); st.ms = 187; C.atira(st, C.ang(o), C.alt(o)); assert.deepStrictEqual(st.reac, [187]); });
+test('passou do alvo e parou antes são percebidos', () => {
+  const faz = f => { const st = C.novo('aberto', 0, 21, 60); let y = 0, p = 0; for (let k = 0; k < 14; k++) { const o = st.T[0], y0 = y, p0 = p, a = C.ang(o), b = C.alt(o), M = (de, ate, n) => { for (let i = 1; i <= n; i++) { const s = i / n, e = s * s * (3 - 2 * s), k = de + (ate - de) * e; y = y0 + (a - y0) * k; p = p0 + (b - p0) * k; C.passo(st, .004, y, p, false); } }; f(M); y = a; p = b; C.atira(st, y, p); } return C.placar(st); };
+  const passa = faz(M => { M(0, 1.3, 50); M(1.3, 1, 30); }), falta = faz(M => { M(0, .7, 50); for (let i = 0; i < 5; i++) M(.7, .7, 4); M(.7, 1, 30); }), reto = faz(M => M(0, 1, 50)); assert.ok(passa.passou > 80, JSON.stringify(passa)); assert.ok(falta.faltou > 80, JSON.stringify(falta)); assert.ok(reto.passou === 0 && reto.faltou === 0, JSON.stringify(reto));
+});
+test('sequências e filtros fecham: todo jogo tem treinos próprios', () => { for (const s of C.SEQ) { assert.strictEqual(s.l.length, 4); for (const i of s.l) { assert.ok(C.POR[i], i); if (s.id !== 'geral') assert.ok(C.POR[i].jogos.includes(s.id), s.id + i); } if (s.id !== 'geral') { assert.ok(C.LISTA.filter(c => c.jogos.includes(s.id)).length % 3 === 0, s.id); assert.ok(SENSI.by(s.id), s.id); assert.ok(C.FOV[s.id] > 60); } } assert.strictEqual(new Set(C.LISTA.map(c => c.id)).size, C.LISTA.length); });
+
+test('notas: recorde, histórico com limite e dias seguidos', () => {
+  const D = (d, h = 12) => new Date(2026, 11, d, h).getTime(), r = (pts, d) => ({ id: 'grade', nv: 1, dur: 30, pts, pc: 90, ms: 400, t: D(d), seg: 30 }); let n = {}; n = N.junta(n, r(100, 20)); n = N.junta(n, r(90, 21)); n = N.junta(n, r(150, 22)); assert.strictEqual(n.r['grade.1.30'].p, 150); assert.strictEqual(n.h['grade.1.30'].length, 3);
+  assert.strictEqual(N.seguidos(n, D(22)), 3); assert.strictEqual(N.seguidos(n, D(23, 1)), 3); assert.strictEqual(N.seguidos(n, D(24)), 0); assert.strictEqual(N.hoje(n, D(22)), 30); for (let i = 0; i < 90; i++) n = N.junta(n, r(10, 22)); assert.strictEqual(n.h['grade.1.30'].length, 60); assert.strictEqual(n.r['grade.1.30'].p, 150);
+  assert.strictEqual(N.junta({}, { ...r(0, 20) }).r['grade.1.30'], undefined); assert.strictEqual(N.seguidos({}, D(1)), 0); assert.strictEqual(N.media([{ p: 10 }]), 0); assert.strictEqual(N.media([{ p: 10 }, { p: 20 }, { p: 99 }]), 15); N.junta({ h: { 'grade.1.30': 'x' } }, r(1, 1));
+});
+test('pedido: só passa o que é conhecido e dentro do limite', () => {
+  const ok = { seq: ['grade', 'xx', '__proto__'], grau: .0264, nv: 9, dur: 45, fov: 999, cor: 'x', amb: 'y', vol: 7, mira: { g: 'cs2', c: 'CS<script>' }, linha: '<b>oi</b>', acento: ['a', 1, 2], lang: 'fr' }, r = pedido(ok); assert.deepStrictEqual(r.seq, ['grade']); assert.strictEqual(r.nv, 2); assert.strictEqual(r.dur, 30); assert.strictEqual(r.fov, 130); assert.strictEqual(r.cor, 'ciano'); assert.strictEqual(r.vol, 1); assert.strictEqual(r.mira.c, ''); assert.ok(!/[<>]/.test(r.linha)); assert.strictEqual(r.lang, 'pt'); assert.strictEqual(r.livre, true);
+  for (const x of [null, {}, { seq: ['grade'] }, { seq: [], grau: 1 }, { seq: ['grade'], grau: NaN }, { seq: ['grade'], grau: 99 }]) assert.strictEqual(pedido(x), null);
+});
+test('todo texto do treino tem inglês e espanhol', () => {
+  const D = require('../idiomas'), s = ler('mira/treino.js'), l = new Set(); for (const m of s.matchAll(/\b(?:t|falha|KB)\((?:'[a-zA-Z]{1,3}', )?'((?:[^'\\]|\\.)+)'(?:, '((?:[^'\\]|\\.)+)')?/g)) { l.add(m[1]); if (m[2]) l.add(m[2]); } for (const m of s.matchAll(/\? '([^']+)' : '([^']+)'\)/g)) { l.add(m[1]); l.add(m[2]); } for (const m of s.matchAll(/\[\['?([A-ZÀ-Ú][^'\]]+)', |, \['([A-ZÀ-Ú][^']+)', /g)) l.add(m[1] || m[2]);
+  for (const c of C.LISTA) { l.add(c.n); l.add(c.d); } C.NIVEL.forEach(x => l.add(x)); Object.values(C.HAB).forEach(x => l.add(x)); assert.ok(l.size > 60, 'achou ' + l.size); const f = [...l].filter(x => !/^(par|jog) $/.test(x)).filter(x => !D[x] || D[x].length !== 2 || D[x].some(v => !v)); assert.deepStrictEqual(f, []);
+});
+test('o treino roda em outro processo e não passa pelo programa', () => { const a = ler('app.js'); assert.match(a, /--mira=/); assert.strictEqual(JSON.parse(ler('package.json')).main, 'app.js'); const p = ler('mira/processo.js'); assert.ok(!/require\('\.\.\/main|requestSingleInstanceLock/.test(p)); assert.match(p, /force-device-scale-factor', '1'/); assert.match(ler('mira/treino.js'), /unadjustedMovement: true/); });

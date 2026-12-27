@@ -53,7 +53,7 @@ const Mira = (() => {
     arms('0'); if (c.d) { const b = -Math.ceil(c.z / 2); put(b, b, c.z, c.z, c.a); } arms('1'); return R.filter(l => l.a > 0);
   }
   // ---------- desenho ----------
-  const dec = (g, code) => g === 'val' ? decVal(code) : decCs(code), layers = (g, code) => { const c = dec(g, code); return c ? (g === 'val' ? drawVal(c) : drawCs(c)) : null; };
+  const dec = (g, code) => g === 'val' ? decVal(code) : decCs(code), layers = (g, code, H) => { const c = dec(g, code); return c ? (g === 'val' ? drawVal(c) : drawCs(c, H)) : null; };
   const reach = ls => Math.max(1, ...ls.flatMap(l => l.l.map(s => s[0] === 'r' ? Math.max(-s[1], -s[2], s[1] + s[3], s[2] + s[4]) : s[3] + 1))); // do centro até a ponta mais longe
   const arc = ([, x, y, R, w, deg]) => { const r = R - w / 2; if (r <= 0 || deg <= 0) return ''; if (deg >= 360) return `<circle cx="${x}" cy="${y}" r="${r}" stroke-width="${w}"/>`; return [45, 135, 225, 315].map(m => { const p = d => { const t = (d - 90) * Math.PI / 180; return `${(x + r * Math.cos(t)).toFixed(3)} ${(y + r * Math.sin(t)).toFixed(3)}`; }; return `<path d="M${p(m - deg / 2)}A${r} ${r} 0 0 1 ${p(m + deg / 2)}" stroke-width="${w}"/>`; }).join(''); };
   // win = pixels do jogo que cabem no quadro (par); z = quantos pixels da tela para cada pixel do jogo
