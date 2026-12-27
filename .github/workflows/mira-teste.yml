@@ -1,0 +1,19 @@
+name: Teste rapido do treino
+on: { push: { branches: [teste-mira] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && node node_modules/electron/cli.js --version
+      - run: |
+          set +e; mkdir -p out; W=$(cygpath -w "$PWD"); D=$(cygpath -w "$RUNNER_TEMP/dados-mira"); mkdir -p "$RUNNER_TEMP/dados-mira"; E=node_modules/electron/dist/electron.exe
+          timeout -k 5 90 $E x/jan.js > out/jan.txt 2>&1 < /dev/null
+          for m in livre monitor; do timeout -k 5 240 $E test/mira-win.js "$D" "$W\\out" $m > "out/janela-mira-$m.txt" 2>&1 < /dev/null; echo "saiu com $?" >> "out/janela-mira-$m.txt"; done; true
+      - run: cd out && git init -q -b r && git config user.name teste && git config user.email teste@users.noreply.github.com && git add -A && git commit -qm "resultado ${{ github.sha }}" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" r:resultado-mira
