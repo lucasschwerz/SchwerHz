@@ -86,7 +86,7 @@ async function hmScan(force) {
   try {
     const all = async () => { if (!S.tst || force) await refreshState().catch(() => {}); return Promise.all([api.fpsScan().catch(() => null), api.monList(true).catch(() => null)]); };
     const r = await Promise.race([all(), new Promise(ok => { lim = setTimeout(ok, HM_LIM, null); })]), [f, m] = r || [];
-    if (m && m.list) S.mon = m; if (f && f.ok) { S.detF = { ...f, play, mons: (m && m.list) || [] }; detCalc(); S.detT = Date.now(); } else S.hmErr = Date.now();
+    if (m && m.list) S.mon = m; if (f && f.ok) { const q = play ? null : await api.gameGet().catch(() => null); /* ao abrir o programa com o jogo já rodando, só agora dá para saber dele */ S.detF = { ...f, play: play || (q && q.playing) || '', mons: (m && m.list) || [] }; detCalc(); S.detT = Date.now(); } else S.hmErr = Date.now();
   } catch { S.hmErr = Date.now(); } finally { clearTimeout(lim); S.hmB = 0; hmDraw(); }
 }
 // mudou de situação (achou algo, ou ficou tudo certo): a entrada anima de novo. No resto, só troca o conteúdo
