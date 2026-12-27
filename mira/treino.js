@@ -11,6 +11,9 @@
   try { M = Motor(cv, op); if (!M) erro = 'gl'; } catch (e) { erro = 'gl'; console.log(String(e)); }
   const tela = (h, cls) => { B.className = (cfg.calmo ? 'calmo ' : '') + (h ? 'par ' : 'jog ') + (cls || ''); ui.innerHTML = h || ''; };
   const KB = (k, x) => `<span><kbd>${k}</kbd>${t(x)}</span>`, SAIR = `<button class="bt b2" data-a="sai">${t('Sair')}<kbd>Esc</kbd></button>`;
+  // o vídeo caiu (driver reiniciado, por exemplo): abre a página de novo e volta para o mesmo treino, no máximo três vezes. Se insistir, explica
+  const guarda = (k, v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k)); sessionStorage.setItem(k, JSON.stringify(v)); } catch { return null; } }; let caiu = false;
+  const caindo = (a, b) => { if (caiu) return; caiu = true; est = 'erro'; if (document.pointerLockElement) document.exitPointerLock(); const n = guarda('n') || 0; if (n >= 3) return falha(a, b); guarda('n', n + 1); guarda('volta', { idx, feitos }); tela('<i></i>'); setTimeout(api.recarrega, 350 * (n + 1)); };
   const falha = (a, b) => { tela(`<div class="cx err"><h2>${t(a)}</h2><p>${t(b)}</p><div class="lb" style="justify-content:flex-start">${SAIR}</div></div>`); est = 'erro'; api.pronto(); };
   let est = 'pre', st = null, idx = 0, W = 0, H = 0, notas = cfg.notas || {}, feitos = [], libera = 0;
   addEventListener('contextmenu', e => e.preventDefault());
@@ -61,7 +64,10 @@
   let contaT = 0, contaN = 0; const poeNum = n => { if (n === contaN) return; contaN = n; const x = num.x, w = num.c.width; x.clearRect(0, 0, w, w); x.font = `600 ${Math.round(150 * U)}px ${FN}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = TX; x.globalAlpha = .92; x.fillText(String(n), w / 2, w / 2 + 6 * U); x.globalAlpha = 1; M.textura('num', num.c); };
 
   // ---------- o quadro ----------
-  let ant = 0, raf = 0, evL = 0, marca = 0, medT = 0, ticT = 0, demo = null, prox = 0, aceso = 0; const AC1 = ac.map(v => v / 255), BRA = [1, 1, 1], teto = cfg.livre ? Math.max(300, Math.min(1000, (cfg.hz || 60) * 4)) : 1e9;
+  let ant = 0, raf = 0, evL = 0, marca = 0, medT = 0, ticT = 0, demo = null, prox = 0, aceso = 0; const AC1 = ac.map(v => v / 255), BRA = [1, 1, 1];
+  // pede o próximo quadro. No modo livre o teto evita esquentar a placa à toa; quem espera é uma fila que deixa o mouse passar na frente. Pular um desenho não serve:
+  // medido no Windows, o Chromium entende como tela parada e cai para 56 quadros por segundo
+  const minimo = cfg.livre ? 1000 / Math.max(480, Math.min(1000, (cfg.hz || 60) * 4)) - .1 : 0, fila = new MessageChannel(), pede = () => { if (performance.now() - ant >= minimo) raf = requestAnimationFrame(laco); else fila.port2.postMessage(0); }; fila.port1.onmessage = pede;
   function quadro(dt) { // só desenha
     M.camera(demo ? demo.y * .55 - .2 : yaw, demo ? demo.p * .55 : pit, cfg.fov); M.cena(st, dt); if (demo) return;
     if (marca > 0) M.cola('marca', (W >> 1) - Math.round(13 * U), (H >> 1) - Math.round(13 * U), Math.min(1, marca * 9)); M.cola('mira', (W >> 1) - miraT, (H >> 1) - miraT, 1);
@@ -72,8 +78,8 @@
     for (; evL < st.evN; evL++) { const e = st.ev[evL % st.ev.length], k = e.k; if (k === 'cab' || k === 'mata') { M.estoura(e.x, e.y, e.z, st.C.hp || st.C.tipo === 'reacao' ? .5 : .34, k === 'cab'); marca = .16; } toca(k === 'cab' && st.C.tipo !== 'reacao' && !st.T[0].bot ? 'mata' : k, k === 'mata' || k === 'cab' ? 1 + Math.min(.35, st.seq * .012) : 0); }
   }
   function laco(agora) {
-    raf = requestAnimationFrame(laco); if (est !== 'jogo' && est !== 'conta') { if (demo && agora >= prox) { prox = agora + 15; const dt = Math.min(.05, (agora - ant) / 1000); ant = agora; for (let i = 0; i < 4; i++) { if (CENAS.piloto(st, demo, dt / 4, .5)) CENAS.atira(st, demo.y, demo.p); CENAS.passo(st, dt / 4, demo.y, demo.p, demo.seg); } while (evL < st.evN) { const e = st.ev[evL++ % st.ev.length]; if (e.k === 'cab' || e.k === 'mata') M.estoura(e.x, e.y, e.z, .4, 0); } if (st.fim) inicia(true); quadro(dt); } return; }
-    const n = performance.now(); let dt = n - ant; if (dt < 1000 / teto) return; ant = n; if (dt > 0 && est === 'jogo') { HF[Math.min(3999, dt / .025 | 0)]++; hfN++; } if (evT) { HA[Math.min(1999, Math.max(0, (n - (evT + evU) / 2) / .05) | 0)]++; haN++; evT = 0; } dt = Math.min(.1, dt / 1000); T.quadros++;
+    if (est === 'erro') return; if (est !== 'jogo' && est !== 'conta') { raf = requestAnimationFrame(laco); if (demo && agora >= prox) { prox = agora + 15; const dt = Math.max(0, Math.min(.05, (agora - ant) / 1000)); ant = agora; for (let i = 0; i < 4; i++) { if (CENAS.piloto(st, demo, dt / 4, .5)) CENAS.atira(st, demo.y, demo.p); CENAS.passo(st, dt / 4, demo.y, demo.p, demo.seg); } while (evL < st.evN) { const e = st.ev[evL++ % st.ev.length]; if (e.k === 'cab' || e.k === 'mata') M.estoura(e.x, e.y, e.z, .4, 0); } if (st.fim) inicia(true); quadro(dt); } return; }
+    const n = performance.now(); let dt = n - ant; ant = n; if (minimo) fila.port2.postMessage(0); else raf = requestAnimationFrame(laco); if (dt > 0 && est === 'jogo') { HF[Math.min(3999, dt / .025 | 0)]++; hfN++; } if (evT) { HA[Math.min(1999, Math.max(0, (n - (evT + evU) / 2) / .05) | 0)]++; haN++; evT = 0; } dt = Math.min(.1, dt / 1000); T.quadros++;
     if (n - hzT > 500) { hzM = evN > 20 ? Math.round(evN / (n - hzT) * 1000) : 0; evN = 0; hzT = n; if (cfg.med) desenhaMed(); }
     if (marca > 0) marca -= dt;
     if (est === 'conta') { contaT += dt; const k = 3 - Math.floor(contaT / .6); if (k <= 0) { est = 'jogo'; toca('vai'); hudK = ''; desenhaHud(); ant = performance.now(); } else if (k !== contaN) { poeNum(k); toca('conta'); } return quadro(dt); }
@@ -119,7 +125,7 @@
   }
   async function acaba() {
     if (est !== 'jogo') return; est = 'fim'; toca('fim'); hudK = ''; desenhaHud(); quadro(0); const m = medidas(), r = CENAS.placar(st); r.seg = Math.round(st.t); const k = chave(r.id), ra = notas.r && notas.r[k]; document.exitPointerLock(); libera = performance.now() + 750;
-    try { notas = await api.salva(r); } catch {} const h = notas.h && notas.h[k] || [], md = NOTAS.media(h), novo = !!ra && r.pts > ra.p, dif = md ? (r.pts / md - 1) * 100 : 0, C = st.C, reac = C.tipo === 'reacao'; feitos[idx] = { r, novo, dif, md }; const ult = idx >= seq.length - 1, S = seq.length > 1;
+    try { notas = await api.salva(r); } catch {} const h = notas.h && notas.h[k] || [], md = NOTAS.media(h), novo = !!ra && r.pts > ra.p, dif = md ? (r.pts / md - 1) * 100 : 0, C = st.C, reac = C.tipo === 'reacao'; feitos[idx] = { r, novo, dif, md }; guarda('n', 0); const ult = idx >= seq.length - 1, S = seq.length > 1;
     const L = reac ? [['Mais rápida', `${nf(r.bom)} ms`], ['Mais lenta', r.ruim >= 1500 ? '—' : `${nf(r.ruim)} ms`], ['Antes da hora', r.cedo]] : C.tipo === 'segura' ? [...(C.hp ? [['Alvos eliminados', r.mortos]] : []), ['Maior tempo sem perder', t('{0} s', nf(r.melhor, 1))], ['Distância média do alvo', `${nf(r.erro, 1)}°`], ['Tempo no alvo', t('{0} s', nf(r.pc * r.dur / 100, 1))]] : [['Precisão', `${nf(r.pc, 1)}%`], ['Acertos', `${r.mortos} / ${r.tiros}`], ['Tempo por alvo', r.ms ? `${nf(r.ms)} ms` : '—'], ['Maior sequência', r.melhor], ...(r.fugiu || C.vida || C.id === 'pulo' ? [['Escaparam', r.fugiu]] : r.passou != null ? [['Passou do alvo', `${nf(r.passou)}%`]] : [])];
     tela(`<div class="cx res"><div class="rh"><div><h2>${t(C.n)}</h2><small>${t(CENAS.NIVEL[r.nv])}${r.dur ? ', ' + t('{0} s', r.dur) : ''}${S ? ', ' + (idx + 1) + '/' + seq.length : ''}</small></div>${novo ? `<span class="sel rec">${t('Novo recorde')}</span>` : ra ? `<span class="sel nor">${t('Recorde: {0}', valor(r.id, ra))}</span>` : `<span class="sel nor">${t('Primeira marca')}</span>`}</div>
 <div class="rg"><div class="bx pt"><span class="num">${reac ? nf(r.ms) : nf(r.pts)}${reac ? '<em>ms</em>' : ''}</span><small>${md && Math.abs(dif) >= 1 ? `<b class="${dif > 0 ? 'up' : 'dw'}">${dif > 0 ? '+' : '−'}${nf(Math.abs(dif))}%</b> ${t('contra a sua média')}` : md ? t('Igual à sua média') : t(reac ? 'Mediana das tentativas' : 'Pontos')}</small>${linhaH(h, notas.r && notas.r[k] ? notas.r[k].p : r.pts)}</div>
@@ -137,9 +143,10 @@
   addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return; const k = e.key.toLowerCase(), go = k === ' ' || k === 'enter', ok = performance.now() >= libera; if (go || k === 'tab') e.preventDefault();
     if (k === 'escape') { if (est === 'jogo' || est === 'conta') { document.exitPointerLock(); if (est !== 'pausa') pausa(); } else if (ok) api.sai(); return; } if (!ok) return;
     if (k === 'r' && ['jogo', 'conta', 'pausa', 'fim'].includes(est)) return vai(); if (k === 'n' && est === 'pre' && seq.length > 1) return proximo(); if (!go) return; if (est === 'pre') vai(); else if (est === 'pausa') volta(); else if (est === 'fim') { const b = ui.querySelector('.bt[data-a]'); if (b) A[b.dataset.a](); } else if (est === 'resumo') api.sai(); });
-  api.onGpu(() => { if (est === 'jogo' || est === 'conta') document.exitPointerLock(); }); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); document.exitPointerLock(); falha('A placa de vídeo parou de responder', 'O Windows reiniciou o driver de vídeo no meio do treino. Feche e abra o treino de novo. Se repetir, atualize o driver.'); });
+  api.onGpu(() => { if (est === 'jogo' || est === 'conta') document.exitPointerLock(); }); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); caindo('A placa de vídeo parou de responder', 'O Windows reiniciou o driver de vídeo no meio do treino. Feche e abra o treino de novo. Se repetir, atualize o driver.'); });
 
   if (!seq.length) return falha('Não consegui abrir este treino', 'Feche e escolha o treino de novo.');
-  if (erro) return falha('A placa de vídeo não abriu o treino', 'O treino precisa de WebGL 2. Atualize o driver de vídeo e reinicie o PC. Em máquina virtual ou acesso remoto ele não funciona.');
+  { const v = guarda('volta'); if (v && seq[v.idx]) { idx = v.idx; feitos = v.feitos || []; guarda('volta', null); } }
+  if (erro) return caindo('A placa de vídeo não abriu o treino', 'O treino precisa de WebGL 2. Atualize o driver de vídeo e reinicie o PC. Em máquina virtual ou acesso remoto ele não funciona.');
   ajusta(); antes(); quadro(0); raf = requestAnimationFrame(laco); requestAnimationFrame(() => api.pronto());
 })();
