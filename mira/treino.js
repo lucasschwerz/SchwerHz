@@ -65,9 +65,8 @@
 
   // ---------- o quadro ----------
   let ant = 0, raf = 0, evL = 0, marca = 0, medT = 0, ticT = 0, demo = null, prox = 0, aceso = 0; const AC1 = ac.map(v => v / 255), BRA = [1, 1, 1];
-  // pede o próximo quadro. No modo livre o teto evita esquentar a placa à toa; quem espera é uma fila que deixa o mouse passar na frente. Pular um desenho não serve:
-  // medido no Windows, o Chromium entende como tela parada e cai para 56 quadros por segundo
-  const minimo = cfg.livre ? 1000 / Math.max(480, Math.min(1000, (cfg.hz || 60) * 4)) - .1 : 0, fila = new MessageChannel(), pede = () => { if (performance.now() - ant >= minimo) raf = requestAnimationFrame(laco); else fila.port2.postMessage(0); }; fila.port1.onmessage = pede;
+  // No modo livre não existe teto de propósito. Medido no Windows: pular um desenho derruba para 56 quadros por segundo, e esperar em uma fila faz o Windows parar de entregar
+  // o mouse. Pedir o próximo quadro na primeira linha e sempre desenhar deu mais de 1000 por segundo, com o movimento esperando menos de 1 ms
   function quadro(dt) { // só desenha
     M.camera(demo ? demo.y * .55 - .2 : yaw, demo ? demo.p * .55 : pit, cfg.fov); M.cena(st, dt); if (demo) return;
     if (marca > 0) M.cola('marca', (W >> 1) - Math.round(13 * U), (H >> 1) - Math.round(13 * U), Math.min(1, marca * 9)); M.cola('mira', (W >> 1) - miraT, (H >> 1) - miraT, 1);
@@ -78,8 +77,8 @@
     for (; evL < st.evN; evL++) { const e = st.ev[evL % st.ev.length], k = e.k; if (k === 'cab' || k === 'mata') { M.estoura(e.x, e.y, e.z, st.C.hp || st.C.tipo === 'reacao' ? .5 : .34, k === 'cab'); marca = .16; } toca(k === 'cab' && st.C.tipo !== 'reacao' && !st.T[0].bot ? 'mata' : k, k === 'mata' || k === 'cab' ? 1 + Math.min(.35, st.seq * .012) : 0); }
   }
   function laco(agora) {
-    if (est === 'erro') return; if (est !== 'jogo' && est !== 'conta') { raf = requestAnimationFrame(laco); if (demo && agora >= prox) { prox = agora + 15; const dt = Math.max(0, Math.min(.05, (agora - ant) / 1000)); ant = agora; for (let i = 0; i < 4; i++) { if (CENAS.piloto(st, demo, dt / 4, .5)) CENAS.atira(st, demo.y, demo.p); CENAS.passo(st, dt / 4, demo.y, demo.p, demo.seg); } while (evL < st.evN) { const e = st.ev[evL++ % st.ev.length]; if (e.k === 'cab' || e.k === 'mata') M.estoura(e.x, e.y, e.z, .4, 0); } if (st.fim) inicia(true); quadro(dt); } return; }
-    const n = performance.now(); let dt = n - ant; ant = n; if (minimo) fila.port2.postMessage(0); else raf = requestAnimationFrame(laco); if (dt > 0 && est === 'jogo') { HF[Math.min(3999, dt / .025 | 0)]++; hfN++; } if (evT) { HA[Math.min(1999, Math.max(0, (n - (evT + evU) / 2) / .05) | 0)]++; haN++; evT = 0; } dt = Math.min(.1, dt / 1000); T.quadros++;
+    if (est === 'erro') return; raf = requestAnimationFrame(laco); if (est !== 'jogo' && est !== 'conta') { if (demo && agora >= prox) { prox = agora + 15; const dt = Math.max(0, Math.min(.05, (agora - ant) / 1000)); ant = agora; for (let i = 0; i < 4; i++) { if (CENAS.piloto(st, demo, dt / 4, .5)) CENAS.atira(st, demo.y, demo.p); CENAS.passo(st, dt / 4, demo.y, demo.p, demo.seg); } while (evL < st.evN) { const e = st.ev[evL++ % st.ev.length]; if (e.k === 'cab' || e.k === 'mata') M.estoura(e.x, e.y, e.z, .4, 0); } if (st.fim) inicia(true); quadro(dt); } return; }
+    const n = performance.now(); let dt = n - ant; ant = n; if (dt > 0 && est === 'jogo') { HF[Math.min(3999, dt / .025 | 0)]++; hfN++; } if (evT) { HA[Math.min(1999, Math.max(0, (n - (evT + evU) / 2) / .05) | 0)]++; haN++; evT = 0; } dt = Math.min(.1, dt / 1000); T.quadros++;
     if (n - hzT > 500) { hzM = evN > 20 ? Math.round(evN / (n - hzT) * 1000) : 0; evN = 0; hzT = n; if (cfg.med) desenhaMed(); }
     if (marca > 0) marca -= dt;
     if (est === 'conta') { contaT += dt; const k = 3 - Math.floor(contaT / .6); if (k <= 0) { est = 'jogo'; toca('vai'); hudK = ''; desenhaHud(); ant = performance.now(); } else if (k !== contaN) { poeNum(k); toca('conta'); } return quadro(dt); }
