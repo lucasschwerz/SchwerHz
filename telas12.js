@@ -89,7 +89,7 @@ function mtEdP() {
   const e = $('#mtez'), f = $('#mter'); if (!e || !f) return; const o = mt(), r = mtRes(o), t = mtTela(), [W, H] = r || t, k = Math.min(t[0] / W, t[1] / H), sx = o.barras ? k : t[0] / W, sy = o.barras ? k : t[1] / H, a = sx / sy, D = devicePixelRatio, T = mpMira(o, H), bg = MOTOR.paleta(o.amb).f.map(v => Math.round(v * 255)), claro = MOTOR.paleta(o.amb).claro;
   for (const [cv, zx, zy, px] of [[e, 0, 0, 1], [f, sx, sy, 0]]) {
     const n = Math.round(cv.clientWidth * D), m = Math.round(cv.clientHeight * D); if (!n || !m) continue; cv.width = n; cv.height = m; const x = cv.getContext('2d'); x.fillStyle = `rgb(${bg})`; x.fillRect(0, 0, n, m);
-    const z = Math.max(1, Math.min(Math.floor(14 * D), Math.floor((Math.min(n / a, m) / 2 - 6 * D) / (T.R - 2)))), X = px ? z * a : zx, Y = px ? z : zy, cx = px ? n >> 1 : Math.round(n * .64), cy = m >> 1; x.imageSmoothingEnabled = !px;
+    const z = Math.max(1, Math.min(Math.floor(14 * D), Math.floor((Math.min(n / a, m) / 2 - 6 * D) / (T.R - 2)))), X = px ? z * a : zx, Y = px ? z : zy, cx = px || m > 160 * D ? n >> 1 : Math.round(n * .64), cy = m >> 1; x.imageSmoothingEnabled = !px;
     if (px && z >= 5 * D) { x.fillStyle = claro ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.055)'; for (let i = 0; i * X < cx; i++) for (const s of i ? [-1, 1] : [1]) x.fillRect(Math.round(cx + s * i * X), 0, 1, m); for (let i = 0; i * Y < cy; i++) for (const s of i ? [-1, 1] : [1]) x.fillRect(0, Math.round(cy + s * i * Y), n, 1); }
     x.globalAlpha = T.al; x.drawImage(T.c, cx - T.R * X, cy - T.R * Y, 2 * T.R * X, 2 * T.R * Y);
   }
