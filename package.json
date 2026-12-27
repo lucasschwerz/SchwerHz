@@ -34,7 +34,8 @@
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
       "shortcutName": "SchwerHz",
-      "runAfterFinish": true
+      "runAfterFinish": true,
+      "include": "instalador.nsh"
     },
     "files": [
       "**/*",
@@ -44,6 +45,7 @@
       "!out",
       "!antiga-exe",
       "!*.bat",
+      "!*.nsh",
       "!terceiros",
       "!node_modules/node-hid/{hidapi,src}",
       "!node_modules/node-hid/prebuilds/*{darwin,linux,ia32,arm64}*"

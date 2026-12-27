@@ -23,7 +23,7 @@ window.addEventListener('message', async e => {
   if (d.mz === 'pend') { MSE.n = d.n | 0; return; } if (d.mz === 'vivo') { MSE.vivo = 1; return; }
   if (d.mz !== 'p') return; const f = Object.hasOwn(MSEP, d.f) ? MSEP[d.f] : null; let ok = false, v; try { if (!f) throw new Error('pedido desconhecido'); v = await f(...(Array.isArray(d.a) ? d.a : [])); ok = true; } catch (x) { v = { n: x.name, m: x.message }; } try { w.postMessage({ mz: 'r', id: d.id, ok, v }, '*'); } catch { /* o quadro já foi embora */ }
 });
-function mseOpen() { clearTimeout(MSE.t); if (MSE.f) { mseSay('tema', mseVars()); return; } const f = document.createElement('iframe'); f.id = 'msef'; f.title = 'Mouse'; f.src = 'mouse/index.html' + (MSE.q || ''); MSE.vivo = 0; MSE.f = f; MSE.n = 0; $('#main').append(f); }
+function mseOpen() { clearTimeout(MSE.t); if (MSE.f && MSE.l !== S.lang && !MSE.n) mseShut(); /* trocou o idioma: abre de novo */ if (MSE.f) { mseSay('tema', mseVars()); return; } const f = document.createElement('iframe'); f.id = 'msef'; f.title = 'Mouse'; f.src = 'mouse/index.html' + (MSE.q || ''); MSE.vivo = 0; MSE.f = f; MSE.n = 0; MSE.l = S.lang; $('#main').append(f); }
 // tirar o quadro solta o mouse na hora: sem a aba na tela, o programa não fala com ele
 function mseShut() { clearTimeout(MSE.t); if (!MSE.f) return; MSE.f.remove(); MSE.f = null; MSE.n = 0; for (const id of MSE.ids) (MSE.api || api).hidClose(id); MSE.ids.clear(); for (const d of MSW.m.values()) if (d.opened) mswClose(d).catch(() => {}); }
 const mseSync = () => {

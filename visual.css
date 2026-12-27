@@ -121,3 +121,4 @@ html:not([data-mode=light]) input[type=checkbox]{color-scheme:dark}
 html.acr .rsel.r{background:#ffd7d4!important;padding:0 8px;color:#7d0d10;font-weight:700}html.acr .rsel.r svg{color:#b3141a}html.acr[data-mode=light] .rsel.r{background:#7d0d10!important;color:#fff}html.acr[data-mode=light] .rsel.r svg{color:#ffc9c5}
 html.acr .tw.on .state{color:var(--tx)}
 html.acr .btn.red{background:none;color:#ffb4ae;box-shadow:inset 0 0 0 1.5px #f87171}html.acr .btn.red:hover{background:rgba(248,113,113,.14)}html.acr[data-mode=light] .btn.red{color:#8f1015;box-shadow:inset 0 0 0 1.5px #b3141a}
+html.acr .tip>svg{color:var(--mu)}
