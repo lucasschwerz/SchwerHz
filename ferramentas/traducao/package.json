@@ -1,0 +1,1 @@
+{ "private": true, "description": "Ferramentas de tradução do SchwerHz", "scripts": { "gerar": "node gerar.js", "faltando": "node faltando.js", "repetidos": "node repetidos.js" }, "dependencies": { "acorn": "^8.19.2", "acorn-walk": "^8.3.5" } }

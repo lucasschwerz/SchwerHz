@@ -1,0 +1,535 @@
+909|Shows the apps that come with Windows and you tick which ones to remove. They can be reinstalled from the Microsoft Store.|Muestra las apps que vienen con Windows y marcas cuáles quitar. Se pueden reinstalar desde Microsoft Store.
+910|Turn Off Activity History|Desactivar Historial de Actividades
+911|Windows stops keeping and sending Microsoft the list of what you opened.|Windows deja de guardar y enviar a Microsoft la lista de lo que abriste.
+912|Removes Copilot from Windows and from the taskbar.|Quita Copilot de Windows y de la barra de tareas.
+913|Your PC stops using your internet to send updates to other computers.|Tu PC deja de usar tu internet para enviar actualizaciones a otros equipos.
+914|Turn Off Location Tracking|Desactivar Rastreo de Ubicación
+915|No app can find out where the PC is.|Ninguna app puede saber dónde está el PC.
+916|Cuts the usage data Windows sends to the minimum and turns off the advertising ID.|Reduce al mínimo los datos de uso que Windows envía y desactiva el ID de publicidad.
+917|Applies the dark theme to Windows and apps.|Aplica el tema oscuro en Windows y en las apps.
+918|End Task with Right-Click|Finalizar Tarea con Clic Derecho
+919|Right-clicking a frozen app on the taskbar shows "End task".|Clic derecho en una app congelada de la barra muestra "Finalizar tarea".
+920|Hide Start Menu Recommendations|Ocultar Recomendaciones del Menú Inicio
+921|Empties the area with suggested apps and recent files in the Start menu.|Vacía la parte de apps sugeridas y archivos recientes del menú Inicio.
+922|Optimize Visual Effects for Performance|Optimizar Efectos Visuales para Rendimiento
+923|Turns off Windows effects and keeps only smooth text and photo thumbnails.|Desactiva los efectos de Windows y deja solo las letras suaves y las miniaturas de fotos.
+924|Restore Context Menu|Restaurar Menú Contextual
+925|Brings back the full right-click menu, as in Windows 10. The taskbar blinks.|Vuelve el menú completo del clic derecho, como en Windows 10. La barra parpadea.
+926|Services on Manual Startup|Servicios en Inicio Manual
+927|Rarely used services stop opening with Windows and start only when something asks for them.|Los servicios poco usados dejan de abrirse con Windows y solo se activan cuando algo los pide.
+928|Show File Extensions|Mostrar Extensiones de Archivo
+929|Shows the end of file names. Helps spot an .exe disguised as a .pdf. Reopen your folders for it to take effect.|Muestra el final del nombre de los archivos. Ayuda a notar un .exe disfrazado de .pdf. Abre las carpetas de nuevo para que valga.
+930|24-Hour Clock|Reloj de 24 Horas
+931|Uses 15:30 instead of 3:30 PM.|Usa 15:30 en vez de 3:30 PM.
+932|Align Taskbar to the Left|Alinear Barra de Tareas a la Izquierda
+933|Puts Start and the icons in the left corner.|Pone Inicio y los iconos en la esquina izquierda.
+934|Shows the technical codes on the blue screen.|Muestra los códigos técnicos en la pantalla azul.
+935|Turn Off Microsoft Store Apps in the Background|Desactivar Apps de Microsoft Store en Segundo Plano
+936|Store apps only run when you open them.|Las apps de la tienda solo se ejecutan cuando las abres.
+937|Turn Off Lock Screen|Desactivar Pantalla de Bloqueo
+938|Skips the picture with the clock and goes straight to the password or PIN.|Salta la imagen con el reloj y va directo a la contraseña o el PIN.
+939|Turn Off Lock Screen Tips|Desactivar Consejos de la Pantalla de Bloqueo
+940|Removes tips and trivia from the lock screen.|Quita consejos y curiosidades de la pantalla de bloqueo.
+941|Turn Off Sign-in Screen Blur|Desactivar Desenfoque de la Pantalla de Inicio de Sesión
+942|Shows the sharp picture behind the password.|Muestra la imagen nítida detrás de la contraseña.
+943|Keeps Windows from taking pictures of your screen for AI search.|Impide que Windows tome fotos de tu pantalla para la búsqueda con IA.
+944|Turn Off Network in Modern Standby (S0)|Desactivar Red en la Suspensión Moderna (S0)
+945|A sleeping PC does not stay connected using power.|El PC suspendido no queda conectado gastando energía.
+946|Turn Off Window Snapping|Desactivar Acoplamiento de Ventanas
+947|Windows no longer stick to the edges when dragged.|Las ventanas ya no se pegan a los bordes al arrastrar.
+948|Windows gives priority to the game on screen.|Windows da prioridad al juego que está en pantalla.
+949|Allows folders with paths over 260 characters.|Permite carpetas con más de 260 caracteres en la ruta.
+950|Turn On Optimization for Windowed Games|Activar Optimización para Juegos en Ventana
+951|Less delay in windowed or borderless games.|Menos retraso en juegos en ventana o sin bordes.
+952|Turn On Detailed Sign-in Messages|Activar Mensajes Detallados de Inicio de Sesión
+953|Replaces "Please wait" with what Windows is doing.|Cambia el "Espere" por lo que Windows está haciendo.
+954|Hide the Settings Home Page|Ocultar Página de Inicio de Configuración
+955|Hides the page with suggestions and opens straight on System.|Oculta la página con sugerencias y abre directo en Sistema.
+956|Hide Taskbar Search|Ocultar Búsqueda de la Barra de Tareas
+957|Removes the search box from the taskbar.|Quita el cuadro de búsqueda de la barra.
+958|Hide Task View and Widgets|Ocultar Vista de Tareas y Widgets
+959|Removes both buttons from the taskbar and turns off the news panel.|Quita los dos botones de la barra y desactiva el panel de noticias.
+960|Zero Menu Delay|Retraso de Menú Cero
+961|Submenus open right away. Takes effect after signing out and in.|Los submenús se abren al instante. Vale después de cerrar e iniciar sesión.
+962|Optimize Network Settings|Optimizar Configuración de Red
+963|Removes the network limit Windows applies while sound or video is playing.|Quita el límite de red que Windows aplica cuando hay sonido o vídeo reproduciéndose.
+964|Prefer IPv4 over IPv6|Preferir IPv4 en vez de IPv6
+965|Remove Home and Gallery from Explorer|Quitar Inicio y Galería del Explorador
+966|Removes both shortcuts from the side and opens on This PC.|Quita los dos accesos del lateral y abre en Este equipo.
+967|Remove Microsoft Bing Integration|Quitar Integración de Bing de Microsoft
+968|Start menu search looks only on your PC.|La búsqueda del menú Inicio busca solo en tu PC.
+969|Set PowerShell 7 as Default|Definir PowerShell 7 como Predeterminado
+970|Installs PowerShell 7 if missing and opens it first in Terminal.|Instala PowerShell 7, si falta, y lo abre primero en Terminal.
+971|Set Clock to UTC|Definir Hora en UTC
+972|Fixes the time on PCs that also use Linux.|Corrige la hora en PCs que también usan Linux.
+973|Show Battery Percentage|Mostrar Porcentaje de la Batería
+974|Shows the number next to the battery icon.|Muestra el número al lado del icono de la batería.
+975|Show Hidden Files|Mostrar Archivos Ocultos
+976|Shows hidden files and folders. Reopen your folders for it to take effect.|Muestra archivos y carpetas ocultos. Abre las carpetas de nuevo para que valga.
+977|Show Seconds in the Clock|Mostrar Segundos en el Reloj
+978|Shows the seconds in the taskbar clock.|Muestra los segundos en el reloj de la barra.
+979|Uninstalls OneDrive and blocks syncing.|Desinstala OneDrive y bloquea la sincronización.
+980|Turn Off Consumer Features|Desactivar Funciones para el Consumidor
+981|Windows stops installing promoted games and apps by itself.|Windows deja de instalar solo juegos y apps promocionados.
+982|Turns off virus scanning while you use the PC.|Desactiva el análisis de virus mientras usas el PC.
+983|Turn Off Fullscreen Optimizations|Desactivar Optimizaciones de Pantalla Completa
+984|Fullscreen games use the classic exclusive mode.|Los juegos en pantalla completa usan el modo exclusivo clásico.
+985|Turns off the Xbox bar and background recording.|Desactiva la barra y la grabación en segundo plano de Xbox.
+986|Turns off IPv6 on all adapters.|Desactiva IPv6 en todos los adaptadores.
+987|Turn Off Notification Center|Desactivar Centro de Notificaciones
+988|Turns off notifications, the center and the taskbar calendar.|Desactiva los avisos, el centro y el calendario de la barra.
+989|Turn Off RDP Warnings for Unsigned Files|Desactivar Avisos de RDP para Archivos sin Firmar
+990|Brings back the old window, with fewer alerts, when opening .rdp files.|Vuelve la ventana antigua, con menos alertas, al abrir archivos .rdp.
+991|Turn Off Store Suggestions in Search|Desactivar Sugerencias de la Store en la Búsqueda
+992|The Start menu stops suggesting store apps when you search.|El menú Inicio deja de sugerir apps de la tienda al buscar.
+993|Turns off an old IPv6-over-IPv4 tunnel.|Desactiva un túnel antiguo de IPv6 sobre IPv4.
+994|Turn On S3 Sleep|Activar Suspensión S3
+995|Swaps modern standby for the classic one, which cuts more power.|Cambia la suspensión moderna por la clásica, que corta más energía.
+996|Revert Start Menu Layout|Revertir Diseño del Menú Inicio
+997|Tries to bring back the Start menu from before the 2025 change.|Intenta traer de vuelta el menú Inicio de antes del cambio de 2025.
+998|Keeps the motherboard from installing the maker's programs when the PC starts.|Impide que la placa base instale programas del fabricante al encender el PC.
+999|Optimize NVIDIA Settings|Optimizar Configuración de NVIDIA
+1000|Global driver profile: power and textures at maximum performance, highest refresh rate, no frame limit and low latency off.|Perfil global del controlador: energía y texturas en rendimiento máximo, mayor tasa de refresco, sin límite de fotogramas y baja latencia desactivada.
+1001|Power Plan: SchwerHz|Plan de Energía: SchwerHz
+1002|The most aggressive Windows plan, and the monitor never turns off by itself.|El plan más agresivo de Windows, y el monitor nunca se apaga solo.
+1003|Hardware-Accelerated GPU Scheduling (HAGS)|Programación de GPU por Hardware (HAGS)
+1004|The graphics card handles its own work queue instead of the processor.|La tarjeta gráfica maneja su propia cola de trabajo, en lugar del procesador.
+1005|GPU Power Latency|Latencia de Energía de la GPU
+1006|The link to the graphics card does not go to sleep.|La conexión con la tarjeta gráfica no entra en reposo.
+1007|Multimedia Scheduler|Programador Multimedia
+1008|Gives games more processor and graphics priority in the Windows scheduler.|Da más prioridad de procesador y tarjeta gráfica a los juegos en el programador de Windows.
+1009|Storage Optimization|Optimización de Almacenamiento
+1010|Windows uses more RAM to remember where files are.|Windows usa más RAM para recordar dónde están los archivos.
+1011|Global Timer Resolution|Resolución de Temporizador Global
+1012|The timer requested by one program applies to the whole system.|El temporizador pedido por un programa vale para todo el sistema.
+1013|Set Win32 Priority Separation|Definir Separación de Prioridad Win32
+1014|Gives short processor slices, with an edge for the window in use.|Da porciones cortas de procesador, con ventaja para la ventana en uso.
+1015|Turn Off Core Isolation|Desactivar Aislamiento del Núcleo
+1016|Turns off Windows Memory Integrity.|Desactiva la Integridad de Memoria de Windows.
+1017|Turn Off Core Parking|Desactivar Estacionamiento de Núcleos
+1018|All processor cores stay awake all the time.|Todos los núcleos del procesador quedan siempre despiertos.
+1019|Turn Off Dynamic Tick|Desactivar Tick Dinámico
+1020|The internal Windows clock no longer rests.|El reloj interno de Windows ya no descansa.
+1021|The Windows kernel does not go to disk when memory runs short.|El núcleo de Windows no va al disco cuando falta memoria.
+1022|Stops the service that loads programs into memory ahead of time.|Detiene el servicio que carga programas en la memoria antes de tiempo.
+1023|Raise the SvcHost Split Threshold|Aumentar el Límite de División de SvcHost
+1024|Groups Windows services into fewer processes, according to your RAM.|Agrupa servicios de Windows en menos procesos, según tu RAM.
+1025|Turn Off Memory Compression|Desactivar Compresión de Memoria
+1026|Windows no longer compresses idle memory.|Windows ya no comprime la memoria inactiva.
+1027|The same hand movement always travels the same distance on screen.|El mismo movimiento de la mano siempre recorre lo mismo en la pantalla.
+1028|Maximize Keyboard Repeat Rate|Maximizar Tasa de Repetición del Teclado
+1029|Shortest delay and highest speed when holding a key.|Menor retraso y mayor velocidad al mantener una tecla.
+1030|Turn Off Sticky Keys|Desactivar Teclas Especiales
+1031|Pressing Shift five times no longer opens that message.|Pulsar Shift cinco veces ya no abre ese aviso.
+1032|Turn Off USB Selective Suspend|Desactivar Suspensión Selectiva de USB
+1033|Mouse, keyboard and headset do not sleep to save power.|Ratón, teclado y auriculares no se duermen para ahorrar energía.
+1034|Turn On Num Lock at Startup|Activar Bloq Num al Iniciar
+1035|The numeric keypad starts on.|El teclado numérico ya empieza activado.
+1036|Reduce Input Queue Size|Reducir Tamaño de la Cola de Entrada
+1037|Lowers from 100 to 50 the mouse movements Windows keeps in the queue.|Baja de 100 a 50 los movimientos de ratón que Windows guarda en la cola.
+1038|Turn Off Fast Startup|Desactivar Inicio Rápido
+1039|The PC really shuts down, without saving the kernel to disk.|El PC se apaga de verdad, sin guardar el núcleo en el disco.
+1040|Turn Off NTFS Last Access Record|Desactivar Registro de Último Acceso de NTFS
+1041|Windows no longer notes the time of each file read.|Windows ya no anota la hora de cada lectura de archivo.
+1042|Turn Off Storage Sense|Desactivar Sensor de Almacenamiento
+1043|Windows stops deleting files by itself.|Windows deja de borrar archivos solo.
+1044|New files no longer get a second name in the old style.|Los archivos nuevos ya no reciben un segundo nombre al estilo antiguo.
+1045|Deletes the hibernation file and frees several GB.|Borra el archivo de hibernación y libera varios GB.
+1046|Frees about 7 GB that Windows sets aside for updates.|Libera unos 7 GB que Windows reserva para actualizaciones.
+1047|SAFE|SEGURO
+1048|CAUTION|CUIDADO
+1049|ATTENTION|ATENCIÓN
+1050|The base for everyday use: less data collection and fewer things running for nothing.|La base para el día a día: menos recopilación de datos y menos cosas ejecutándose sin motivo.
+1051|The one-click button's bundle: the base plus what affects games.|El paquete del botón de un clic: la base más lo que afecta a los juegos.
+1052|Recommended + Privacy|Recomendados + Privacidad
+1053|The base plus blocking history, Bing and background apps.|La base más el bloqueo de historial, Bing y apps en segundo plano.
+1054|Gaming and Performance|Gaming y Rendimiento
+1055|Only what may change FPS or delay in CS2 and other competitive games.|Solo lo que puede cambiar los FPS o el retraso en CS2 y otros competitivos.
+1056|Removes suggestions, ads and extra buttons from Start, the taskbar and Explorer.|Quita sugerencias, anuncios y botones que sobran en Inicio, la barra y el Explorador.
+1057|The creator's pick: games, privacy and appearance.|La selección del creador: juegos, privacidad y apariencia.
+1058|Available only on Windows 11.|Disponible solo en Windows 11.
+1059|This PC does not accept this power plan.|Este PC no acepta ese plan de energía.
+1060|Windows refused. The SysMain service must be on to change this.|Windows lo rechazó. El servicio SysMain debe estar activado para cambiar esto.
+1061|Could not read the NVIDIA profile, so nothing was changed.|No pude leer el perfil de NVIDIA, así que nada cambió.
+1062|The NVIDIA driver refused the change. Nothing was saved.|El controlador de NVIDIA rechazó el cambio. No se guardó nada.
+1067|Maps, weather and "Find my device" no longer know where you are.|Mapas, clima y "Encontrar mi dispositivo" dejan de saber dónde estás.
+1068|Nothing that appears on screen is saved by Recall.|Nada de lo que aparece en pantalla queda guardado por Recall.
+1071|Faster search that does not send what you type to the internet.|Búsqueda más rápida y sin enviar lo que escribes a internet.
+1072|The Start menu stops showing web results.|El menú Inicio deja de mostrar resultados de la web.
+1075|Start menu without ads.|Menú Inicio sin publicidad.
+1077|Less glare on the screen.|Menos claridad en la pantalla.
+1079|Closes a frozen game without opening Task Manager.|Cierra un juego congelado sin abrir el Administrador de tareas.
+1081|Windows feels quicker. Does not change FPS.|Windows parece más ágil. No cambia los FPS.
+1083|Exact time on the taskbar.|Hora exacta en la barra de tareas.
+1085|Time in the 24-hour format.|Hora en formato de 24 horas.
+1088|More room on the taskbar.|Más espacio en la barra.
+1089|To search, open the Start menu and start typing.|Para buscar, abre el menú Inicio y empieza a escribir.
+1090|Fewer background processes on Windows 11.|Menos procesos en segundo plano en Windows 11.
+1091|The weather and news panel no longer opens. When undone, it comes back (may need internet). Task View is still in Win+Tab.|El panel de clima y noticias deja de abrirse. Al deshacer, vuelve (puede necesitar internet). La Vista de tareas sigue en Win+Tab.
+1092|Could not reinstall Widgets. Install "Windows Web Experience Pack" from the Microsoft Store.|No pude reinstalar los Widgets. Instala "Windows Web Experience Pack" desde Microsoft Store.
+1093|Windows did not allow removing Widgets. Turn them off in Settings, Personalization, Taskbar.|Windows no dejó quitar los Widgets. Desactívalos en Configuración, Personalización, Barra de tareas.
+1096|One click less to reach your files.|Un clic menos para llegar a los archivos.
+1099|Cleaner Explorer sidebar.|Lateral del Explorador más limpio.
+1102|Avoids resizing by accident when dragging.|Evita cambiar el tamaño sin querer al arrastrar.
+1103|Splitting the screen by dragging a window to the side stops working.|Dividir la pantalla arrastrando la ventana hacia un lado deja de funcionar.
+1106|One step less to sign in.|Un paso menos para entrar.
+1107|The password is still asked for. Only the background picture with the clock goes away.|La contraseña se sigue pidiendo. Solo desaparece la imagen de fondo con el reloj.
+1109|Slightly lighter sign-in.|Inicio de sesión un poco más ligero.
+1112|Opens straight on the system options.|Abre directo en las opciones del sistema.
+1114|Helps find out what makes the PC slow to start.|Ayuda a descubrir qué hace que el PC tarde en arrancar.
+1117|Makes it easier to find the cause of a blue screen.|Es más fácil descubrir la causa de una pantalla azul.
+1118|Avoids errors when copying deeply nested folders.|Evita errores al copiar carpetas muy anidadas.
+1120|Windows and Linux now show the same time.|Windows y Linux pasan a mostrar la misma hora.
+1121|Use only if you have both systems. With Windows alone, the time is wrong until it syncs.|Úsalo solo si tienes los dos sistemas. Con Windows solo, la hora queda mal hasta sincronizar.
+1122|Windows tries IPv4 before IPv6.|Windows prueba IPv4 antes que IPv6.
+1123|May help if your provider's IPv6 is bad.|Puede ayudar si el IPv6 de tu proveedor es malo.
+1124|If your IPv6 works well, it changes nothing or makes it worse. Needs a restart.|Si tu IPv6 funciona bien, no cambia nada o empeora. Requiere reinicio.
+1125|Turn Off Multiplane Overlay (MPO)|Desactivar Multiplane Overlay (MPO)
+1126|Fix for a flickering or black screen on some cards.|Solución para pantalla parpadeante o negra en algunas tarjetas.
+1127|May end flicker and stutter in borderless games.|Puede acabar con parpadeos y tirones en juegos sin bordes.
+1128|Use only if you have this problem. Without MPO, windowed games may have more delay. Needs a restart.|Úsalo solo si tienes ese problema. Sin MPO, los juegos en ventana pueden tener más retraso. Requiere reinicio.
+1130|Avoids delay when the card wakes up. Small gain.|Evita retraso cuando la tarjeta sale del reposo. Ganancia pequeña.
+1131|The PC uses a bit more power when idle.|El PC gasta un poco más de energía en reposo.
+1132|Creates and turns on the most aggressive Windows plan, without turning off the monitor.|Crea y activa el plan más agresivo de Windows, sin apagar el monitor.
+1133|Reduces the processor's small power savings. Similar to High Performance.|Reduce los pequeños ahorros de energía del procesador. Parecido a Alto Rendimiento.
+1134|Uses more power and runs hotter, even when not playing. Plugged in, the monitor does not turn off by itself: if it is OLED, turn it off when you leave to avoid burn-in. Do not use it on a laptop on battery.|Gasta más energía y calienta más, incluso sin jugar. Enchufado, el monitor no se apaga solo: si es OLED, apágalo al salir para no marcar la pantalla. No lo uses en un portátil con batería.
+1137|Needed for the 0.5 ms timer to apply to games.|Necesario para que el temporizador de 0,5 ms valga en los juegos.
+1138|The processor rests less and uses more power. Needs a restart.|El procesador descansa menos y gasta más energía. Requiere reinicio.
+1140|Less background disk use, helpful on PCs with a hard drive.|Menos uso de disco en segundo plano, útil en PC con HDD.
+1141|Programs you use a lot may take longer to open.|Los programas que usas mucho pueden tardar más en abrir.
+1142|Only makes sense with 16 GB of RAM or more.|Solo tiene sentido con 16 GB de RAM o más.
+1144|Avoids a rare freeze when memory is full. Needs a restart.|Evita un bloqueo raro con la memoria llena. Requiere reinicio.
+1147|Fewer processes and slightly less memory used.|Menos procesos y un poco menos de memoria usada.
+1148|If one service crashes, it can take down the ones grouped with it. Needs a restart.|Si un servicio falla, puede tumbar a los que están juntos. Requiere reinicio.
+1151|Mouse, keyboard and headset respond right away after being idle.|Ratón, teclado y auriculares responden al instante después de estar parados.
+1152|On a laptop, the battery lasts a bit less.|En un portátil, la batería dura un poco menos.
+1154|Shortest delay and highest speed when holding a key. Takes effect after signing out and in.|Menor retraso y mayor velocidad al mantener una tecla. Vale después de cerrar e iniciar sesión.
+1155|Deleting and moving through text is faster. Does not change the game.|Borrar y moverse por el texto es más rápido. No cambia el juego.
+1158|No need to press Num Lock to type the PIN.|No hace falta pulsar Bloq Num para escribir el PIN.
+1160|Avoids driver errors that only go away after a restart.|Evita errores de controladores que solo desaparecen al reiniciar.
+1161|The PC takes a few more seconds to start.|El PC tarda unos segundos más en arrancar.
+1163|Nothing in Downloads or the Recycle Bin disappears without your OK.|Nada en Descargas o en la Papelera desaparece sin que lo pidas.
+1164|The disk may fill up without warning. Use the Cleanup tab now and then.|El disco puede llenarse sin aviso. Usa la pestaña Limpieza de vez en cuando.
+1165|One less Microsoft program open and no AI button on the taskbar.|Un programa menos de Microsoft abierto y ningún botón de IA en la barra.
+1166|Copilot no longer opens. When undone, the app is reinstalled from the Microsoft Store.|Copilot deja de abrirse. Al deshacer, la app se reinstala desde Microsoft Store.
+1167|Your internet is not used to send updates to strangers.|Tu internet no se usa para enviar actualizaciones a desconocidos.
+1168|Less data sent and one less background service.|Menos datos enviados y un servicio menos en segundo plano.
+1169|On Windows Home and Pro, a minimum of data is still sent. Windows does not allow turning that off.|En Windows Home y Pro, una parte mínima de datos se sigue enviando. Windows no deja desactivar eso.
+1170|Fewer Windows programs open right after starting the PC. Small gain on a strong PC.|Menos programas de Windows abiertos al encender el PC. Ganancia pequeña en un PC potente.
+1171|Phone Link, nearby sharing and the compatibility assistant may take longer to respond. Printer, sound, internet and antivirus are not touched.|Enlace Móvil, el uso compartido en proximidad y el asistente de compatibilidad pueden tardar en responder. Impresora, sonido, internet y antivirus no se tocan.
+1172|Makes it easy to spot a virus with a document's name.|Es fácil notar un virus con nombre de documento.
+1173|You can see folders such as AppData.|Ves carpetas como AppData.
+1174|Less RAM and processor used by store apps.|Menos RAM y procesador usados por apps de la tienda.
+1175|WhatsApp, Mail and other store apps do not notify you while they are closed.|WhatsApp, Correo y otras apps de la tienda no avisan nada mientras estén cerradas.
+1176|Lock screen without ads.|Pantalla de bloqueo sin publicidad.
+1177|Downloads and messages stop while the PC sleeps. On a desktop it usually changes nothing.|Las descargas y los mensajes se detienen mientras el PC esté suspendido. En un PC de escritorio no suele cambiar nada.
+1178|Avoids joining an open network by itself.|Evita entrar solo en una red abierta.
+1179|Downloads do not drop while audio is playing. Does not change ping.|Las descargas no bajan cuando hay audio reproduciéndose. No cambia el ping.
+1180|Cleaner Explorer and one click less to your drives.|Explorador más limpio y un clic menos hasta tus discos.
+1181|Newer terminal for people who use the command line. Does not change games.|Terminal más nuevo para quien usa la línea de comandos. No cambia los juegos.
+1182|If PowerShell 7 is not installed, it is downloaded. Undoing brings back the default but does not uninstall it.|Si PowerShell 7 no está instalado, se descarga. Deshacer vuelve al predeterminado, pero no lo desinstala.
+1183|Open Windows Terminal once first.|Abre Windows Terminal una vez antes.
+1184|Requires Windows 11 24H2 or newer.|Requiere Windows 11 24H2 o más nuevo.
+1185|Laptops only.|Solo para portátiles.
+1186|You see the charge without hovering.|Ves la carga sin pasar el ratón.
+1187|Promoted games and apps stop showing up by themselves.|Los juegos y apps promocionados dejan de aparecer solos.
+1188|On some Windows editions Microsoft ignores this option.|En algunas ediciones de Windows Microsoft ignora esta opción.
+1189|May reduce delay in old games that use exclusive full screen. In CS2 it rarely changes anything.|Puede reducir el retraso en juegos antiguos que usan pantalla completa exclusiva. En CS2 rara vez cambia algo.
+1190|Alt+Tab gets slower, the screen may blink when switching windows and notices over the game may not show.|Alt+Tab va más lento, la pantalla puede parpadear al cambiar de ventana y los avisos sobre el juego pueden no aparecer.
+1191|Only helps if your provider's IPv6 is faulty.|Solo ayuda si el IPv6 de tu proveedor está fallando.
+1192|Microsoft does not recommend turning it off. Home sharing, some games with friends and the Xbox app may fail.|Microsoft no recomienda desactivarlo. Compartir en casa, algunos juegos entre amigos y la app Xbox pueden fallar.
+1193|No notification shows up in the middle of the game.|Ningún aviso aparece en medio del juego.
+1194|You stop seeing messages, antivirus alerts and the taskbar calendar. Takes effect after signing out and in.|Dejas de ver mensajes, alertas del antivirus y el calendario de la barra. Vale después de cerrar e iniciar sesión.
+1195|Fewer clicks for people who open many Remote Desktop files.|Menos clics para quien abre muchos archivos de Escritorio Remoto.
+1196|This warning exists to stop scams through .rdp files. If you do not use Remote Desktop, do not turn this on.|Ese aviso existe para frenar estafas por archivo .rdp. Si no usas Escritorio Remoto, no lo actives.
+1197|The Microsoft Store does not have this file on this PC.|Microsoft Store no tiene ese archivo en este PC.
+1198|Search shows only what is on your PC.|La búsqueda muestra solo lo que está en tu PC.
+1199|Blocks a Microsoft Store file. If the store fails when searching, undo it.|Bloquea un archivo de Microsoft Store. Si la tienda da error al buscar, deshazlo.
+1200|One less old network path. Does not change ping if you do not use it.|Un camino de red antiguo menos. No cambia el ping de quien no lo usa.
+1201|Chat and matches with friends in the Xbox app use Teredo and may stop.|El chat y las partidas entre amigos de la app Xbox usan Teredo y pueden dejar de funcionar.
+1202|On a laptop that heats up while sleeping, the battery lasts longer.|En un portátil que se calienta suspendido, la batería dura más.
+1203|Not every motherboard accepts it. If the PC does not wake up, power it off with the button and undo it here. Desktops almost always use S3 already.|No toda placa base lo acepta. Si el PC no vuelve de la suspensión, apágalo con el botón y deshazlo aquí. En un PC de escritorio casi siempre ya es S3.
+1204|Smaller Start menu, with the "All apps" button.|Menú Inicio más pequeño, con el botón "Todas las apps".
+1205|Works only on some versions. On newer ones Microsoft already ignores it. Needs a restart.|Funciona solo en parte de las versiones. En las más nuevas Microsoft ya lo ignora. Requiere reinicio.
+1206|Maker programs, such as the motherboard installer, stop coming back by themselves.|Los programas del fabricante, como el instalador de la placa base, dejan de volver solos.
+1207|Laptop anti-theft trackers that depend on this stop working.|Los rastreadores antirrobo de portátiles que dependen de esto dejan de funcionar.
+1208|NVIDIA cards with the driver installed only.|Solo para tarjetas NVIDIA con el controlador instalado.
+1209|The card does not lower its clock in game, the monitor uses its highest refresh rate and nothing limits frames. A larger cache avoids stutter.|La tarjeta no baja la frecuencia en el juego, el monitor usa la mayor tasa de refresco y nada limita los fotogramas. Una caché mayor evita tirones.
+1210|The card uses more power when idle and distant textures are slightly less sharp. With no frame limit, it works harder and runs hotter. Changes the global profile, for all games.|La tarjeta gasta más energía en reposo y las texturas lejanas quedan un poco menos nítidas. Sin límite de fotogramas, trabaja y se calienta más. Cambia el perfil global, para todos los juegos.
+1211|Opening folders with many files is slightly faster. Does not change FPS.|Abrir carpetas con muchos archivos es un poco más rápido. No cambia los FPS.
+1212|The window in use gets more processor time. On regular Windows the gain is almost nothing, because the default already does something similar.|La ventana en uso recibe más tiempo de procesador. En Windows normal la ganancia es casi nula, porque el valor normal ya hace algo parecido.
+1213|Avoids the small delay of waking up a core.|Evita el pequeño retraso de despertar un núcleo.
+1214|Uses more power. On Ryzen X3D with two blocks (7900X3D, 7950X3D, 9900X3D, 9950X3D) this makes games WORSE.|Gasta más energía. En Ryzen X3D con dos bloques (7900X3D, 7950X3D, 9900X3D, 9950X3D) esto EMPEORA los juegos.
+1215|Some old PCs get steadier frames. On current PCs it usually does not help.|Algunos PCs antiguos quedan con fotogramas más regulares. En un PC actual no suele ayudar.
+1216|Changes how Windows starts. May make frames worse and use more power. With BitLocker, Windows may ask for the recovery key at startup: keep it at hand.|Cambia el arranque de Windows. Puede empeorar los fotogramas y gastar más energía. Con BitLocker, Windows puede pedir la clave de recuperación al encender: tenla a mano.
+1217|Brings back the original startup option. Needs a restart.|Vuelve la opción original del arranque. Requiere reinicio.
+1218|Frees some processor on PCs with a lot of RAM.|Libera un poco de procesador en PC con mucha RAM.
+1219|With 16 GB or less, the PC uses the disk more and may freeze. Needs SysMain on to change.|Con 16 GB o menos, el PC usa más el disco y puede trabarse. Necesita SysMain activado para cambiar.
+1220|Locked: less than 16 GB of RAM.|Bloqueado: menos de 16 GB de RAM.
+1221|Known as a delay reducer, but no measurement proves it.|Conocido como reductor de retraso, pero no hay medición que lo demuestre.
+1222|With the PC at its limit, fast movements from a mouse at 1000 Hz or more may be lost.|Con el PC al límite, los movimientos rápidos de un ratón de 1000 Hz o más pueden perderse.
+1223|Folders with thousands of files respond slightly better.|Las carpetas con miles de archivos responden un poco mejor.
+1224|Very old programs that use short names may not find files created from now on.|Los programas muy antiguos que usan nombres cortos pueden no encontrar archivos creados de aquí en adelante.
+1225|Gets back about 7 GB on the Windows drive.|Recupera unos 7 GB en el disco de Windows.
+1226|With a full disk, a Windows update may fail. If an update is pending, Windows refuses the change.|Con el disco lleno, una actualización de Windows puede fallar. Si hay una actualización pendiente, Windows rechaza el cambio.
+1227|Discord is not installed on this PC.|Discord no está instalado en este PC.
+1228|Could not edit Discord's settings.json.|No pude editar el settings.json de Discord.
+1229|Windows did not accept the visual effects change.|Windows no aceptó el cambio de los efectos visuales.
+1232|Your GPU/driver does not offer HAGS on this PC.|Tu GPU/controlador no ofrece HAGS en este PC.
+1235|Requires Windows 11 22H2 or newer.|Requiere Windows 11 22H2 o más nuevo.
+1239|Network Optimizations|Optimizaciones de Red
+1242|Privacy (telemetry, ads and Copilot)|Privacidad (telemetría, anuncios y Copilot)
+1244|Ads and Bloatware (blocks reinstall)|Anuncios y Bloatware (bloquea la reinstalación)
+1246|Show Hidden Files and Extensions|Mostrar Archivos Ocultos y Extensiones
+1248|Classic Context Menu (Windows 11)|Menú Contextual Clásico (Windows 11)
+1251|Steam not found on this PC.|No se encontró Steam en este PC.
+1252|Steam not found.|No se encontró Steam.
+1254|Discord not found on this PC.|No se encontró Discord en este PC.
+1255|Remove OneDrive Completely|Quitar OneDrive por Completo
+1258|Windows blocked it (is Tamper Protection on?).|Windows lo bloqueó (¿Protección contra alteraciones activa?).
+1259|Turn Off Virtual Memory (paging)|Desactivar Memoria Virtual (paginación)
+1261|Turn Off Memory Integrity (Core Isolation)|Desactivar Integridad de Memoria (Aislamiento del Núcleo)
+1264|Could not save the Terminal settings.|No pude guardar la configuración de Terminal.
+1265|Turned on Game Mode|Activó el Modo Juego
+1266|Turned off Game Mode|Desactivó el Modo Juego
+1267|Choose the game's .exe|Elige el .exe del juego
+1268|Game|Juego
+1269|Could not find the CS2 video settings.|No encontré la configuración de vídeo de CS2.
+1270|Close CS2 first. While the game is open, it erases the change on exit.|Cierra CS2 antes. Con el juego abierto, borra el cambio al salir.
+1272|Could not save the video settings.|No pude guardar la configuración de vídeo.
+1273|Created restore point "{0}"|Creó el punto de restauración "{0}"
+1274|{0} the tweak "{1}"|{0} el ajuste "{1}"
+1275|Quick cleanup: {0} {1}, {2} MB|Limpieza rápida: {0} {1}, {2} MB
+1276|Before turning on tweaks|Antes de activar ajustes
+1277|Undid {0} of {1} tweaks at once|Deshizo {0} de {1} ajustes a la vez
+1278|Select the CS2 cfg folder (game\csgo\cfg)|Selecciona la carpeta cfg de CS2 (game\csgo\cfg)
+1280|Gaming apps|Apps de juegos
+1284|1 tweak went back to normal. Open the program to turn it back on.|1 ajuste volvió a la normalidad. Abre el programa para reactivarlo.
+1285|{0} tweaks went back to normal. Open the program to turn them back on.|{0} ajustes volvieron a la normalidad. Abre el programa para reactivarlos.
+1286|Automatic cleanup: {0} of {1} items done.|Limpieza automática: {0} de {1} elementos completados.
+1287|Open SchwerHz|Abrir SchwerHz
+1288|SchwerHz: Game Mode on|SchwerHz: Modo Juego activado
+1289|The program keeps running in the tray (near the clock). To close it for good: right-click the icon → Quit.|El programa sigue en segundo plano en la bandeja (cerca del reloj). Para cerrarlo del todo: clic derecho en el icono → Salir.
+1290|winget is not available; I opened the official website.|winget no está disponible; abrí el sitio oficial.
+1291|Package not found in winget; I opened the official website.|Paquete no encontrado en winget; abrí el sitio oficial.
+1297|This file is not an app list.|Ese archivo no es una lista de aplicaciones.
+1305|Could not read the installed drivers.|No pude leer los controladores instalados.
+1306|Checked drivers: {0} with a new version|Verificó los controladores: {0} con versión nueva
+1307|Before updating drivers|Antes de actualizar controladores
+1308|Windows Update refused this driver and nothing changed. Try it in Windows Update itself.|Windows Update rechazó ese controlador y nada cambió. Inténtalo en el propio Windows Update.
+1309|1 driver has a new version. Nothing was installed.|1 controlador tiene versión nueva. No se instaló nada.
+1310|{0} drivers have a new version. Nothing was installed.|{0} controladores tienen versión nueva. No se instaló nada.
+1311|Processor and memory|Procesador y memoria
+1312|Configured voltage: {0} V.|Voltaje configurado: {0} V.
+1313|Memory profile ({0})|Perfil de memoria ({0})
+1314|Windows did not return the memory speed.|Windows no devolvió la velocidad de la memoria.
+1315|Turn on {0} in the BIOS to use the rated speed and then test stability.|Activa {0} en la BIOS para usar la velocidad nominal y después prueba la estabilidad.
+1316|If your kit is advertised with a higher speed, turn on {0} in the BIOS.|Si tu kit se anuncia con una velocidad mayor, activa {0} en la BIOS.
+1317|It seems to use the rated speed. Only the BIOS can confirm it.|Parece usar la velocidad nominal. Solo la BIOS lo confirma con certeza.
+1318|Only 1 stick detected ({0} GB).|Solo 1 módulo detectado ({0} GB).
+1319|With 2 equal sticks the PC uses dual channel, which usually gives more FPS.|Con 2 módulos iguales el PC usa doble canal, que suele rendir más FPS.
+1320|{0} sticks detected ({1} GB in total).|{0} módulos detectados ({1} GB en total).
+1321|For dual channel to work, the sticks must be in the right slots (usually A2 and B2). Windows does not report this.|Para que funcione el doble canal, los módulos deben estar en las ranuras correctas (normalmente A2 y B2). Windows no lo informa.
+1322|CPU: {0}. Windows does not report whether PBO is on.|CPU: {0}. Windows no informa si el PBO está activado.
+1323|It is in the BIOS or in Ryzen Master. Raises clocks with more heat and power use; only use it with good cooling and test stability.|Está en la BIOS o en Ryzen Master. Aumenta las frecuencias con más calor y consumo; úsalo solo con buena refrigeración y prueba la estabilidad.
+1324|CPU: {0}. Windows does not report the Turbo state in the BIOS.|CPU: {0}. Windows no informa el estado del Turbo en la BIOS.
+1325|See the real clock under load in Task Manager. If it is stuck at the base clock, check the BIOS and the power plan.|Mira la frecuencia real bajo carga en el Administrador de tareas. Si está fija en la base, revisa la BIOS y el plan de energía.
+1326|Memory training / Memory Context Restore|Entrenamiento de memoria / Memory Context Restore
+1327|This is a BIOS option; Windows cannot read it.|Es una opción de la BIOS; Windows no puede leerla.
+1328|On AM5 boards, "Memory Context Restore" speeds up boot but can hide instability when testing memory overclock.|En placas AM5, "Memory Context Restore" acelera el arranque, pero puede ocultar inestabilidad al probar overclock de memoria.
+1329|Varies by motherboard (e.g. "Memory Fast Boot"). May speed up boot and get in the way of memory tests.|Varía según la placa (ej.: "Memory Fast Boot"). Puede acelerar el arranque y estorbar las pruebas de memoria.
+1330|Graphics card|Tarjeta gráfica
+1331|No dedicated GPU identified; does not apply.|No se identificó GPU dedicada; no se aplica.
+1332|{0}: BAR1 = {1} MiB (256 MiB means Resizable BAR is off).|{0}: BAR1 = {1} MiB (256 MiB indica Resizable BAR desactivado).
+1333|{0}: could not read nvidia-smi.|{0}: no pude leer nvidia-smi.
+1334|{0}: Windows does not report Smart Access Memory / Resizable BAR.|{0}: Windows no informa Smart Access Memory / Resizable BAR.
+1335|Turn on "Above 4G Decoding" and "Resizable BAR" in the BIOS (GPU, motherboard and BIOS must support it). In many games the gain is small.|Activa "Above 4G Decoding" y "Resizable BAR" en la BIOS (GPU, placa y BIOS deben ser compatibles). En muchos juegos la ganancia es pequeña.
+1336|Check in the GPU maker's software or in the BIOS.|Compruébalo en el software del fabricante de la GPU o en la BIOS.
+1337|Inferred: Resizable BAR only works with Above 4G Decoding on.|Inferido: Resizable BAR solo funciona con Above 4G Decoding activado.
+1338|Windows does not report this BIOS option.|Windows no informa esa opción de la BIOS.
+1339|It is in the BIOS (PCI / Advanced). Required for Resizable BAR.|Está en la BIOS (PCI / Advanced). Es requisito de Resizable BAR.
+1340|Monitor refresh rate|Tasa de refresco del monitor
+1341|If your monitor supports more, set it in Settings → System → Display → Advanced display.|Si tu monitor admite más, ajústalo en Configuración → Sistema → Pantalla → Pantalla avanzada.
+1342|Windows features|Funciones de Windows
+1343|Windows Fast Startup|Inicio rápido de Windows
+1344|Value not found in the registry.|Valor no encontrado en el registro.
+1345|Does not give FPS. Turning it off avoids some driver and dual boot problems.|No da FPS. Desactivarlo evita algunos problemas de controladores y de arranque dual.
+1346|BIOS Fast Boot|Fast Boot de la BIOS
+1347|Skips startup steps. May make it hard to enter the BIOS and test memory.|Salta etapas del arranque. Puede dificultar entrar en la BIOS y probar la memoria.
+1348|Your driver/GPU does not offer HAGS.|Tu controlador/GPU no ofrece HAGS.
+1349|Memory Integrity (Core Isolation)|Integridad de Memoria (Aislamiento del Núcleo)
+1350|Value not found; the real state is unknown.|Valor no encontrado; el estado real se desconoce.
+1351|It is a security protection. Turning it off gives a small gain and is in Tweaks, with a warning.|Es una protección de seguridad. Desactivarla da una ganancia pequeña y está en Ajustes, con aviso.
+1352|Windows Game Mode|Modo de Juego de Windows
+1353|Not set: Windows uses the default.|No definido: Windows usa el valor normal.
+1354|no name|sin nombre
+1355|Power plan|Plan de energía
+1356|Active plan: {0}.|Plan activo: {0}.
+1357|Could not read the active plan.|No pude leer el plan activo.
+1358|The SchwerHz and High Performance plans keep the CPU from lowering its clock during the game.|Los planes SchwerHz y Alto Rendimiento evitan que la CPU baje la frecuencia durante el juego.
+1359|Secure Boot|Arranque Seguro (Secure Boot)
+1360|Could not check (legacy BIOS or missing administrator).|No se pudo consultar (BIOS heredada o falta de administrador).
+1361|Some anti-cheats (such as VALORANT's Vanguard on Windows 11) require Secure Boot and TPM 2.0.|Algunos anti-cheats (como Vanguard de VALORANT en Windows 11) exigen Secure Boot y TPM 2.0.
+1362|Error logs (may take a while)|Registros de errores (puede tardar)
+1363|Memory and hardware stability|Estabilidad de la memoria y del hardware
+1364|{0} hardware error event(s) (WHEA) in the last 30 days.|{0} evento(s) de error de hardware (WHEA) en los últimos 30 días.
+1365|No WHEA errors in the last 30 days (this does not prove stability).|Ningún error WHEA en los últimos 30 días (esto no prueba estabilidad).
+1366|Windows Memory Diagnostic has never been run.|El Diagnóstico de memoria de Windows nunca se ejecutó.
+1367|WHEA errors may point to unstable memory, CPU or overclock. Test the memory (e.g. MemTest86) and go back to BIOS defaults if needed.|Los errores WHEA pueden indicar memoria, CPU u overclock inestable. Prueba la memoria (ej.: MemTest86) y vuelve a los valores normales de la BIOS si hace falta.
+1368|To really test it, run Windows Memory Diagnostic or MemTest86. The program does not run tests that need a restart.|Para probar de verdad, ejecuta el Diagnóstico de memoria de Windows o MemTest86. El programa no ejecuta pruebas que exigen reiniciar.
+1369|Finished|Terminado
+1370|Invalid URL|URL inválida
+1371|Source not allowed|Origen no permitido
+1372|Source not allowed:|Origen no permitido:
+1373|GitHub repository not configured.|Repositorio de GitHub no configurado.
+1374|Could not reach GitHub (no internet or private repository).|No pude consultar GitHub (sin internet o repositorio privado).
+1375|The Release has no installer ("Setup ... .exe" file).|La Release no tiene instalador (archivo "Setup ... .exe").
+1376|The Release has no SHA-256 checksum. For safety, automatic installation was blocked; download it from the Release page.|La Release no trae el checksum SHA-256. Por seguridad, la instalación automática se bloqueó; descárgala desde la página de la Release.
+1377|The downloaded file does not match the published checksum. Download discarded.|El archivo descargado no coincide con el checksum publicado. Descarga descartada.
+1378|The installer's digital signature is invalid (|La firma digital del instalador es inválida (
+1379|Download failed:|Falló la descarga:
+1380|Something failed. See the program log.|Algo falló. Mira el registro del programa.
+1381|This PC does not support restarting straight into the BIOS. Restart and press Del or F2.|Este PC no permite reiniciar directo en la BIOS. Reinicia y pulsa Supr o F2.
+1382|Could not read the current value, so nothing was changed.|No pude leer el valor actual, así que nada cambió.
+1383|Windows did not accept the change.|Windows no aceptó el cambio.
+1384|{0} a tweak in "{1}"|{0} un ajuste en "{1}"
+1385|Could not read the current value.|No pude leer el valor actual.
+1387|Open this game from the Riot Client.|Abre este juego desde Riot Client.
+1388|Windows could not open the game.|Windows no pudo abrir el juego.
+1390|Advanced cleanup: {0} MB|Limpieza avanzada: {0} MB
+1391|Deleted Windows usage lists|Borró listas de uso de Windows
+1392|Part of the history was not deleted.|Parte del historial no se borró.
+1393|No active connection found.|No encontré una conexión activa.
+1394|Set DNS back to automatic|Volvió el DNS a automático
+1395|Windows did not accept the DNS.|Windows no aceptó el DNS.
+1396|Windows could not optimize the drives.|Windows no pudo optimizar los discos.
+1397|Checked system files|Verificó los archivos del sistema
+1398|Repaired the Windows image|Reparó la imagen de Windows
+1399|Checked the disk|Verificó el disco
+1400|Restarted the graphics driver|Reinició el controlador de vídeo
+1401|Cleared the DNS cache|Limpió la caché de DNS
+1402|Reset the network|Restableció la red
+1403|Opened Disk Cleanup|Abrió el Liberador de espacio
+1404|Opened system information|Abrió la información del sistema
+1405|Used a tool|Usó una utilidad
+1406|Windows did not finish the action.|Windows no completó la acción.
+1407|Could not read the points. System Protection may be off.|No pude leer los puntos. La Protección del sistema puede estar desactivada.
+1408|Windows did not accept going back to this point.|Windows no aceptó volver a ese punto.
+1409|Could not read the registry.|No pude leer el registro.
+1410|Cleaned {0} {1} from the registry|Limpió {0} {1} del registro
+1411|{0} of {1} entries were cleaned. Windows did not allow the rest.|{0} de {1} entradas se limpiaron. Windows no dejó el resto.
+1412|Brought back a registry copy|Devolvió una copia del registro
+1413|Part of the copy did not come back.|Parte de la copia no volvió.
+1414|Part of the copy needs administrator.|Parte de la copia pide administrador.
+1415|Tick at least one area.|Marca al menos un área.
+1416|Windows refused the memory cleanup.|Windows rechazó la limpieza de la memoria.
+1417|Cleaned RAM: {0} MB|Limpió la memoria RAM: {0} MB
+1418|{0} MSI mode for "{1}"|{0} el modo MSI de "{1}"
+1419|Optimized drive {0}:|Optimizó el disco {0}:
+1420|Windows could not optimize this drive.|Windows no pudo optimizar ese disco.
+1421|Changed the power plan|Cambió el plan de energía
+1422|Windows did not release the IP.|Windows no liberó la IP.
+1423|Windows did not renew the IP.|Windows no renovó la IP.
+1424|Type an address like 1.1.1.1.|Escribe una dirección con el formato 1.1.1.1.
+1425|Changed DNS to|Cambió el DNS a
+1429|Turned back on 1 tweak that had gone back to normal|Reactivó 1 ajuste que había vuelto a la normalidad
+1430|Turned back on {0} tweaks that had gone back to normal|Reactivó {0} ajustes que habían vuelto a la normalidad
+1431|Could not read the Windows list.|No pude leer la lista de Windows.
+1432|This program is no longer in the list.|Ese programa ya no está en la lista.
+1433|This item is controlled by Windows.|Este elemento lo controla Windows.
+1434|{0} "{1}" at Windows startup|{0} "{1}" en el inicio de Windows
+1435|The test is already running.|La prueba ya está en marcha.
+1436|Windows did not allow the test to run.|Windows no dejó hacer la prueba.
+1437|Tested the connection|Probó la conexión
+1438|home screen, A-XMP or EXPO button|pantalla inicial, botón A-XMP o EXPO
+1439|home screen, XMP button|pantalla inicial, botón XMP
+1440|ReSize BAR button at the top, or Advanced, PCI Subsystem Settings|botón ReSize BAR arriba, o Advanced, PCI Subsystem Settings
+1441|M-FLASH button|botón M-FLASH
+1442|Q-Flash button|botón Q-Flash
+1443|Memory profile (XMP / EXPO)|Perfil de la memoria (XMP / EXPO)
+1444|The biggest gain in games|Es lo que más rinde en juegos
+1445|Without the profile, memory runs at its basic speed, below the one you paid for. In games like CS2, which depend on the processor, it is usually the BIOS option that changes FPS the most.|Sin el perfil, la memoria funciona a la velocidad básica, por debajo de la que pagaste. En juegos como CS2, que dependen del procesador, suele ser la opción de la BIOS que más cambia los FPS.
+1446|if the PC freezes or does not start, go back to Auto. Some kits cannot handle the profile on every board.|si el PC se bloquea o no arranca, vuelve a Auto. Algunos kits no aguantan el perfil en toda placa.
+1447|Small gain, varies by game|Ganancia pequeña, varía según el juego
+1448|Lets the processor see all of the graphics card's memory. Helps some games and does not change others.|Deja que el procesador vea toda la memoria de la tarjeta gráfica. Ayuda en algunos juegos y no cambia otros.
+1449|the graphics card must support it (RTX 30 or RX 6000 onwards).|la tarjeta gráfica debe ser compatible (RTX 30 o RX 6000 en adelante).
+1450|Required by anti-cheats|Pedido por los anti-cheats
+1451|Only lets the PC start signed programs. FACEIT, Gamers Club and Vanguard may require it.|Solo deja que el PC inicie programas firmados. FACEIT, Gamers Club y Vanguard pueden exigirlo.
+1452|Turn on Secure Boot with the factory keys (Standard).|Activa Secure Boot con las claves de fábrica (Standard).
+1453|Windows must be in UEFI mode. Have your BitLocker key at hand if you use it.|Windows debe estar en modo UEFI. Ten la clave de BitLocker, si lo usas.
+1454|Required by anti-cheats and by Windows 11|Pedido por los anti-cheats y por Windows 11
+1455|Stores the PC's security identity. On AMD it is called fTPM; on Intel, PTT.|Guarda la identidad de seguridad del PC. En AMD se llama fTPM; en Intel, PTT.
+1456|have your BitLocker key at hand if you use it. Switching TPM may ask for the key at startup.|ten la clave de BitLocker, si lo usas. Cambiar de TPM puede pedir la clave al encender.
+1457|UEFI mode (CSM off)|Modo UEFI (CSM desactivado)
+1458|Needed for Secure Boot and Resizable BAR|Necesario para Secure Boot y Resizable BAR
+1459|CSM exists for old systems and blocks the other two options.|El CSM existe para sistemas antiguos e impide las otras dos opciones.
+1460|if the Windows drive is MBR, the PC does not start until it is converted to GPT. Ask for help if in doubt.|si el disco de Windows es MBR, el PC no arranca hasta convertirlo a GPT. Pide ayuda si tienes dudas.
+1461|Virtualization|Virtualización
+1462|Required by some anti-cheats|Pedida por algunos anti-cheats
+1463|VBS, Memory Integrity and Android emulators depend on it. It does not lower FPS by itself.|El VBS, la Integridad de Memoria y los emuladores de Android dependen de ella. No reduce los FPS por sí sola.
+1464|Turn the option on (SVM Mode on AMD, VT-x on Intel).|Activa la opción (SVM Mode en AMD, VT-x en Intel).
+1465|no special care.|ningún cuidado especial.
+1466|Higher clock or less heat|Más frecuencia o menos calor
+1467|Lets Ryzen use more of its limit. Curve Optimizer lowers the voltage and may reduce temperature.|Deja que el Ryzen use más de su límite. Curve Optimizer reduce el voltaje y puede bajar la temperatura.
+1468|Turn on PBO. In Curve Optimizer, start with -10 on all cores and test for a few days.|Activa el PBO. En Curve Optimizer, empieza con -10 en todos los núcleos y prueba unos días.
+1469|too high a value causes freezes and blue screens. AMD treats PBO as overclocking, and that may affect the warranty. Some Ryzen X3D chips limit these options.|un valor demasiado alto causa bloqueos y pantalla azul. AMD trata el PBO como overclock, y eso puede afectar la garantía. Algunos Ryzen X3D limitan estas opciones.
+1470|The PC starts faster|El PC arranca más rápido
+1471|Keeps the memory test result instead of redoing it every time. Common on AM5 boards; on AM4 it often does not even show up.|Guarda el resultado de la prueba de memoria en vez de repetirla siempre. Común en placas AM5; en AM4 suele ni aparecer.
+1472|Turn the option on, if it exists.|Activa la opción, si existe.
+1473|if a blue screen shows up later, turn it off.|si después aparece una pantalla azul, desactívala.
+1474|Skips tests at startup. Changes nothing in games.|Salta pruebas al encender. No cambia nada en los juegos.
+1475|Off is safer if you often enter the BIOS.|Desactivado es más seguro si sueles entrar en la BIOS.
+1476|when on, it may be hard to enter the BIOS with the keyboard.|activado, puede ser difícil entrar en la BIOS con el teclado.
+1477|Cuts power when the PC is off|Corta la energía con el PC apagado
+1478|Turns off lights and USB ports when the PC is off. Does not change performance.|Apaga luces y puertos USB con el PC apagado. No cambia el rendimiento.
+1479|Turn it on if you want the lights to go off at shutdown.|Actívalo si quieres que las luces se apaguen al apagar.
+1480|charging your phone with the PC off and waking it over the network stop working.|cargar el móvil con el PC apagado y encenderlo por la red dejan de funcionar.
+1481|BIOS update|Actualización de la BIOS
+1482|New versions fix security, memory and processor support. Compare your version with the one on the motherboard's page.|Las versiones nuevas corrigen seguridad, memoria y compatibilidad con procesadores. Compara tu versión con la de la página de la placa.
+1483|Download the file for your exact model from the maker's website, copy it to a USB drive and use the BIOS's own tool.|Descarga el archivo de tu modelo exacto en el sitio del fabricante, cópialo a una memoria USB y usa la herramienta de la propia BIOS.
+1484|a power cut in the middle can ruin the board. Do not update without a reason and never use a file from another model. Settings go back to default.|un corte de luz a la mitad puede inutilizar la placa. No actualices sin motivo y nunca uses un archivo de otro modelo. La configuración vuelve a los valores normales.
+1485|Windows 10. FACEIT only accepts version 22H2 enrolled in extended updates (ESU), and the program cannot see that.|Windows 10. FACEIT solo acepta la versión 22H2 inscrita en las actualizaciones extendidas (ESU), y eso el programa no puede verlo.
+1486|Update to Windows 11, if your PC accepts it.|Actualiza a Windows 11, si tu PC lo acepta.
+1487|BIOS in UEFI mode|BIOS en modo UEFI
+1488|Without UEFI, Secure Boot does not turn on.|Sin UEFI, Secure Boot no se activa.
+1489|If the drive is MBR, it must become GPT first, or Windows will not start. Ask for help if in doubt.|Si el disco es MBR, debe pasar a GPT antes, o Windows no arranca. Pide ayuda si tienes dudas.
+1490|The PC's security identity. On AMD it is called fTPM; on Intel, PTT.|Identidad de seguridad del PC. En AMD se llama fTPM; en Intel, PTT.
+1491|Turn on TPM in the BIOS.|Activa el TPM en la BIOS.
+1492|Only lets the PC start signed programs.|Solo deja que el PC inicie programas firmados.
+1493|Turn on Secure Boot in the BIOS and use the factory keys.|Activa Secure Boot en la BIOS y usa las claves de fábrica.
+1494|Processor virtualization|Virtualización del procesador
+1495|SVM on AMD, VT-x on Intel. VBS depends on it.|SVM en AMD, VT-x en Intel. El VBS depende de ella.
+1496|Turn on virtualization in the BIOS.|Activa la virtualización en la BIOS.
+1497|Keeps external cards from reading the game's memory.|Impide que tarjetas externas lean la memoria del juego.
+1498|Turn on IOMMU (AMD) or VT-d (Intel) in the BIOS.|Activa IOMMU (AMD) o VT-d (Intel) en la BIOS.
+1499|VBS / Memory Integrity|VBS / Integridad de Memoria
+1500|Isolates part of Windows against cheats and viruses.|Aísla una parte de Windows contra trampas y virus.
+1501|Windows: Windows Security, Device security, Core isolation, Memory integrity.|Windows: Seguridad de Windows, Seguridad del dispositivo, Aislamiento del núcleo, Integridad de memoria.
+1502|Games and apps|Juegos y apps
+1503|Graphics card shader cache|Caché de shaders de la tarjeta gráfica
+1504|Clean only if you see visual errors or right after changing drivers. Games rebuild the cache and may stutter in the first matches.|Límpiala solo si hay errores visuales o justo después de cambiar de controlador. Los juegos recrean la caché y pueden ir a tirones en las primeras partidas.
+1505|Blue screen and crash dumps|Volcados de pantalla azul y fallos
+1506|Deletes the clues about what caused a blue screen. If the PC has been crashing, do not clean this yet.|Borra las pistas de lo que causó una pantalla azul. Si el PC se está bloqueando, no lo limpies todavía.
+1507|Old Windows logs|Registros antiguos de Windows
+1508|Programs already uninstalled|Programas ya desinstalados
+1509|Items left over in the Windows program list.|Elementos que quedaron en la lista de programas de Windows.
+1510|Shortcuts of missing programs|Accesos de programas ausentes
+1511|Addresses of programs that are no longer on the disk.|Direcciones de programas que ya no están en el disco.
+1512|Usage count of files that no longer exist.|Conteo de uso de archivos que ya no existen.
+1513|Names of old programs|Nombres de programas antiguos
+1514|Name and maker of programs you already deleted.|Nombre y fabricante de programas que ya borraste.
+1515|Compatibility of missing programs|Compatibilidad de programas ausentes
+1516|Windows notes about programs that are gone.|Anotaciones de Windows sobre programas que ya no están.
+1517|Communication|Comunicación
+1518|Multimedia|Multimedia
+1519|Peripherals|Periféricos
+1520|Privacy and Security|Privacidad y Seguridad
+1521|Windows protects this setting and does not let programs change it. Nothing changed in it.|Windows protege esa configuración y no deja que los programas la cambien. Nada cambió en ella.
+1522|Could not confirm that the original value came back.|No pude confirmar si volvió el valor original.
+1523|Windows did not accept the original value.|Windows no aceptó el valor original.
+1524|"{0}" touches the same setting. Undo that tweak in Restore first.|"{0}" toca la misma configuración. Deshaz ese ajuste en Restaurar antes.
+1525|Part of the tweak was applied; use the Restore tab.|Parte del ajuste quedó aplicada; usa la pestaña Restaurar.
+1526|Risky tweak: turn it on by itself, in its own tab.|Ajuste de riesgo: actívalo solo, en su pestaña.
+1627|São Paulo|São Paulo
+1628|Virginia|Virginia
+1629|Warsaw|Varsovia

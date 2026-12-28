@@ -1,0 +1,207 @@
+Dashboard|Dashboard
+Program color|App color
+Customize the program|Customize the app
+Everything ready for your game: launch options, crosshair and configs|Everything you need for CS2: launch options, crosshairs and configs
+The name after +exec is what you type in "Cfg name" (the main config field follows it). Steam → Library → CS2 → Properties → General → Launch options|The name after +exec is what you type in "Config name" (the main config field follows it). Steam → Library → CS2 → Properties → General → Launch options
+Type your cfg name, adjust sensitivity and keys, and install straight into the game folder.|Name your config, set your sensitivity and keys, and install it straight into the game folder.
+Molotov / Incendiary|Molotov / Incendiary
+Tools for tests|Tools for tests
+{0} of {1} items are OK|{0} of {1} items OK
+{0} of {1} items right|{0} of {1} items OK
+Right|OK
+ALREADY RIGHT|ALREADY OK
+Missing|Missing
+TIME ON|UPTIME
+View and turn on|Review and turn on
+Hey,|Hey,
+Utilities|Utilities
+Tools|Utilities
+Turn on with the game|Turn on when a game opens
+Turn on by itself when a game opens|Turn on automatically when a game opens
+Turn on by itself when I open a game|Turn on automatically when I open a game
+Turns on by itself with the game|Turns on automatically with the game
+Prepares the PC when the game opens and returns everything when it closes.|Gets your PC ready when a game opens and restores everything when it closes.
+Prepares the PC when the game opens and returns everything when it closes|Gets your PC ready when a game opens and restores everything when it closes
+Turns on when the game opens and returns each setting when it closes. It does not touch the game's process or files.|Turns on when the game opens and restores each setting when it closes. It never touches the game's process or files.
+Turn off and return everything|Turn off and restore everything
+Everything goes back to normal when the game closes.|Everything is restored when the game closes.
+Everything goes back to how it was when the game closes.|Everything is restored when the game closes.
+Your PC is ready. Everything goes back to how it was when the game closes.|Your PC is ready. Everything is restored when the game closes.
+While you play, it sets power to the maximum and keeps browsers and stores behind the game. When you close it, everything goes back to how it was.|While you play, it sets power to maximum and gives browsers and launchers lower priority. When you close the game, everything is restored.
+The program sets power to the maximum, puts browsers and stores behind the game and opens it. When it closes, everything goes back to how it was.|The app sets power to maximum, gives browsers and launchers lower priority and opens the game. When you close it, everything is restored.
+Full power and background programs behind the game. When you close it, everything goes back.|Maximum power and lower priority for background apps. When you close the game, everything is restored.
+Full power and background programs behind the game, only while you play.|Maximum power and lower priority for background apps, only while you play.
+Background programs behind the game|Lower priority for background apps
+Programs behind the game|Lower priority for other apps
+Full power|Maximum power
+All back when you close it|Restored when you close it
+Browsers, stores and OneDrive stay behind the game. Nothing is closed; Discord and music do not change.|Browsers, launchers and OneDrive get lower priority than the game. Nothing is closed, and Discord and music are not affected.
+Your PC focused on the game, only while you play|Your PC focused on the game, only while you play
+Play with a focused PC|Get your PC ready to play
+Just open|Just open it
+The program prepares the PC and opens VALORANT.|The app gets your PC ready and opens VALORANT.
+Prepare and play|Boost and play
+PC ready. Opening the game...|PC ready. Opening the game...
+Inside the game|In-game settings
+What affects frames and delay the most. You change it in the game's own menu.|What affects FPS and input lag the most. You change these in the game's own menu.
+It holds frames back and adds mouse delay.|It caps your FPS and adds mouse input lag.
+Cuts the queue between processor and graphics card. Better than the driver's low latency mode.|Shortens the queue between the CPU and the GPU. Better than the driver's low latency mode.
+Cuts the queue between processor and graphics card.|Shortens the queue between the CPU and the GPU.
+Borderless window can add delay on some PCs.|Borderless mode can add input lag on some PCs.
+It raises frames the most in Fortnite. The game looks simpler.|It is the biggest FPS gain in Fortnite. The game looks simpler.
+They weigh the most when many people are building nearby.|They are the heaviest settings when many players are building nearby.
+Frame limit: your monitor's rate or a bit above|FPS cap: your monitor's refresh rate or slightly above
+With no limit, the card runs flat out and the match is less steady.|With no cap, the GPU runs flat out and FPS is less stable.
+Uses more processor cores. Usually the biggest gain on PCs with 4 or more cores.|Uses more CPU cores. Usually the biggest gain on PCs with 4 or more cores.
+The game is already light; on low the picture is cleaner too.|The game is already light, and low settings also make the image cleaner.
+Frame limit only in menus and in the background|FPS cap only in menus and in the background
+The card rests outside the match and loses nothing in it.|The GPU rests outside matches, and you lose nothing while playing.
+Texture budget to match the card's memory|Texture budget to match your GPU's memory
+Going over what the card has causes stutter.|Going over what the GPU has causes stutter.
+It weighs the most in the middle of fights.|These are the heaviest settings in the middle of a fight.
+They weigh the most in team fights.|They are the heaviest settings in team fights.
+Frame limit at 144 or 240|FPS cap at 144 or 240
+With no limit, the game uses more and can be less stable.|With no cap, the game uses more resources and can be less stable.
+The biggest gain in team fights, mostly on older PCs.|The biggest gain in team fights, especially on older PCs.
+Frame limit off or well above the monitor|FPS cap off or well above your refresh rate
+The more frames, the lower the controller delay.|Higher FPS means less controller input lag.
+More frames and fewer places to hide.|More FPS and fewer places for enemies to hide.
+They weigh little and help you see far away.|They cost little and help you see farther.
+On automatic, sharpness changes in the middle of a fight.|On automatic, sharpness changes mid-fight.
+It is the heaviest item and barely shows during play.|It is the heaviest setting and you barely notice it while playing.
+Keeps the picture from blurring in fast plays.|Keeps the image from blurring during fast plays.
+On automatic it changes by itself during the game.|On automatic, it changes on its own mid-game.
+Maximum frame rate equal to the monitor's|Maximum frame rate equal to your refresh rate
+It weighs the most on the processor.|It is the heaviest setting for the CPU.
+Max frames a bit above the monitor|Max FPS slightly above your refresh rate
+With no limit, the card heats up for nothing.|With no cap, the GPU heats up for nothing.
+Shadows weigh a lot and barely help. Textures only weigh if the card's memory fills up.|Shadows are heavy and barely help. Textures only cost FPS if the GPU's memory fills up.
+Click a game to open it, tune it and see what makes it better|Click a game to open it, tune it and see what makes it run better
+The processor does not lower its clock mid-match.|The CPU keeps its clock speed up during the match.
+The processor does not lower its clock during the match.|The CPU keeps its clock speed up during the match.
+Recognize in Game Mode|Include in Game Mode
+Stable ping and no loss. If the game stutters, it is not the internet: check frames and temperature.|Stable ping and no packet loss. If the game stutters, it is not your internet: check your FPS and temperatures.
+The jitter already starts between the PC and the router, before reaching the internet.|The jitter starts between your PC and the router, before it even reaches the internet.
+The jitter already starts between the PC and the router.|The jitter starts between your PC and the router.
+Use a network cable to play. It helps the most.|Play on a wired connection. It helps more than anything else.
+No cable: 5 GHz network, router nearby and no wall in between.|No cable? Use the 5 GHz network, with the router nearby and no walls in between.
+The problem is inside your home|The problem is in your home network
+Change the network cable and the router port.|Try another network cable and another router port.
+Test again with nobody else using the internet. If it improves, your bandwidth is full.|Test again while nobody else is using the internet. If it improves, your bandwidth is maxed out.
+If it continues, send this result to your provider's support.|If it keeps happening, send this result to your provider's support.
+Test at another time: if it only gets worse at night, the provider's network is crowded.|Test at another time of day: if it only gets worse at night, your provider's network is congested.
+The problem is on the way to the game|The problem is on the route to the game
+Your internet is good, but the route to the game servers is unstable.|Your internet is fine, but the route to the game servers is unstable.
+Leave the internet as you use it when playing. You can keep using the PC.|Keep your internet the way it is when you play. You can go on using the PC.
+Result by section|Result by hop
+Section|Hop
+The internet works, but no server answered the ping. That makes it impossible to measure jitter.|Your internet works, but no server answered the ping, so jitter cannot be measured.
+If you already restarted and it did not come back, contact your provider.|If you already restarted them and it is still down, contact your provider.
+Your colors. Right-click to delete.|Your colors. Right-click one to delete it.
+Pick a ready one, drag on the circle or type the color code.|Pick a preset, drag on the wheel or type a color code.
+See what your PC can still deliver.|See what your PC can still gain.
+What Windows can report is in order.|Everything Windows can report looks good.
+Something required is off|Something required is turned off
+As it is, the anti-cheat may not let you play.|The way it is now, the anti-cheat may not let you play.
+As it is, VALORANT may not open.|The way it is now, VALORANT may not open.
+Restart straight into the BIOS|Restart into the BIOS
+Restart straight into the BIOS with the button on this screen, or press Del or F2 while starting.|Restart into the BIOS with the button on this screen, or press Del or F2 during startup.
+This PC does not support restarting straight into the BIOS. Restart and press Del or F2.|This PC cannot restart directly into the BIOS. Restart it and press Del or F2.
+If you use BitLocker, have the recovery key at hand before changing TPM or Secure Boot.|If you use BitLocker, keep your recovery key at hand before changing TPM or Secure Boot.
+You see the list of what is installed and tick only what you want to remove. Nothing goes without your OK.|You see everything that is installed and tick only what you want to remove. Nothing is removed without your OK.
+Nothing goes without your OK. To go back, reinstall from the Microsoft Store.|Nothing is removed without your OK. To get an app back, reinstall it from the Microsoft Store.
+Brings together the tweaks recommended for games. You see the list first, with what each one changes, and drop what you do not want.|All the tweaks recommended for gaming in one place. You see the list first, with what each one changes, and can skip anything you do not want.
+Makes the part notify the processor by message instead of sharing a line with others. Current drivers already use it.|Lets the device signal the CPU with messages instead of sharing an interrupt line. Current drivers already do this.
+May reduce delay when the part shares its line with others. If it came on already, leave it as it is.|May reduce latency when the device shares an interrupt line. If it was already on, leave it as it is.
+Asks for the smallest resolution your PC accepts, while the program is open or in the tray.|Requests the lowest resolution your PC supports, while the app is open or in the tray.
+Windows decides, as on a PC with no tweaks.|Windows decides, just like on a PC with no tweaks.
+Search for the option by name. Almost every BIOS has a search.|Search for the option by name. Almost every BIOS has a search feature.
+The program reads and explains. You are the one who changes the BIOS|The app only reads and explains. You make the changes in the BIOS
+What is in the BIOS comes with steps. What belongs to Windows, you turn on here|BIOS options come with step-by-step instructions. Windows options can be turned on right here
+See if the PC meets what the anti-cheat asks for and what your motherboard can still deliver|See if your PC meets the anti-cheat requirements and what else your motherboard can do
+The check reads memory, graphics card, processor and security, and picks what is worth changing in your motherboard's BIOS. The program writes nothing to it.|The check reads your memory, graphics card, processor and security, and picks what is worth changing in your BIOS. The app never writes to it.
+Shows item by item what each one asks for, what is missing and where to turn it on. It also has the VAN errors.|Shows what each one requires, what is missing and where to turn it on. VAN errors are explained too.
+What each one asks for and where to turn it on|What each one requires and where to turn it on
+What each anti-cheat asks for and where to turn it on|What each anti-cheat requires and where to turn it on
+Your PC meets everything Vanguard may ask for.|Your PC meets every Vanguard requirement.
+The basics are right. Vanguard may ask some accounts for the rest, with the message VAN: RESTRICTION.|The basics are covered. Vanguard may require the rest from some accounts, with a VAN: RESTRICTION message.
+Passes everything|All requirements met
+Windows did not report one of the items. See below which one.|Windows did not report one of the items. See which one below.
+VANGUARD MAY ASK FOR|VANGUARD MAY REQUIRE
+REQUIRED FROM EVERYONE ON WINDOWS 11|REQUIRED FOR EVERYONE ON WINDOWS 11
+On Windows 10, TPM 2.0 and Secure Boot are required from Ascendant and above, since December 11, 2026.|On Windows 10, TPM 2.0 and Secure Boot have been required for Ascendant and above since December 11, 2026.
+From what can be read, your PC qualifies. Open the Vanguard icon near the clock and look for Vanguard Pre-Check.|From what the app can read, your PC qualifies. Open the Vanguard icon near the clock and look for Vanguard Pre-Check.
+It can stop opening with Windows, but it needs Windows 11 25H2 and every item above right.|Vanguard can stop starting with Windows, but that requires Windows 11 25H2 and every item above to be OK.
+Vanguard only while playing|Vanguard only while you play
+Crosshairs, sensitivity and what Vanguard asks for|Crosshairs, sensitivity and Vanguard requirements
+Checking what the anti-cheat asks for...|Checking the anti-cheat requirements...
+Vanguard may ask for Windows 11 24H2 (build 26100) or newer.|Vanguard may require Windows 11 24H2 (build 26100) or newer.
+On Windows 10, it may ask for build 19045 or newer.|On Windows 10, it may require build 19045 or newer.
+View at Riot|View on Riot
+This code is not on the list. Look for it in Riot support.|This code is not on the list. Look it up on Riot Support.
+The message itself says what is missing. It is not a ban: turn on what it asks for and restart.|The message itself says what is missing. It is not a ban: turn on what it asks for, then restart.
+Restart the PC. If it continues, reinstall Vanguard.|Restart the PC. If it keeps happening, reinstall Vanguard.
+Restart. If it continues, close overlay, macro and RGB control programs and test again.|Restart. If it keeps happening, close overlay, macro and RGB software and try again.
+Uninstall Riot Vanguard in Windows Apps, restart and open the game to install it again.|Uninstall Riot Vanguard in Windows Settings, Apps, then restart and open the game to install it again.
+Set up the TPM again in the BIOS. If you use BitLocker, have the key at hand first.|Set up the TPM again in the BIOS. If you use BitLocker, have your recovery key at hand first.
+Restart the PC and check that the Windows date and time are right.|Restart the PC and make sure the Windows date and time are correct.
+Vanguard could not check the PC|Vanguard could not verify the PC
+The antivirus is getting in the way|Your antivirus is interfering
+Another program is getting in the way|Another program is interfering
+Update the antivirus and allow Vanguard in it.|Update your antivirus and add Vanguard to its allowed list.
+Set the Windows security settings back to normal and restart.|Restore the default Windows security settings and restart.
+With the same DPI, your hand moves the same distance to turn equally in both games.|With the same DPI, the same hand movement turns you the same amount in both games.
+It starts with the sensitivity in your CS2 config. Change either side.|It starts with the sensitivity from your CS2 config. Edit either side.
+VALORANT is an estimate. Riot does not answer this test, so the program measures Amazon in São Paulo, the company that hosts most of its servers.|VALORANT is an estimate. Riot servers do not answer this test, so the app measures Amazon in São Paulo, the company that hosts most of them.
+All at the same scale, as they look on a 1080p screen. Codes in the new CS2 format, from procrosshairs.com, December 23, 2026.|All shown at the same scale, as they look on a 1080p screen. Codes in the new CS2 format, from procrosshairs.com, December 23, 2026.
+All at the same scale, as they look on a 1080p screen. Source: vcrdb.net, team players only. Part of the list is from 2022, and some may have changed their crosshair since.|All shown at the same scale, as they look on a 1080p screen. Source: vcrdb.net, pro team players only. Part of the list is from 2022, so some players may have changed crosshairs since then.
+Real size|Actual size
+Search player...|Search players...
+Search game...|Search games...
+Search program...|Search programs...
+Search tweak...|Search tweaks...
+Needs attention. See what to change.|Needs attention. See what to improve.
+Good, but it can improve.|Good, with room to improve.
+The program tells you when there is a new driver. Nothing is installed by itself.|The app tells you when there is a new driver. Nothing is installed automatically.
+Tidies Windows up, but does not raise FPS. A copy is saved first and can be brought back in the Restore tab.|Tidies up Windows, but does not raise FPS. A copy is saved first and can be restored in the Restore tab.
+The graphics card handles its own work queue instead of the processor.|The GPU manages its own work queue instead of the CPU.
+Gives short processor slices, with an edge for the window in use.|Uses short CPU time slices and favors the window in use.
+Lowers from 100 to 50 the mouse movements Windows keeps in the queue.|Lowers the mouse input queue in Windows from 100 to 50 entries.
+Turn Off NTFS Last Access Record|Turn Off NTFS Last Access Timestamps
+The base for everyday use: less data collection and fewer things running for nothing.|The basics for everyday use: less data collection and fewer needless background tasks.
+The one-click button's bundle: the base plus what affects games.|What the one-click button applies: the basics plus what affects games.
+The base plus blocking history, Bing and background apps.|The basics plus blocking history, Bing and background apps.
+Only what may change FPS or delay in CS2 and other competitive games.|Only what may affect FPS or input lag in CS2 and other competitive games.
+The card does not lower its clock in game, the monitor uses its highest refresh rate and nothing limits frames. A larger cache avoids stutter.|The GPU keeps its clock speed up in games, the monitor runs at its highest refresh rate and nothing caps your FPS. A larger cache prevents stutter.
+The card uses more power when idle and distant textures are slightly less sharp. With no frame limit, it works harder and runs hotter. Changes the global profile, for all games.|The GPU uses more power when idle, and distant textures are slightly less sharp. With no FPS cap, it works harder and runs hotter. This changes the global profile, for all games.
+Global driver profile: power and textures at maximum performance, highest refresh rate, no frame limit and low latency off.|Global driver profile: power and textures at maximum performance, highest refresh rate, no FPS cap and low latency mode off.
+Some old PCs get steadier frames. On current PCs it usually does not help.|Some older PCs get more stable FPS. On current PCs it usually does not help.
+Changes how Windows starts. May make frames worse and use more power. With BitLocker, Windows may ask for the recovery key at startup: keep it at hand.|Changes how Windows starts. It may hurt FPS stability and use more power. With BitLocker, Windows may ask for the recovery key at startup, so keep it at hand.
+Known as a delay reducer, but no measurement proves it.|Said to reduce input lag, but no measurement proves it.
+On regular Windows the gain is almost nothing, because the default already does something similar.|On regular Windows the gain is almost nothing, because the default already does something similar.
+May end flicker and stutter in borderless games.|May fix flicker and stutter in borderless games.
+Avoids delay when the card wakes up. Small gain.|Avoids latency when the GPU wakes up. Small gain.
+Smaller Start menu, with the "All apps" button.|Smaller Start menu, with the "All apps" button.
+Last resort for a broken internet connection. Needs a restart.|A last resort for a broken internet connection. Requires a restart.
+Streaming music. May fail if the program runs as administrator.|Music streaming. May fail if this app runs as administrator.
+GO BACK|UNDO
+Go back whenever you want|Go back any time you want
+Everything the program did in the last 30 days, with the way back|Everything the app did in the last 30 days, and how to undo it
+The program only reads the BIOS, so there is nothing of its own to undo there.|The app only reads the BIOS, so there is nothing to undo there.
+Turn back on|Turn back on
+Read and untick what you do not want. The ones marked|Review the list and untick what you do not want. The ones marked
+Risky tweaks, such as turning off the antivirus, never come in here. They can only be turned on by themselves, in their own tab.|Risky tweaks, such as turning off the antivirus, are never included here. They can only be turned on one at a time, in their own tab.
+Choose what opens together with Windows|Choose what starts with Windows
+Your PC starts faster with fewer things opening|Your PC starts faster with fewer programs opening
+{0} open with Windows|{0} start with Windows
+1 opens with Windows|1 starts with Windows
+It will open with Windows|It will start with Windows
+It no longer opens with Windows|It no longer starts with Windows
+The anti-cheat needs to open with Windows. If it is off, the game may ask you to restart the PC before playing.|The anti-cheat needs to start with Windows. If it is off, the game may ask you to restart the PC before playing.
+Changes right away, on every screen.|Changes instantly, on every screen.
+Motion when switching tabs, in the menu and on the cards. Does not depend on Windows animations.|Motion in tabs, the menu and cards. Does not depend on Windows animations.
+Takes effect next time you open it.|Takes effect the next time you open the app.
+What the program calls you on the home screen.|What the app calls you on the home screen.
+Make the program your own|Make the app your own
+As few|As few
+Clear program cache|Clear app cache

@@ -1,0 +1,544 @@
+724|1 tweak went back to normal|1 ajuste volvió a la normalidad
+725|{0} tweaks went back to normal|{0} ajustes volvieron a la normalidad
+726|Windows was updated, and that often undoes tweaks.|Windows se actualizó y eso suele deshacer ajustes.
+727|An update, another program or you changed them back.|Una actualización, otro programa o tú los cambiaste de vuelta.
+728|Turn all back on|Reactivar todos
+729|See which|Ver cuáles
+730|Not all were turned back on|No todos se reactivaron
+731|The rest is already back on.|El resto ya está activado otra vez.
+732|Everything is back on|Todo activado otra vez
+733|Tweaks that went back to normal|Ajustes que volvieron a la normalidad
+734|You turned these tweaks on in the program, but they are off in Windows today.|Activaste estos ajustes en el programa, pero hoy están desactivados en Windows.
+735|OK, I will not warn about them again|Listo, no avisaré más sobre ellos
+736|It holds frames back and adds mouse delay.|Retiene los fotogramas y suma retraso al ratón.
+737|NVIDIA Reflex set to "On + Boost"|NVIDIA Reflex en "Activado + Boost"
+738|Cuts the queue between processor and graphics card. Better than the driver's low latency mode.|Reduce la cola entre el procesador y la tarjeta gráfica. Es mejor que el modo de baja latencia del controlador.
+739|Full screen, at the monitor's resolution|Pantalla completa, en la resolución del monitor
+740|Borderless window can add delay on some PCs.|La ventana sin bordes puede sumar retraso en algunos PCs.
+741|Rendering mode: Performance|Modo de renderizado: Rendimiento
+742|It raises frames the most in Fortnite. The game looks simpler.|Es lo que más aumenta los fotogramas en Fortnite. El juego se ve más simple.
+743|Shadows and global illumination off|Sombras e iluminación global desactivadas
+744|They weigh the most when many people are building nearby.|Son lo que más pesa cuando mucha gente construye cerca.
+745|Frame limit: your monitor's rate or a bit above|Límite de fotogramas: la tasa de tu monitor o un poco más
+746|With no limit, the card runs flat out and the match is less steady.|Sin límite, la tarjeta trabaja al máximo y la partida oscila más.
+747|Multithreaded rendering on|Renderizado multihilo activado
+748|Uses more processor cores. Usually the biggest gain on PCs with 4 or more cores.|Usa más núcleos del procesador. Suele ser la mayor ganancia en PCs con 4 núcleos o más.
+749|Materials, textures and detail on low|Materiales, texturas y detalles en bajo
+750|The game is already light; on low the picture is cleaner too.|El juego ya es ligero; en bajo la imagen también queda más limpia.
+751|Frame limit only in menus and in the background|Límite de fotogramas solo en menús y en segundo plano
+752|The card rests outside the match and loses nothing in it.|La tarjeta descansa fuera de la partida sin perder nada en ella.
+753|Texture budget to match the card's memory|Presupuesto de texturas según la memoria de la tarjeta
+754|Going over what the card has causes stutter.|Pasar de lo que tiene la tarjeta causa tirones.
+755|Shadows, effects and ragdolls on low|Sombras, efectos y ragdolls en bajo
+756|It weighs the most in the middle of fights.|Es lo que más pesa en medio de las peleas.
+757|Frame limit at 144 or 240|Límite de fotogramas en 144 o 240
+758|With no limit, the game uses more and can be less stable.|Sin límite, el juego gasta más y puede ser menos estable.
+759|The biggest gain in team fights, mostly on older PCs.|La mayor ganancia en peleas de equipo, sobre todo en PCs antiguos.
+760|Frame limit off or well above the monitor|Límite de fotogramas desactivado o muy por encima del monitor
+761|The more frames, the lower the controller delay.|Cuantos más fotogramas, menor el retraso del mando.
+762|Motion blur and weather effects off|Desenfoque de movimiento y clima desactivados
+763|The ball is easier to follow.|La pelota se sigue mejor.
+764|Render scale at 100%|Escala de renderizado en 100%
+765|Below that, distant enemies look blurry.|Por debajo, los enemigos lejanos se ven borrosos.
+766|Shadows and reflections on low or medium|Sombras y reflejos en bajo o medio
+767|Shadows set too low hide the enemies' shadows.|Las sombras muy bajas ocultan la sombra de los enemigos.
+768|Render scale at 100|Escala de renderizado en 100
+769|Changing it blurs distant players.|Cambiarla vuelve borrosos a los jugadores lejanos.
+770|Shadows, effects and foliage on very low|Sombras, efectos y vegetación en muy bajo
+771|More frames and fewer places to hide.|Más fotogramas y menos lugares para esconderse.
+772|Textures and anti-aliasing on medium or high|Texturas y anti-aliasing en medio o alto
+773|They weigh little and help you see far away.|Pesan poco y ayudan a ver de lejos.
+774|Render scale fixed at 100%|Escala de renderizado fija en 100%
+775|On automatic, sharpness changes in the middle of a fight.|En automático, la nitidez cambia en medio de la pelea.
+776|They weigh the most in team fights.|Son lo que más pesa en las peleas de equipo.
+777|Strand-based hair off|Cabello por mechones desactivado
+778|It is the heaviest item and barely shows during play.|Es lo más pesado y casi no se nota durante el juego.
+779|Dynamic resolution scaling off|Escala dinámica de resolución desactivada
+780|Keeps the picture from blurring in fast plays.|Evita que la imagen se vea borrosa en jugadas rápidas.
+781|Graphics quality on manual|Calidad gráfica en manual
+782|On automatic it changes by itself during the game.|En automático cambia sola en medio del juego.
+783|Maximum frame rate equal to the monitor's|Tasa máxima de fotogramas igual a la del monitor
+784|It is in Roblox's own settings. The default is 60.|Está en la configuración del propio Roblox. El valor normal es 60.
+785|Render distance between 8 and 12|Distancia de renderizado entre 8 y 12
+786|It weighs the most on the processor.|Es lo que más pesa en el procesador.
+787|Max frames a bit above the monitor|Máximo de fotogramas un poco por encima del monitor
+788|With no limit, the card heats up for nothing.|Sin límite, la tarjeta se calienta para nada.
+789|Shadows first, textures last|Primero las sombras, por último las texturas
+790|Shadows weigh a lot and barely help. Textures only weigh if the card's memory fills up.|Las sombras pesan mucho y casi no ayudan. Las texturas solo pesan si se llena la memoria de la tarjeta.
+791|Cuts the queue between processor and graphics card.|Reduce la cola entre el procesador y la tarjeta gráfica.
+792|Click a game to open it, tune it and see what makes it better|Haz clic en un juego para abrirlo, ajustarlo y ver qué lo mejora
+793|Search again|Buscar de nuevo
+794|Full power and background programs behind the game, only while you play.|Energía al máximo y programas de fondo detrás del juego, solo mientras juegas.
+795|Turn on by itself when a game opens|Activar solo cuando se abra un juego
+796|{0} played|{0} de juego
+797|It is on a hard drive|Está en un HDD
+798|Loads slowly and may stutter when you change areas. An SSD is much better.|Carga despacio y puede dar tirones al cambiar de zona. En un SSD mejora mucho.
+799|It is on an SSD|Está en un SSD
+800|Good for fast loading without stutter.|Bueno para cargar rápido y sin tirones.
+801|Low space on drive {0}: {1} free|Poco espacio en el disco {0}: {1} libres
+802|With less than 10% free, game updates fail and the SSD gets slower.|Con menos del 10% libre, las actualizaciones del juego fallan y el SSD va más lento.
+803|Plenty of room for game updates.|Espacio de sobra para las actualizaciones del juego.
+804|Power plan set to performance|Plan de energía en rendimiento
+805|The processor does not lower its clock mid-match.|El procesador no baja la frecuencia en medio de la partida.
+806|Regular power plan|Plan de energía normal
+807|Game Mode switches it only while you play.|El Modo Juego lo cambia solo mientras juegas.
+808|What you can do for this game|Lo que se puede hacer por este juego
+809|Play with a focused PC|Juega con el PC enfocado
+810|Your PC is ready. Everything goes back to how it was when the game closes.|El PC ya está listo. Todo vuelve a como estaba cuando el juego se cierre.
+811|The program sets power to the maximum, puts browsers and stores behind the game and opens it. When it closes, everything goes back to how it was.|El programa pone la energía al máximo, deja navegadores y tiendas detrás del juego y lo abre. Al cerrarlo, todo vuelve a como estaba.
+812|{0}Open game|{0}Abrir juego
+813|Just open|Solo abrir
+814|{0}Open folder|{0}Abrir carpeta
+815|Only for this game|Solo para este juego
+816|Recognize in Game Mode|Reconocer en el Modo Juego
+817|Choose the game's .exe first.|Elige primero el .exe del juego.
+818|Automatic Game Mode turns on when this game opens.|El Modo Juego automático se activa cuando se abre este juego.
+819|Looking for the executable...|Buscando el ejecutable...
+820|Inside the game|Dentro del juego
+821|The CS2 tab has the autoexec, the crosshair and the launch options.|La pestaña CS2 tiene el autoexec, la mira y las opciones de lanzamiento.
+822|Open the CS2 tab|Abrir la pestaña CS2
+823|What affects frames and delay the most. You change it in the game's own menu.|Lo que más afecta los fotogramas y el retraso. Lo cambias en el menú del propio juego.
+824|Safe to turn off|Se puede desactivar
+825|Protection|Protección
+826|This program|Este programa
+827|It is part of your PC's protection. If it is off, you may miss virus warnings.|Forma parte de la protección del PC. Desactivado, puedes quedarte sin avisos de virus.
+828|The anti-cheat needs to open with Windows. If it is off, the game may ask you to restart the PC before playing.|El anti-cheat necesita abrirse con Windows. Desactivado, el juego puede pedirte reiniciar el PC antes de jugar.
+829|It handles sound, the microphone or the touchpad. If it is off, some of that may stop working.|Se encarga del sonido, el micrófono o el touchpad. Desactivado, parte de eso puede dejar de funcionar.
+830|Your files stop syncing until you open the program.|Tus archivos dejan de sincronizarse hasta que abras el programa.
+831|Microsoft Store app|App de Microsoft Store
+832|File no longer exists|El archivo ya no existe
+833|Choose what opens together with Windows|Elige qué se abre junto con Windows
+834|STARTUP PROGRAMS|PROGRAMAS DE INICIO
+835|Your PC starts faster with fewer things opening|El PC arranca más rápido con menos cosas abriéndose
+836|Turning something off here does not uninstall it: the program just stops opening by itself. It is the same switch as in Task Manager.|Desactivar aquí no desinstala nada: el programa solo deja de abrirse solo. Es el mismo interruptor del Administrador de tareas.
+837|1 opens with Windows|1 se abre con Windows
+838|{0} open with Windows|{0} se abren con Windows
+839|1 can be turned off|1 se puede desactivar
+840|Turn off the ones you do not need|Desactivar los que no hacen falta
+841|{0}Refresh|{0}Actualizar
+842|Reading startup programs...|Leyendo los programas de inicio...
+843|All programs|Todos los programas
+844|Turn off {0}?|¿Desactivar {0}?
+845|It will open with Windows|Se abrirá con Windows
+846|It no longer opens with Windows|Ya no se abre con Windows
+847|Turn off at startup|Desactivar del inicio
+848|These programs only need to open when you use them. Untick the ones you want to keep.|Estos programas solo necesitan abrirse cuando los uses. Desmarca los que quieras mantener.
+849|Turn off selected|Desactivar los marcados
+850|Tick at least one program.|Marca al menos un programa.
+851|1 program turned off|1 programa desactivado
+852|{0} of {1} turned off|{0} de {1} desactivados
+853|Your connection is good|Tu conexión está bien
+854|Stable ping and no loss. If the game stutters, it is not the internet: check frames and temperature.|Ping estable y sin pérdida. Si el juego va a tirones, no es por internet: mira los fotogramas y la temperatura.
+855|The problem is your Wi-Fi|El problema está en tu Wi-Fi
+856|The jitter already starts between the PC and the router, before reaching the internet.|La oscilación ya empieza entre el PC y el router, antes de llegar a internet.
+857|Use a network cable to play. It helps the most.|Usa cable de red para jugar. Es lo que más ayuda.
+858|No cable: 5 GHz network, router nearby and no wall in between.|Sin cable: red de 5 GHz, router cerca y sin paredes de por medio.
+859|The problem is inside your home|El problema está dentro de tu casa
+860|The jitter already starts between the PC and the router.|La oscilación ya empieza entre el PC y el router.
+861|Change the network cable and the router port.|Cambia el cable de red y el puerto del router.
+862|Check if another device at home is downloading or uploading.|Mira si otro aparato de la casa está descargando o subiendo archivos.
+863|The problem is your provider|El problema está en tu proveedor
+864|Everything is fine up to the router. The jitter starts after it.|Hasta el router todo está bien. La oscilación empieza después.
+865|Test again with nobody else using the internet. If it improves, your bandwidth is full.|Prueba de nuevo sin nadie más usando internet. Si mejora, tu ancho de banda está lleno.
+866|If it continues, send this result to your provider's support.|Si continúa, envía este resultado al soporte de tu proveedor.
+867|Test at another time: if it only gets worse at night, the provider's network is crowded.|Prueba en otro horario: si solo empeora de noche, la red del proveedor está saturada.
+868|The problem is on the way to the game|El problema está en el camino hasta el juego
+869|Your internet is good, but the route to the game servers is unstable.|Tu internet está bien, pero la ruta hasta los servidores del juego oscila.
+870|It usually goes away by itself in a few hours.|Suele pasar solo en unas horas.
+871|If it happens every day, ask your provider to check the route to the servers.|Si pasa todos los días, pide a tu proveedor que revise la ruta hasta los servidores.
+872|Only one part was unstable|Solo una parte osciló
+873|It may have been temporary. Run the long test to be sure.|Puede haber sido pasajero. Haz la prueba larga para estar seguro.
+874|No reply from the internet|Sin respuesta de internet
+875|If the internet works in your browser, the network or a firewall is blocking ping.|Si internet funciona en el navegador, la red o un firewall está bloqueando el ping.
+876|The PC could not find the router or the internet.|El PC no encontró el router ni internet.
+877|Your router|Tu router
+878|Find out if lag comes from your home, your provider or the server|Descubre si el lag viene de tu casa, del proveedor o del servidor
+879|CONNECTION TEST|PRUEBA DE CONEXIÓN
+880|Looking for the closest servers...|Buscando los servidores más cercanos...
+881|Measuring your connection...|Midiendo tu conexión...
+882|Where does your lag come from?|¿De dónde viene tu lag?
+883|Leave the internet as you use it when playing. You can keep using the PC.|Deja internet como lo usas al jugar. Puedes seguir usando el PC.
+884|The program measures ping, jitter and packet loss to the router, the internet and the CS2 and Fortnite servers. The test does not lower your ping: it shows where the problem is.|El programa mide ping, oscilación y pérdida de paquetes hasta el router, internet y los servidores de CS2 y Fortnite. La prueba no baja el ping: muestra dónde está el problema.
+885|Stop|Parar
+886|{0}Test now|{0}Probar ahora
+887|{0}Test again|{0}Probar de nuevo
+888|Live ping|Ping en vivo
+889|Does not reply to this kind of test|No responde a este tipo de prueba
+890|Stable|Estable
+891|Result by section|Resultado por tramo
+892|Jitter|Oscilación
+893|Loss|Pérdida
+894|CS2 servers closest to you|Servidores de CS2 más cerca de ti
+895|{0}% loss|{0}% de pérdida
+896|Your colors. Right-click to delete.|Tus colores. Haz clic derecho para borrar.
+897|Pick a ready one, drag on the circle or type the color code.|Elige uno listo, arrastra en el círculo o escribe el código del color.
+898|Brightness|Brillo
+899|Open the color picker|Abrir el selector de color
+900|Color code|Código del color
+901|Save color|Guardar color
+902|Back to purple|Volver al morado
+903|All your tweaks are still on|Todos tus ajustes siguen activados
+904|PC ready. Opening the game...|PC listo. Abriendo el juego...
+905|Opening the game...|Abriendo el juego...
+906|Game Mode recognizes this game|El Modo Juego reconoce este juego
+907|Game Mode will ignore this game|El Modo Juego ignorará este juego
+908|Color saved|Color guardado
+163|Could not finish.|No se pudo completar.
+164|Home|Inicio
+165|PC Check|Análisis del PC
+166|Tweaks|Ajustes
+167|Games|Juegos
+168|Connection|Conexión
+169|Tools|Utilidades
+170|Great|Excelente
+171|Room to improve|Se puede mejorar
+172|Needs attention|Requiere atención
+173|{0} recommended tweaks waiting for you to review.|{0} ajustes recomendados esperando que los revises.
+174|The recommended ones are already on.|Los recomendados ya están activos.
+175|Last cleanup on {0}.|Última limpieza: {0}.
+176|Free up space by deleting temporary files and caches.|Libera espacio borrando temporales y cachés.
+177|out of 100|de 100
+178|See what your PC can still deliver.|Mira lo que tu PC todavía puede rendir.
+179|Check again|Analizar de nuevo
+180|Check now|Analizar ahora
+181|Game Mode on|Modo Juego activado
+182|Game Mode|Modo Juego
+183|Everything goes back to normal when the game closes.|Todo vuelve a la normalidad cuando el juego se cierre.
+184|Prepares the PC when the game opens and returns everything when it closes.|Prepara el PC cuando se abre el juego y devuelve todo cuando se cierra.
+185|Choose where to start. Nothing changes without your OK.|Elige por dónde empezar. Nada cambia sin tu confirmación.
+186|{0}View and turn on|{0}Ver y activar
+187|Clean the PC|Limpiar el PC
+188|Choose what to clean|Elegir qué limpiar
+189|Turn on with the game|Activar con el juego
+190|DISK SPACE|ESPACIO EN DISCO
+191|Reads your PC and shows what can still be improved|Lee tu PC y muestra lo que aún se puede mejorar
+192|MEMORY, GRAPHICS CARD, WINDOWS AND ERRORS|MEMORIA, TARJETA GRÁFICA, WINDOWS Y ERRORES
+193|Score {0} out of 100|Nota {0} de 100
+194|Find out what your PC needs|Descubre lo que tu PC necesita
+195|The score combines what Windows reports about your hardware (60%) and the recommended tweaks that are on (40%).|La nota combina lo que Windows informa sobre tu hardware (60%) y los ajustes recomendados activos (40%).
+196|The check only reads. Then you choose what to change, item by item.|El análisis solo lee. Después eliges qué cambiar, uno por uno.
+197|Changes nothing by itself|No cambia nada por sí solo
+198|WHAT CAN BE IMPROVED|LO QUE SE PUEDE MEJORAR
+199|{0} recommended tweaks are off|{0} ajustes recomendados desactivados
+200|View and turn on|Ver y activar
+201|What Windows can report is in order.|Lo que Windows puede informar está en orden.
+202|{0} of {1} GB|{0} de {1} GB
+203|Ready for FACEIT and Gamers Club|Listo para FACEIT y Gamers Club
+204|Everything both platforms may ask for is on.|Todo lo que las dos plataformas pueden pedir está activado.
+205|The basics are ready|Lo básico está listo
+206|What everyone needs is on. Some players also need the missing items below.|Lo que se exige a todos está activado. Algunos jugadores también necesitan lo que falta abajo.
+207|Something required is off|Falta activar algo obligatorio
+208|As it is, the anti-cheat may not let you play.|Tal como está, el anti-cheat puede no dejarte jugar.
+209|Could not confirm everything|No se pudo confirmar todo
+210|See the items marked "Not sure" below. Some only show up when the program runs as administrator.|Mira abajo los elementos marcados con "No sé". Algunos solo aparecen con el programa abierto como administrador.
+211|Maximum power|Energía al máximo
+212|The processor does not lower its clock during the match.|El procesador no baja la frecuencia durante la partida.
+213|Give the game priority|Dar prioridad al juego
+214|Browsers, stores and OneDrive stay behind the game. Nothing is closed; Discord and music do not change.|Navegadores, tiendas y OneDrive quedan detrás del juego. Nada se cierra; Discord y la música no cambian.
+215|Avoids disk reads. The Start menu may not find new files until the game closes.|Evita lecturas de disco. El menú Inicio puede no encontrar archivos nuevos hasta que cierres el juego.
+216|Pause updates|Pausar actualizaciones
+217|Windows Update waits until you close the game.|Windows Update espera a que cierres el juego.
+218|Background programs behind the game|Programas de fondo detrás del juego
+219|Updates paused|Actualizaciones pausadas
+220|Windows did not accept the power plan|Windows no aceptó el plan de energía
+221|Search not paused: administrator needed|Búsqueda no pausada: falta administrador
+222|Updates not paused: administrator needed|Actualizaciones no pausadas: falta administrador
+223|Game Mode and your library, with tweaks for each game|Modo Juego y tu biblioteca, con ajustes para cada juego
+224|Waiting for a game|Esperando un juego
+225|Game Mode off|Modo Juego desactivado
+226|GAME MODE|MODO JUEGO
+227|One setting still needs to go back|Falta devolver una configuración
+228|On, waiting for the game|Activado, esperando el juego
+229|Your PC focused on the game, only while you play|El PC enfocado en el juego, solo mientras juegas
+230|Everything goes back to how it was when the game closes.|Todo vuelve a como estaba cuando el juego se cierre.
+231|Turns on when the game opens and returns each setting when it closes. It does not touch the game's process or files.|Se activa cuando se abre el juego y devuelve cada configuración cuando se cierra. No toca el proceso ni los archivos del juego.
+232|Turn off and return everything|Desactivar y devolver todo
+233|Turn on just this time|Activar solo esta vez
+234|Turn on by itself when I open a game|Activar solo cuando abra un juego
+235|The program closes together with the window|El programa se cierra junto con la ventana
+236|That way Game Mode does not work.|Así el Modo Juego no funciona.
+237|Keep in the tray|Mantener en la bandeja
+238|Add game|Añadir juego
+239|Looking for your games...|Buscando tus juegos...
+240|Search game...|Buscar juego...
+241|1 tweak|1 ajuste
+242|No games found. Use Add game to choose an .exe.|No se encontraron juegos. Usa Añadir juego para elegir un .exe.
+243|Classic full screen|Pantalla completa clásica
+244|Turns off "fullscreen optimizations". May reduce delay in old games. In CS2 it rarely changes anything, and Alt+Tab gets slower.|Desactiva las "optimizaciones de pantalla completa". Puede reducir el retraso en juegos antiguos. En CS2 rara vez cambia algo, y Alt+Tab va más lento.
+245|Ignore Windows scaling|Ignorar la escala de Windows
+246|The game draws at the real resolution when Windows uses 125% or 150%. If text gets too small, turn it off.|El juego dibuja en la resolución real cuando Windows usa 125% o 150%. Si el texto queda pequeño, desactívalo.
+247|Use the stronger graphics card|Usar la tarjeta más potente
+248|Forces the dedicated card on PCs that have two. With only one, nothing changes.|Fuerza la tarjeta dedicada en PCs que tienen dos. Con una sola, no cambia nada.
+249|No executable chosen|Ningún ejecutable elegido
+250|These tweaks apply only to this game and can be undone whenever you want.|Estos ajustes valen solo para este juego y se pueden deshacer cuando quieras.
+251|Change .exe|Cambiar .exe
+252|Commands typed in Win+R.|Comandos escritos en Win+R.
+253|Explorer addresses|Direcciones del Explorador
+254|Paths typed in the Explorer bar.|Rutas escritas en la barra del Explorador.
+255|Explorer searches|Búsquedas en el Explorador
+256|Open and Save windows|Ventanas Abrir y Guardar
+257|Last folders used by programs.|Últimas carpetas usadas por los programas.
+258|List of opened files. The files stay in place.|Lista de archivos abiertos. Los archivos siguen en su lugar.
+259|Game Mode off. Everything is back to normal.|Modo Juego desactivado. Todo volvió a la normalidad.
+260|Open the program as administrator to use this.|Abre el programa como administrador para usar esto.
+261|Restart straight into the BIOS|Reiniciar directo en la BIOS
+262|The PC restarts in 5 seconds and opens the BIOS screen.|El PC se reinicia en 5 segundos y abre la pantalla de la BIOS.
+263|Save your files and close your programs first.|Guarda tus archivos y cierra los programas antes.
+264|If you use BitLocker, have the recovery key at hand before changing TPM or Secure Boot.|Si usas BitLocker, ten a mano la clave de recuperación antes de cambiar TPM o Secure Boot.
+265|Restart now|Reiniciar ahora
+266|Restarting in 5 seconds...|Reiniciando en 5 segundos...
+267|One setting did not go back. The program will try again; opening it as administrator helps.|Una configuración no volvió. El programa lo intentará de nuevo; abrirlo como administrador ayuda.
+268|Game added. Game Mode now recognizes it too.|Juego añadido. El Modo Juego también lo reconoce ahora.
+269|Game tweaks undone|Ajustes del juego deshechos
+270|CS2 video is back to how it was.|El vídeo de CS2 volvió a como estaba.
+271|Check before cleaning|Revisa antes de limpiar
+272|Clean anyway|Limpiar de todos modos
+273|{0} of memory freed|{0} de memoria liberados
+274|You use a custom DNS|Usas un DNS propio
+275|The current DNS ({0}) was set by hand. Write it down if you may want it back later.|El DNS actual ({0}) se configuró a mano. Anótalo si quieres volver a él después.
+276|Switch|Cambiar
+277|Back|Volver
+278|Needs a PC restart|Requiere reiniciar el PC
+279|On|Activo
+280|Add to a preset|Añadir a un preset
+281|What you gain and lose|Lo que ganas y pierdes
+282|Apply|Aplicar
+283|Remove Windows Bloatware|Quitar el Bloatware de Windows
+284|You see the list of what is installed and tick only what you want to remove. Nothing goes without your OK.|Ves la lista de lo que está instalado y marcas solo lo que quieres quitar. Nada sale sin tu confirmación.
+285|You can reinstall any of them from the Microsoft Store.|Puedes reinstalar cualquiera desde Microsoft Store.
+286|Remove Gaming Apps|Quitar Apps de Juegos
+287|You lose|Pierdes
+288|: Game Pass through the app, recording with Win+G and store games that open through the Xbox app. The Xbox sign-in used by Minecraft and others stays.|: Game Pass por la app, grabación con Win+G y juegos de la tienda que abren por la app Xbox. El inicio de sesión de Xbox que usan Minecraft y otros continúa.
+289|If you later see a message about "ms-gamingoverlay" when opening a game, also turn on "Turn Off Game Bar". To go back, reinstall the Xbox app from the Microsoft Store.|Si después aparece un aviso sobre "ms-gamingoverlay" al abrir un juego, activa también "Desactivar Game Bar". Para volver, reinstala la app Xbox desde Microsoft Store.
+290|One tweak that can|Un ajuste que puede
+291|{0} tweaks that can|{0} ajustes que pueden
+292|Locked optimizations|Optimizaciones bloqueadas
+293|{0} cause instability or remove Windows features. Unlock only if you know what you are doing.|{0} causar inestabilidad o quitar funciones de Windows. Desbloquea solo si sabes lo que haces.
+294|General|General
+295|Network|Red
+296|Change how Windows behaves, one tweak at a time or in groups|Cambia el comportamiento de Windows, un ajuste a la vez o en grupo
+297|QUICK OPTIMIZATION|OPTIMIZACIÓN RÁPIDA
+298|Optimize Windows in 1 click|Optimiza Windows con 1 clic
+299|Brings together the tweaks recommended for games. You see the list first, with what each one changes, and drop what you do not want.|Reúne los ajustes recomendados para juegos. La lista aparece antes, con lo que cambia cada uno, y quitas lo que no quieras.
+300|{0} tweaks|{0} ajustes
+301|{0} of {1} already on|{0} de {1} ya activos
+302|{0}Optimize in 1 click|{0}Optimizar con 1 clic
+303|See all presets|Ver todos los presets
+304|All Tweaks|Todos los Ajustes
+305|Search by name or description...|Buscar por nombre o descripción...
+306|Delete preset|Eliminar preset
+307|{0} tweaks, {1} on|{0} ajustes, {1} activos
+308|You have not created any yet. Use the bookmark on any tweak or the button below.|Aún no has creado ninguno. Usa el marcador en cualquier ajuste o el botón de abajo.
+309|All presets|Todos los presets
+310|Choose one to see what it changes before applying.|Elige uno para ver la lista de lo que cambia antes de aplicar.
+311|Name|Nombre
+312|Tick the tweaks. Risky ones cannot be part of presets.|Marca los ajustes. Los arriesgados no entran en presets.
+313|Save preset|Guardar preset
+314|Give the preset a name.|Ponle un nombre al preset.
+315|Created by you.|Creado por ti.
+316|Risky tweaks cannot be part of presets.|Los ajustes arriesgados no entran en presets.
+317|Create a preset starting with "{0}".|Crea un preset empezando por "{0}".
+318|Create|Crear
+319|Tick which of your presets it goes in.|Marca en cuáles de tus presets entra.
+320|Save|Guardar
+321|Graphics card not identified|Tarjeta gráfica no identificada
+322|of the graphics card|de la tarjeta gráfica
+323|NVIDIA cards only|Solo en tarjetas NVIDIA
+324|video memory|memoria de vídeo
+325|Cores|Núcleos
+326|Rated speed of the stick|Nominal del módulo
+327|Optimize each part of your PC|Optimiza cada pieza de tu PC
+328|No supported device found.|No se encontró ningún dispositivo compatible.
+329|MSI mode on|Modo MSI activado
+330|MSI mode off|Modo MSI desactivado
+331|, changed by this program|, cambiado por este programa
+332|MSI mode by device|Modo MSI por dispositivo
+333|Makes the part notify the processor by message instead of sharing a line with others. Current drivers already use it.|Hace que la pieza avise al procesador por mensaje, en vez de compartir una línea con otras. Los controladores actuales ya lo usan.
+334|No mouse or keyboard identified.|No se identificó ningún ratón o teclado.
+335|Reading the drives...|Leyendo los discos...
+336|Healthy|Saludable
+337|No drive identified.|No se identificó ningún disco.
+338|No drive supports optimization on this PC.|Ningún disco admite optimización en este PC.
+339|Reading...|Leyendo...
+340|TRIM and defragmentation|TRIM y desfragmentación
+341|Windows picks by itself: TRIM on SSDs, defragmentation on hard drives. It already does this weekly; here you run it now. On a hard drive it can take hours.|Windows elige solo: TRIM en SSD, desfragmentación en HDD. Ya lo hace cada semana; aquí lo ejecutas ahora. En HDD puede tardar horas.
+342|{0}ATTENTION|{0}ATENCIÓN
+343|Global resolution on: the request applies to games.|Resolución global activa: la petición vale para los juegos.
+344|On Windows 11, the request only applies to games with "Global Timer Resolution" on, in the CPU tab.|En Windows 11, la petición solo vale para los juegos con "Resolución de Temporizador Global" activada, en la pestaña CPU.
+345|Windows default|Predeterminado de Windows
+346|Windows decides, as on a PC with no tweaks.|Windows decide, como en un PC sin ajustes.
+347|Best available|La mejor disponible
+348|Asks for the smallest resolution your PC accepts, while the program is open or in the tray.|Pide la menor resolución que tu PC acepta, mientras el programa esté abierto o en la bandeja.
+349|Timer Resolution|Resolución del Temporizador
+350|Best possible|La mejor posible
+351|{0}SET THE RESOLUTION|{0}DEFINIR LA RESOLUCIÓN
+352|MOTHERBOARD|PLACA BASE
+353|BIOS VERSION|VERSIÓN DE LA BIOS
+354|{0} cores, {1} threads|{0} núcleos, {1} hilos
+355|MEMORY|MEMORIA
+356|{0}YOUR COMPUTER|{0}TU ORDENADOR
+357|Look in|Busca en
+358|Search for the option by name. Almost every BIOS has a search.|Busca la opción por el nombre. Casi toda BIOS tiene un buscador.
+359|Restart straight into the BIOS with the button on this screen, or press Del or F2 while starting.|Reinicia directo en la BIOS con el botón de esta pantalla, o pulsa Supr o F2 al encender.
+360|Save with F10.|Guarda con F10.
+361|{0}Restart straight into the BIOS|{0}Reiniciar directo en la BIOS
+362|Checking your PC|Verificando tu PC
+363|What each anti-cheat asks for and where to turn it on|Lo que pide cada anti-cheat y dónde activarlo
+364|{0}Check again|{0}Verificar de nuevo
+365|{0} of {1} items right|{0} de {1} elementos correctos
+366|REQUIRED FOR EVERYONE|EXIGIDO A TODOS
+367|REQUIRED FOR SOME PLAYERS|EXIGIDO A ALGUNOS JUGADORES
+368|Not sure|No sé
+369|Usually found in|Suele estar en
+370|BIOS check|Análisis de la BIOS
+371|Read-only|Solo lectura
+372|Reading your PC...|Leyendo tu PC...
+373|The program reads and explains. You are the one who changes the BIOS|El programa lee y explica. Quien cambia la BIOS eres tú
+374|{0}Check again|{0}Analizar de nuevo
+375|1 option to improve|1 opción para mejorar
+376|{0} options to improve|{0} opciones para mejorar
+377|Nothing to change from what can be read|Nada que cambiar según lo que se puede leer
+378|Open each item to see why it is worth it and the steps for your motherboard.|Abre cada elemento para ver por qué vale la pena y los pasos para tu placa.
+379|Windows shows it is off or below what the part can handle.|Windows muestra que está desactivado o por debajo de lo que la pieza aguanta.
+380|CHECK IT YOURSELF|COMPRUÉBALO TÚ
+381|Windows cannot read it. Only the BIOS can tell.|Windows no puede leerlo. Solo la BIOS lo sabe.
+382|ALREADY RIGHT|YA ESTÁ BIEN
+383|No need to change.|No hace falta tocarlo.
+384|Customize your tweaks|Personaliza tus ajustes
+385|What is in the BIOS comes with steps. What belongs to Windows, you turn on here|Lo que está en la BIOS viene con pasos. Lo que es de Windows, lo activas aquí
+386|IN THE BIOS|EN LA BIOS
+387|Reading your motherboard...|Leyendo tu placa base...
+388|IN WINDOWS|EN WINDOWS
+389|See if the PC meets what the anti-cheat asks for and what your motherboard can still deliver|Mira si el PC cumple lo que pide el anti-cheat y lo que tu placa aún puede rendir
+390|BIOS OPTIMIZER|OPTIMIZADOR DE BIOS
+391|Get more out of your motherboard|Sácale más a tu placa base
+392|The check reads memory, graphics card, processor and security, and picks what is worth changing in your motherboard's BIOS. The program writes nothing to it.|El análisis lee memoria, tarjeta gráfica, procesador y seguridad, y separa lo que vale la pena cambiar en la BIOS de tu placa. El programa no graba nada en ella.
+393|{0}Start check|{0}Iniciar análisis
+395|Shows item by item what the anti-cheat asks for, what is missing and where to turn it on.|Muestra uno por uno lo que pide el anti-cheat, lo que falta y dónde activarlo.
+396|BIOS, CPU, Memory, Power and General|BIOS, CPU, Memoria, Energía y General
+397|Steps for each BIOS option and the Windows tweaks linked to it.|Pasos para cada opción de la BIOS y los ajustes de Windows relacionados.
+398|Choose a category|Elige una categoría
+399|Before changing the BIOS|Antes de cambiar la BIOS
+400|A mistake there can keep the PC from starting, so the program does not change the BIOS for you. Change one thing at a time and write down the old value. If you use BitLocker or device encryption, save the recovery key before touching TPM or Secure Boot. Anti-cheat requirements change over time: what counts is what it shows on your screen.|Un error ahí puede impedir que el PC arranque, por eso el programa no cambia la BIOS por ti. Cambia una cosa a la vez y anota el valor anterior. Si usas BitLocker o cifrado del dispositivo, guarda la clave de recuperación antes de tocar TPM o Secure Boot. Los requisitos del anti-cheat cambian con el tiempo: vale lo que muestre en tu pantalla.
+401|On|Activado
+402|Off|Desactivado
+403|Windows does not report it|Windows no lo informa
+404|not read|no leída
+405|Leftovers from Windows and programs.|Restos que dejan Windows y los programas.
+406|Windows rebuilds it. Programs may open a bit slower the first time.|Windows lo recrea. Los programas pueden abrir un poco más lento la primera vez.
+407|Installers of updates already downloaded.|Instaladores de actualizaciones ya descargadas.
+408|Folder pictures are rebuilt when you open them.|Las imágenes de las carpetas se rehacen cuando las abras.
+409|Error reports|Informes de error
+410|Records of programs that crashed.|Registros de programas que fallaron.
+411|Delivery Optimization cache|Caché de Delivery Optimization
+412|Pieces of updates kept for other PCs.|Partes de actualizaciones guardadas para otros PCs.
+413|Deletes for good. Check the Recycle Bin before ticking.|Borra para siempre. Revisa la Papelera antes de marcar.
+414|Standby memory|Memoria en espera
+415|Files kept just in case.|Archivos guardados por precaución.
+416|Low-priority standby memory|Memoria en espera de baja prioridad
+417|The least important part of standby.|La parte menos importante de la espera.
+418|Modified pages|Páginas modificadas
+419|Writes to disk what was only in memory.|Graba en el disco lo que estaba solo en la memoria.
+420|Memory of open programs|Memoria de los programas abiertos
+421|Programs may stutter for a few seconds.|Los programas pueden ir a tirones unos segundos.
+422|Every day|Todos los días
+423|Every 3 days|Cada 3 días
+424|Every 15 days|Cada 15 días
+425|Automatic cleanup off|Limpieza automática desactivada
+426|Quick Cleanup will run by itself, without the Recycle Bin|La Limpieza Rápida se ejecutará sola, sin la Papelera
+427|Quick Cleanup|Limpieza Rápida
+428|to free up|para liberar
+429|Tick what you want to delete. Each item shows what happens.|Marca lo que quieres borrar. Cada elemento muestra lo que pasa.
+430|Clean now|Limpiar ahora
+431|Advanced Cleanup|Limpieza Avanzada
+432|{0} to free up|{0} para liberar
+433|Only cache and reports. Passwords, cookies, history and downloads are never included. Close your browsers first.|Solo caché e informes. Contraseñas, cookies, historial y descargas nunca entran. Cierra los navegadores antes.
+434|No cache found. All clean here.|No se encontró caché. Aquí todo está limpio.
+435|RAM Cleanup|Limpieza de RAM
+436|Free memory|Liberar memoria
+437|Windows already frees standby memory when a game needs it. Use this if RAM is almost full and the PC is freezing.|Windows ya libera la memoria en espera cuando un juego la necesita. Úsalo si la RAM está casi llena y el PC se traba.
+438|Free now|Liberar ahora
+439|Registry Cleanup|Limpieza del Registro
+440|{0}Search again|{0}Buscar de nuevo
+441|Tidies Windows up, but does not raise FPS. A copy is saved first and can be brought back in the Restore tab.|Ordena Windows, pero no aumenta los FPS. Antes se guarda una copia y vuelve desde la pestaña Restaurar.
+442|ENTRIES WITH NO FILE|ENTRADAS SIN ARCHIVO
+443|Reading the registry...|Leyendo el registro...
+444|And {0} more.|Y {0} más.
+445|USAGE HISTORY|HISTORIAL DE USO
+446|Every month|Todos los meses
+447|Free up space by deleting what you do not need|Libera espacio borrando lo que no hace falta
+448|1-CLICK CLEANUP|LIMPIEZA CON 1 CLIC
+449|Clean your PC in one click|Deja el PC limpio con un clic
+450|Combines the quick, registry and memory cleanups. You check the list first, and passwords and browser history are never touched.|Junta la limpieza rápida, la del registro y la de memoria. Revisas la lista antes, y nada toca las contraseñas ni el historial del navegador.
+451|Only what is safe|Solo lo seguro
+452|{0}Clean now|{0}Limpiar ahora
+453|Handy, takes seconds|Práctica, tarda segundos
+454|Temporary files, update cache and Windows leftovers. Good for everyday use.|Archivos temporales, caché de actualizaciones y restos de Windows. Buena para el día a día.
+455|Deeper|Más profunda
+456|Cache from browsers, Discord, Steam, Epic and old Windows reports.|Caché de navegadores, Discord, Steam, Epic e informes antiguos de Windows.
+457|Frees memory right away|Libera memoria al instante
+458|Releases the memory Windows keeps just in case, with no restart.|Suelta la memoria que Windows guarda por precaución, sin reiniciar.
+459|Orphan entries and history|Entradas huérfanas e historial
+460|Removes from the registry what points to programs that are gone, with a copy to go back.|Quita del registro lo que apunta a programas que ya no están, con copia para volver.
+461|Clean in 1 click|Limpiar con 1 clic
+462|1 entry with no file|1 entrada sin archivo
+463|{0} entries with no file|{0} entradas sin archivo
+464|A copy is saved first.|Antes se guarda una copia.
+465|Untick what you want to keep.|Desmarca lo que prefieras mantener.
+466|Quick cleanup|Limpieza rápida
+467|RAM memory|Memoria RAM
+468|Clean|Limpiar
+469|Tick at least one item.|Marca al menos un elemento.
+470|quick cleanup|limpieza rápida
+471|memory|memoria
+472|Done! {0} freed from the disk|¡Listo! {0} liberados del disco
+473|Prepares the PC when the game opens and returns everything when it closes|Prepara el PC cuando se abre el juego y devuelve todo cuando se cierra
+474|1 game found|1 juego encontrado
+475|{0} games found|{0} juegos encontrados
+476|{0}Add game|{0}Añadir juego
+477|Your game library and Game Mode|Tu biblioteca de juegos y el Modo Juego
+478|1 game|1 juego
+479|{0} games|{0} juegos
+480|Games from Steam, Epic, Riot and the ones you add, with covers and tweaks for each one: full screen, DPI scaling and graphics card.|Los juegos de Steam, Epic, Riot y los que añadas, con portada y ajustes para cada uno: pantalla completa, escala de DPI y tarjeta gráfica.
+481|Turns on by itself with the game|Se activa solo con el juego
+482|While you play, it sets power to the maximum and keeps browsers and stores behind the game. When you close it, everything goes back to how it was.|Mientras juegas, pone la energía al máximo y deja navegadores y tiendas detrás del juego. Al cerrarlo, todo vuelve a como estaba.
+483|On now|Activado ahora
+484|Video|Vídeo
+485|Audio|Audio
+486|Peripherals and storage|Periféricos y almacenamiento
+487|Security|Seguridad
+488|Automatic check off|Verificación automática desactivada
+489|The program tells you when there is a new driver. Nothing is installed by itself.|El programa avisa cuando haya un controlador nuevo. Nada se instala solo.
+490|See what is installed, compare with Windows Update and NVIDIA and update whenever you want|Mira lo que está instalado, compáralo con Windows Update y NVIDIA y actualiza cuando quieras
+491|DRIVER UPDATER|ACTUALIZADOR DE CONTROLADORES
+492|Keep your drivers up to date|Mantén los controladores al día
+493|The check only offers drivers made for your PC's parts. Before installing, the program creates a restore point.|La verificación solo ofrece controladores hechos para las piezas de tu PC. Antes de instalar, el programa crea un punto de restauración.
+494|No new version found|No se encontró ninguna versión nueva
+495|Some were not checked|Una parte no se verificó
+496|Update drivers|Actualizar controladores
+497|The NVIDIA website|El sitio de NVIDIA
+498|{0} did not respond|{0} no respondió
+499|Items marked "Not checked" may have a new version. Try again later.|Los elementos con "No verificado" pueden tener versión nueva. Inténtalo más tarde.
+500|Reading installed drivers... it can take up to 1 minute.|Leyendo los controladores instalados... puede tardar hasta 1 minuto.
+501|Could not read the drivers. Try again or open as administrator.|No pude leer los controladores. Inténtalo de nuevo o abre como administrador.
+502|Search by name or brand...|Buscar por nombre o marca...
+503|Chipset and Radeon come from AMD's website: it does not offer automatic lookup.|El chipset y Radeon vienen del sitio de AMD: no ofrece consulta automática.
+504|Official download page.|Página oficial de descargas.
+505|newer|más nueva
+506|No new version|Sin versión nueva
+507|Not checked|No verificado
+508|Current version|Versión actual
+509|Latest version|Última versión
+510|Up to date|Al día
+511|No drivers found.|No se encontraron controladores.
+512|New version:|Versión nueva:
+513|Opens NVIDIA's official page for you to download and install.|Abre la página oficial de NVIDIA para que lo descargues e instales.
+514|Open page|Abrir página
+515|Opening NVIDIA's page|Abriendo la página de NVIDIA
+516|Windows Update will download and install version|Windows Update descargará e instalará la versión
+517|The screen, sound or internet may drop for a few seconds.|La pantalla, el sonido o internet pueden cortarse unos segundos.
+518|Do not do this in the middle of a match.|No lo hagas en medio de una partida.
+519|If something gets worse, open Device Manager, choose the device and use "Roll Back Driver".|Si algo empeora, abre el Administrador de dispositivos, elige el aparato y usa "Revertir al controlador anterior".
+520|Restart the PC to finish.|Reinicia el PC para terminar.
+521|The driver was not installed and nothing changed on the PC. This happens when Microsoft holds the driver back or it depends on another update.|El controlador no se instaló y nada cambió en el PC. Pasa cuando Microsoft retiene el controlador o depende de otra actualización.
+522|You can try it on the Windows Update screen itself.|Puedes intentarlo en la propia pantalla de Windows Update.

@@ -1,0 +1,354 @@
+FERRAMENTAS|TOOLS|HERRAMIENTAS
+Restaurar|Restore|Restaurar
+Aplicativos|Apps|Aplicaciones
+Administrador|Administrator|Administrador
+Otimizar o PC|Optimize the PC|Optimizar el PC
+Pede atenção.|Needs attention.|Requiere atención.
+SISTEMA OPERACIONAL|OPERATING SYSTEM|SISTEMA OPERATIVO
+RESULTADO|RESULT|RESULTADO
+Resultado da análise|Check result|Resultado del análisis
+{0} itens verificados neste equipamento. Clique em um item para ver os detalhes.|{0} items checked on this PC. Click an item to see the details.|{0} elementos verificados en este equipo. Haz clic en uno para ver los detalles.
+{0} Desconhecido|{0} Unknown|{0} Desconocido
+{0} Desconhecidos|{0} Unknown|{0} Desconocidos
+Desconhecido|Unknown|Desconocido
+Detectado pelo Windows|Detected by Windows|Detectado por Windows
+Taxa atual informada pelo Windows: {0} Hz.|Current rate reported by Windows: {0} Hz.|Tasa actual informada por Windows: {0} Hz.
+Nenhum erro WHEA nos últimos 30 dias (isso não prova estabilidade). O Diagnóstico de Memória do Windows nunca foi executado.|No WHEA errors in the last 30 days (this does not prove stability). Windows Memory Diagnostic has never been run.|Ningún error WHEA en los últimos 30 días (esto no prueba estabilidad). El Diagnóstico de memoria de Windows nunca se ejecutó.
+{0} O Diagnóstico de Memória do Windows nunca foi executado.|{0} Windows Memory Diagnostic has never been run.|{0} El Diagnóstico de memoria de Windows nunca se ejecutó.
+Estimado a partir de dados do Windows|Estimated from Windows data|Estimado a partir de datos de Windows
+Memória {0} rodando a {1} MHz (nominal do pente: {2} MHz). {3}|{0} memory running at {1} MHz (rated speed of the stick: {2} MHz). {3}|Memoria {0} funcionando a {1} MHz (nominal del módulo: {2} MHz). {3}
+Memória {0} rodando a {1} MHz (nominal do pente: {2} MHz).|{0} memory running at {1} MHz (rated speed of the stick: {2} MHz).|Memoria {0} funcionando a {1} MHz (nominal del módulo: {2} MHz).
+Exige consultar a BIOS|Needs a look in the BIOS|Hay que consultar la BIOS
+Análise de {0}. Nenhuma configuração foi alterada.|Checked on {0}. No setting was changed.|Análisis de {0}. No se cambió ninguna configuración.
+Recomendados + Gaming|Recommended + Gaming|Recomendados + Gaming
+Exibindo {0} de {1}|Showing {0} of {1}|Mostrando {0} de {1}
+RECOMENDADOS|RECOMMENDED|RECOMENDADOS
+Ativar|Turn on|Activar
+Desativar Delivery Optimization|Turn Off Delivery Optimization|Desactivar Delivery Optimization
+Desativar Copilot|Turn Off Copilot|Desactivar Copilot
+Desativar Telemetria|Turn Off Telemetry|Desactivar Telemetría
+Ativar Modo Escuro|Turn On Dark Mode|Activar Modo Oscuro
+Ativar Modo de Jogo|Turn On Game Mode|Activar Modo de Juego
+BSOD Detalhado|Detailed Blue Screen|Pantalla Azul Detallada
+Desativar Windows Recall|Turn Off Windows Recall|Desactivar Windows Recall
+Desativar Wi-Fi Sense|Turn Off Wi-Fi Sense|Desactivar Wi-Fi Sense
+Bloqueia a conexão automática em redes Wi-Fi abertas sugeridas.|Blocks automatic connection to suggested open Wi-Fi networks.|Bloquea la conexión automática a redes Wi-Fi abiertas sugeridas.
+Ativar Caminhos Longos|Turn On Long Paths|Activar Rutas Largas
+O Windows tenta IPv4 primeiro.|Windows tries IPv4 first.|Windows prueba IPv4 primero.
+Remove o app Xbox e a Xbox Game Bar.|Removes the Xbox app and Xbox Game Bar.|Quita la app Xbox y la Xbox Game Bar.
+Remover OneDrive|Remove OneDrive|Quitar OneDrive
+Desativar Game Bar|Turn Off Game Bar|Desactivar Game Bar
+Desativar IPv6|Turn Off IPv6|Desactivar IPv6
+Desativar Teredo|Turn Off Teredo|Desactivar Teredo
+Desativar WPBT|Turn Off WPBT|Desactivar WPBT
+Desativar Proteção em Tempo Real do Defender|Turn Off Defender Real-Time Protection|Desactivar la Protección en Tiempo Real de Defender
+Desativar Aceleração do Mouse|Turn Off Mouse Acceleration|Desactivar Aceleración del Ratón
+Recomendado|Recommended|Recomendado
+Mouse e teclado|Mouse and keyboard|Ratón y teclado
+USO|USAGE|USO
+TEMPERATURA|TEMPERATURE|TEMPERATURA
+{0}% usada|{0}% used|{0}% usada
+DRIVER|DRIVER|CONTROLADOR
+instalado|installed|instalado
+Quente|Hot|Caliente
+Alta demais|Too high|Demasiado alta
+Velocidade|Speed|Velocidad
+Pentes|Sticks|Módulos
+Desativar Paging Executive|Turn Off Paging Executive|Desactivar Paging Executive
+Desativar SysMain|Turn Off SysMain|Desactivar SysMain
+Otimizar|Optimize|Optimizar
+Desativar Nomes Curtos 8.3|Turn Off 8.3 Short Names|Desactivar Nombres Cortos 8.3
+Desativar Hibernação|Turn Off Hibernation|Desactivar Hibernación
+Desativar Armazenamento Reservado|Turn Off Reserved Storage|Desactivar Almacenamiento Reservado
+Como funciona|How it works|Cómo funciona
+Atual|Current|Actual
+Verificador FACEIT e Gamers Club|FACEIT and Gamers Club checker|Verificador FACEIT y Gamers Club
+Veredito e requisitos|Verdict and requirements|Veredicto y requisitos
+PROCESSADOR|PROCESSOR|PROCESADOR
+VEREDITO|VERDICT|VEREDICTO
+Windows atualizado|Up-to-date Windows|Windows actualizado
+Falta|Missing|Falta
+Certo|Right|Correcto
+{0} limpezas|{0} cleanups|{0} limpiezas
+1 limpeza|1 cleanup|1 limpieza
+Última: {0}|Last: {0}|Última: {0}
+Última limpeza: {0}|Last cleanup: {0}|Última limpieza: {0}
+nunca|never|nunca
+Repetir|Repeat|Repetir
+Miniaturas|Thumbnails|Miniaturas
+Lixeira|Recycle Bin|Papelera
+NAVEGADORES|BROWSERS|NAVEGADORES
+0 arquivos|0 files|0 archivos
+1 arquivo|1 file|1 archivo
+{0} arquivos|{0} files|{0} archivos
+JOGOS E APPS|GAMES AND APPS|JUEGOS Y APPS
+: Só limpe se tiver erro visual ou logo após trocar de driver. Os jogos recriam o cache e podem engasgar nas primeiras partidas.|: Clean only if you see visual errors or right after changing drivers. Games rebuild the cache and may stutter in the first matches.|: Límpiala solo si hay errores visuales o justo después de cambiar de controlador. Los juegos recrean la caché y pueden ir a tirones en las primeras partidas.
+: Apaga as pistas do que causou uma tela azul. Se o PC anda travando, não limpe ainda.|: Deletes the clues about what caused a blue screen. If the PC has been crashing, do not clean this yet.|: Borra las pistas de lo que causó una pantalla azul. Si el PC se está bloqueando, no lo limpies todavía.
+{0} entradas marcadas|{0} entries selected|{0} entradas marcadas
+1 entrada marcada|1 entry selected|1 entrada marcada
+1 encontrada|1 found|1 encontrada
+{0} encontradas|{0} found|{0} encontradas
+Nada encontrado|Nothing found|Nada encontrado
+Bibliotecas compartilhadas ausentes|Missing shared libraries|Bibliotecas compartidas ausentes
+Executar|Run|Ejecutar
+Palavras pesquisadas nas pastas.|Words searched in folders.|Palabras buscadas en las carpetas.
+Arquivos recentes|Recent files|Archivos recientes
+Marcar {0}|Select {0}|Marcar {0}
+Configurar|Configure|Configurar
+Todos|All|Todos
+Adicionado|Added|Añadido
+Pausar a busca|Pause search|Pausar la búsqueda
+Busca pausada|Search paused|Búsqueda pausada
+Preparar e jogar|Prepare and play|Preparar y jugar
+V-Sync desligado|V-Sync off|V-Sync desactivado
+Reflex ou Anti-Lag ligado, se o jogo tiver|Reflex or Anti-Lag on, if the game has it|Reflex o Anti-Lag activado, si el juego lo tiene
+Neste PC|On this PC|En este PC
+{0} livres no disco {1}|{0} free on drive {1}|{0} libres en el disco {1}
+Jogado em {0}|Played on {0}|Jugado el {0}
+Modo Jogo ligado: {0}|Game Mode on: {0}|Modo Juego activado: {0}
+{0} drivers|{0} drivers|{0} controladores
+1 driver|1 driver|1 controlador
+1 driver desatualizado|1 driver out of date|1 controlador desactualizado
+{0} drivers desatualizados|{0} drivers out of date|{0} controladores desactualizados
+1 desatualizado|1 out of date|1 desactualizado
+{0} desatualizados|{0} out of date|{0} desactualizados
+Verificar drivers|Check drivers|Verificar controladores
+Verificando...|Checking...|Verificando...
+Drivers instalados|Installed drivers|Controladores instalados
+Chipset e sistema|Chipset and system|Chipset y sistema
+Site oficial|Official site|Sitio oficial
+Site oficial de {0}|Official site of {0}|Sitio oficial de {0}
+Baixar|Download|Descargar
+Última verificação: {0}|Last check: {0}|Última verificación: {0}
+Última checagem: {0}|Last check: {0}|Última comprobación: {0}
+Avisa quando o Windows ou outro programa desfaz um ajuste seu.|Tells you when Windows or another program undoes one of your tweaks.|Avisa cuando Windows u otro programa deshace un ajuste tuyo.
+Avisa quando o Windows ou outro programa desfaz um ajuste seu. {0}|Tells you when Windows or another program undoes one of your tweaks. {0}|Avisa cuando Windows u otro programa deshace un ajuste tuyo. {0}
+Último ponto: {0}|Last point: {0}|Último punto: {0}
+1 ponto|1 point|1 punto
+{0} pontos|{0} points|{0} puntos
+{0} podem ser desligados|{0} can be turned off|{0} se pueden desactivar
+{0} programas desligados|{0} programs turned off|{0} programas desactivados
+Sincroniza arquivos|Syncs files|Sincroniza archivos
+Som ou toque|Sound or touch|Sonido o touchpad
+Teste longo (2 min)|Long test (2 min)|Prueba larga (2 min)
+Trecho|Section|Tramo
+Oscilando|Unstable|Oscilando
+Fortnite (Brasil)|Fortnite (Brazil)|Fortnite (Brasil)
+perdeu|lost|perdido
+Testes anteriores|Previous tests|Pruebas anteriores
+{0} testes|{0} tests|{0} pruebas
+Teste em marcha|Test running|Prueba en marcha
+Reinicie o modem e o roteador.|Restart the modem and the router.|Reinicia el módem y el router.
+Reinicie o roteador.|Restart the router.|Reinicia el router.
+Confira o cabo ou o Wi-Fi.|Check the cable or the Wi-Fi.|Revisa el cable o el Wi-Fi.
+O roteador responde, mas nada depois dele.|The router replies, but nothing after it does.|El router responde, pero nada después de él.
+Desligue o Bluetooth do PC para testar: ele divide a mesma faixa do Wi-Fi de 2,4 GHz.|Turn off the PC's Bluetooth to test: it shares the same band as 2.4 GHz Wi-Fi.|Apaga el Bluetooth del PC para probar: comparte la misma banda del Wi-Fi de 2,4 GHz.
+O teste falhou.|The test failed.|La prueba falló.
+Esperando a primeira resposta...|Waiting for the first reply...|Esperando la primera respuesta...
+Gerenciador DNS|DNS Manager|Gestor de DNS
+Equilibrado|Balanced|Equilibrado
+Liberar IP|Release IP|Liberar IP
+Liberar|Release|Liberar
+Renovar IP|Renew IP|Renovar IP
+Renovar|Renew|Renovar
+Corrigir Bluetooth|Fix Bluetooth|Corregir Bluetooth
+Corrigir|Fix|Corregir
+Reparar|Repair|Reparar
+Verificar|Check|Comprobar
+Redefinir|Reset|Restablecer
+Reiniciar|Restart|Reiniciar
+Abrir|Open|Abrir
+Servidor DNS|DNS server|Servidor DNS
+Personalizado|Custom|Personalizado
+Principal|Primary|Principal
+DNS principal|Primary DNS|DNS principal
+Alternativo|Secondary|Alternativo
+DNS alternativo|Secondary DNS|DNS alternativo
+Instalar|Install|Instalar
+Desinstalar|Uninstall|Desinstalar
+Exportar lista|Export list|Exportar lista
+Importar lista|Import list|Importar lista
+winget instalado|winget installed|winget instalado
+Navegadores|Browsers|Navegadores
+Utilitários|Tools|Utilidades
+{0} programas|{0} programs|{0} programas
+{0} programas marcados|{0} programs selected|{0} programas marcados
+1 marcado|1 selected|1 marcado
+{0} marcados|{0} selected|{0} marcados
+O navegador mais usado.|The most used browser.|El navegador más usado.
+Instalado|Installed|Instalado
+Navegador de código aberto.|Open-source browser.|Navegador de código abierto.
+Bloqueia anúncios sem instalar nada.|Blocks ads without installing anything.|Bloquea anuncios sin instalar nada.
+Navegador com VPN e barra lateral.|Browser with VPN and sidebar.|Navegador con VPN y barra lateral.
+Navegador com limite de RAM e CPU.|Browser with RAM and CPU limits.|Navegador con límite de RAM y CPU.
+Navegador cheio de opções de personalização.|Browser full of customization options.|Navegador lleno de opciones de personalización.
+Esconde o seu endereço ao navegar.|Hides your address while browsing.|Oculta tu dirección al navegar.
+Baseado no Firefox, com abas na lateral.|Based on Firefox, with tabs on the side.|Basado en Firefox, con pestañas en el lateral.
+Firefox ajustado para privacidade.|Firefox tuned for privacy.|Firefox ajustado para la privacidad.
+Chromium sem os serviços do Google.|Chromium without Google services.|Chromium sin los servicios de Google.
+Voz e chat para jogar em equipe.|Voice and chat for playing with a team.|Voz y chat para jugar en equipo.
+Mensagens e chamadas no computador.|Messages and calls on the computer.|Mensajes y llamadas en el ordenador.
+Mensagens com versão para desktop.|Messaging with a desktop version.|Mensajes con versión de escritorio.
+Comunicação por voz de baixa latência.|Low-latency voice communication.|Comunicación por voz de baja latencia.
+Mensagens com criptografia de ponta a ponta.|Messages with end-to-end encryption.|Mensajes con cifrado de extremo a extremo.
+Reuniões por vídeo.|Video meetings.|Reuniones por vídeo.
+Reuniões e chat de trabalho ou escola.|Meetings and chat for work or school.|Reuniones y chat de trabajo o escuela.
+Conversas de equipe por canais.|Team conversations in channels.|Conversaciones de equipo por canales.
+Gravação e live gratuitas.|Free recording and streaming.|Grabación y directos gratis.
+Abre quase qualquer vídeo.|Opens almost any video.|Abre casi cualquier vídeo.
+Música por streaming. Pode falhar se o programa estiver como administrador.|Streaming music. May fail if the program runs as administrator.|Música en streaming. Puede fallar si el programa está como administrador.
+Grava clipes das suas jogadas.|Records clips of your plays.|Graba clips de tus jugadas.
+Grava e edita áudio.|Records and edits audio.|Graba y edita audio.
+Reforça o som do Windows.|Boosts Windows sound.|Refuerza el sonido de Windows.
+Prints e gravação de tela.|Screenshots and screen recording.|Capturas y grabación de pantalla.
+Tocador de música leve.|Light music player.|Reproductor de música ligero.
+Pintura digital gratuita.|Free digital painting.|Pintura digital gratis.
+Edição rápida de imagens.|Quick image editing.|Edición rápida de imágenes.
+Editor de fotos completo e gratuito.|Full and free photo editor.|Editor de fotos completo y gratis.
+Abre e converte imagens na hora.|Opens and converts images right away.|Abre y convierte imágenes al instante.
+Tocador de música simples e personalizável.|Simple, customizable music player.|Reproductor de música simple y personalizable.
+Desenho vetorial gratuito.|Free vector drawing.|Dibujo vectorial gratis.
+Loja e launcher oficial do CS2.|CS2's official store and launcher.|Tienda y launcher oficial de CS2.
+Loja e launcher da Epic Games.|Epic Games store and launcher.|Tienda y launcher de Epic Games.
+O download é feito pelo site oficial da Riot.|Downloaded from Riot's official website.|La descarga se hace en el sitio oficial de Riot.
+Launcher dos jogos da EA.|Launcher for EA games.|Launcher de los juegos de EA.
+Launcher dos jogos da Blizzard.|Launcher for Blizzard games.|Launcher de los juegos de Blizzard.
+O cliente e o anti-cheat são baixados no site oficial.|The client and anti-cheat are downloaded from the official website.|El cliente y el anti-cheat se descargan en el sitio oficial.
+O anti-cheat é baixado no site oficial.|The anti-cheat is downloaded from the official website.|El anti-cheat se descarga en el sitio oficial.
+Launcher oficial do Minecraft.|Official Minecraft launcher.|Launcher oficial de Minecraft.
+Mods e modpacks de Minecraft.|Minecraft mods and modpacks.|Mods y modpacks de Minecraft.
+Várias versões do Minecraft separadas.|Several separate Minecraft versions.|Varias versiones de Minecraft separadas.
+Junta os jogos de todas as lojas.|Brings games from all stores together.|Junta los juegos de todas las tiendas.
+Jogos pela nuvem.|Cloud gaming.|Juegos en la nube.
+Joga à distância pelo seu PC.|Play remotely through your PC.|Juega a distancia desde tu PC.
+Transmite o seu PC para o Moonlight.|Streams your PC to Moonlight.|Transmite tu PC a Moonlight.
+Emulador de Wii U.|Wii U emulator.|Emulador de Wii U.
+Launcher alternativo do Roblox.|Alternative Roblox launcher.|Launcher alternativo de Roblox.
+Desenvolvimento|Development|Desarrollo
+Editor de código.|Code editor.|Editor de código.
+Ambiente completo para C# e C++.|Full environment for C# and C++.|Entorno completo para C# y C++.
+Controle de versão.|Version control.|Control de versiones.
+Git com janela e botões.|Git with windows and buttons.|Git con ventana y botones.
+Necessário para rodar este programa pelo código.|Needed to run this program from its code.|Necesario para ejecutar este programa desde el código.
+Editor de texto leve, bom para cfg.|Light text editor, good for cfg files.|Editor de texto ligero, bueno para cfg.
+Editor de texto rápido.|Fast text editor.|Editor de texto rápido.
+Editor no terminal.|Editor in the terminal.|Editor en el terminal.
+Programa placas Arduino.|Programs Arduino boards.|Programa placas Arduino.
+Testa APIs.|Tests APIs.|Prueba APIs.
+Aplicações em contêineres.|Containerized applications.|Aplicaciones en contenedores.
+Gerencia projetos e versões do Unity.|Manages Unity projects and versions.|Gestiona proyectos y versiones de Unity.
+Linguagem Go.|Go language.|Lenguaje Go.
+Linguagem Rust.|Rust language.|Lenguaje Rust.
+Linguagem Python {0}.|Python {0} language.|Lenguaje Python {0}.
+Compilação de projetos em C e C++.|Builds C and C++ projects.|Compilación de proyectos en C y C++.
+Executa JavaScript com rapidez.|Runs JavaScript fast.|Ejecuta JavaScript con rapidez.
+Deixa o terminal bonito.|Makes the terminal look good.|Deja bonito el terminal.
+Git no botão direito do Explorador.|Git in Explorer's right-click menu.|Git en el clic derecho del Explorador.
+Compactador gratuito e de código aberto.|Free, open-source file archiver.|Compresor gratis y de código abierto.
+Compactador de arquivos (versão de avaliação).|File archiver (trial version).|Compresor de archivos (versión de prueba).
+7-Zip com o menu do Windows 11.|7-Zip with the Windows 11 menu.|7-Zip con el menú de Windows 11.
+Bibliotecas que muitos jogos e programas exigem (x64 e x86).|Libraries many games and programs need (x64 and x86).|Bibliotecas que muchos juegos y programas exigen (x64 y x86).
+Componentes de DirectX que alguns jogos mais antigos usam.|DirectX components some older games use.|Componentes de DirectX que usan algunos juegos antiguos.
+FPS na tela e controle da placa de vídeo.|On-screen FPS and graphics card control.|FPS en pantalla y control de la tarjeta gráfica.
+Temperaturas e sensores do PC.|PC temperatures and sensors.|Temperaturas y sensores del PC.
+Temperaturas, tensões e ventoinhas.|Temperatures, voltages and fans.|Temperaturas, voltajes y ventiladores.
+Detalhes de processador e memória.|Processor and memory details.|Detalles de procesador y memoria.
+Detalhes da placa de vídeo.|Graphics card details.|Detalles de la tarjeta gráfica.
+Saúde do SSD e do HD.|SSD and hard drive health.|Salud del SSD y del HDD.
+Controla as ventoinhas do PC.|Controls the PC's fans.|Controla los ventiladores del PC.
+Controla luzes RGB de várias marcas.|Controls RGB lights from many brands.|Controla luces RGB de varias marcas.
+Sincroniza as luzes RGB com os jogos.|Syncs RGB lights with games.|Sincroniza las luces RGB con los juegos.
+Remove o driver de vídeo por completo. Use só se tiver problema.|Removes the graphics driver completely. Use it only if you have a problem.|Quita el controlador de vídeo por completo. Úsalo solo si tienes un problema.
+Acha qualquer arquivo na hora.|Finds any file right away.|Encuentra cualquier archivo al instante.
+Ferramentas extras para o Windows.|Extra tools for Windows.|Herramientas extra para Windows.
+Mostra o que ocupa espaço no disco.|Shows what takes up disk space.|Muestra qué ocupa espacio en el disco.
+Torrent sem anúncios.|Torrents without ads.|Torrent sin anuncios.
+Gerenciador de downloads.|Download manager.|Gestor de descargas.
+Baixa arquivos em partes, mais rápido.|Downloads files in parts, faster.|Descarga archivos por partes, más rápido.
+Cria pendrive de instalação.|Creates installation USB drives.|Crea memorias USB de instalación.
+Grava imagens em pendrive e cartão.|Writes images to USB drives and cards.|Graba imágenes en USB y tarjetas.
+Mostra tudo o que abre com o Windows.|Shows everything that opens with Windows.|Muestra todo lo que se abre con Windows.
+Desinstala vários programas de uma vez.|Uninstalls several programs at once.|Desinstala varios programas a la vez.
+Desinstala e procura restos.|Uninstalls and looks for leftovers.|Desinstala y busca restos.
+Desinstalador simples, sem instalação.|Simple uninstaller, no installation needed.|Desinstalador simple, sin instalación.
+Papel de parede animado. Gasta placa de vídeo.|Animated wallpaper. Uses the graphics card.|Fondo de pantalla animado. Gasta tarjeta gráfica.
+Medidores e temas na área de trabalho.|Meters and themes on the desktop.|Medidores y temas en el escritorio.
+Muda partes do visual do Windows.|Changes parts of the Windows look.|Cambia partes del aspecto de Windows.
+Abre programas e pesquisa pelo teclado.|Opens programs and searches from the keyboard.|Abre programas y busca desde el teclado.
+Muda o brilho dos monitores pela bandeja.|Changes monitor brightness from the tray.|Cambia el brillo de los monitores desde la bandeja.
+Explorador de arquivos com abas.|File explorer with tabs.|Explorador de archivos con pestañas.
+Envia arquivos entre aparelhos na mesma rede.|Sends files between devices on the same network.|Envía archivos entre aparatos en la misma red.
+Guarda o histórico do que você copia.|Keeps a history of what you copy.|Guarda el historial de lo que copias.
+Acesso remoto. Nunca aceite conexão de quem você não conhece.|Remote access. Never accept a connection from someone you do not know.|Acceso remoto. Nunca aceptes conexión de quien no conoces.
+Acesso remoto rápido, bom para jogos.|Fast remote access, good for games.|Acceso remoto rápido, bueno para juegos.
+Acesso remoto de código aberto.|Open-source remote access.|Acceso remoto de código abierto.
+Roda outro sistema dentro do Windows.|Runs another system inside Windows.|Ejecuta otro sistema dentro de Windows.
+Analisa o tráfego da rede.|Analyzes network traffic.|Analiza el tráfico de la red.
+Acesso a servidores por SSH.|Access to servers over SSH.|Acceso a servidores por SSH.
+Prepara modelos para impressora 3D.|Prepares models for 3D printers.|Prepara modelos para impresora 3D.
+Prepara impressões para Bambu Lab.|Prepares prints for Bambu Lab.|Prepara impresiones para Bambu Lab.
+Mouse e teclado Logitech G.|Logitech G mouse and keyboard.|Ratón y teclado Logitech G.
+Mouse, teclado e headset Razer.|Razer mouse, keyboard and headset.|Ratón, teclado y auriculares Razer.
+Periféricos SteelSeries.|SteelSeries peripherals.|Periféricos SteelSeries.
+Produtividade|Productivity|Productividad
+Notas, tarefas e bases de dados.|Notes, tasks and databases.|Notas, tareas y bases de datos.
+Notas guardadas no seu PC.|Notes kept on your PC.|Notas guardadas en tu PC.
+Documentos e planilhas de graça.|Free documents and spreadsheets.|Documentos y hojas de cálculo gratis.
+Word, Excel e PowerPoint. Precisa de assinatura.|Word, Excel and PowerPoint. Needs a subscription.|Word, Excel y PowerPoint. Necesita suscripción.
+Arquivos na nuvem.|Files in the cloud.|Archivos en la nube.
+Criação 3D gratuita.|Free 3D creation.|Creación 3D gratis.
+Guarda senhas com criptografia.|Keeps passwords encrypted.|Guarda contraseñas con cifrado.
+Procura vírus que escaparam.|Looks for viruses that slipped through.|Busca virus que se escaparon.
+VPN com plano gratuito.|VPN with a free plan.|VPN con plan gratis.
+VPN com plano gratuito limitado.|VPN with a limited free plan.|VPN con plan gratis limitado.
+VPN paga, sem cadastro de email.|Paid VPN, no email sign-up.|VPN de pago, sin registro de correo.
+VPN paga.|Paid VPN.|VPN de pago.
+Liga seus aparelhos em uma rede privada.|Connects your devices in a private network.|Conecta tus aparatos en una red privada.
+Cliente VPN de código aberto.|Open-source VPN client.|Cliente VPN de código abierto.
+APLICATIVO|APP|APLICACIÓN
+Idioma|Language|Idioma
+Tema|Theme|Tema
+Escuro|Dark|Oscuro
+Claro|Light|Claro
+Fundo escuro ou claro.|Dark or light background.|Fondo oscuro o claro.
+Cor do programa|Program color|Color del programa
+Ativado|On|Activado
+Desativado|Off|Desactivado
+Versão {0}|Version {0}|Versión {0}
+OUTROS|OTHER|OTROS
+Backups antigos|Old backups|Copias antiguas
+Cópias do registro feitas antes de cada limpeza: 1 cópia, {0}. Ficam em|Registry copies made before each cleanup: 1 copy, {0}. They are in|Copias del registro hechas antes de cada limpieza: 1 copia, {0}. Están en
+Cópias do registro feitas antes de cada limpeza: {0} cópias, {1}. Ficam em|Registry copies made before each cleanup: {0} copies, {1}. They are in|Copias del registro hechas antes de cada limpieza: {0} copias, {1}. Están en
+Roxo|Purple|Morado
+Azul|Blue|Azul
+Ciano|Cyan|Cian
+Verde|Green|Verde
+Amarelo|Yellow|Amarillo
+Laranja|Orange|Naranja
+Vermelho|Red|Rojo
+Rosa|Pink|Rosa
+Branco|White|Blanco
+Prata|Silver|Plata
+Menos dados seus guardados pela Microsoft.|Less of your data kept by Microsoft.|Menos datos tuyos guardados por Microsoft.
+Apps e o Windows não veem sua localização.|Apps and Windows do not see your location.|Las apps y Windows no ven tu ubicación.
+Notebook gasta menos bateria suspenso.|A laptop uses less battery while asleep.|El portátil gasta menos batería suspendido.
+O Wi-Fi Sense já foi removido das versões atuais. Em Windows atualizado, quase não muda nada.|Wi-Fi Sense was already removed from current versions. On an updated Windows, it changes almost nothing.|Wi-Fi Sense ya se quitó de las versiones actuales. En un Windows actualizado, casi no cambia nada.
+Cancelar|Cancel|Cancelar
+Recomendados|Recommended|Recomendados
+Interface Limpa|Clean Interface|Interfaz Limpia
+Meus presets|My presets|Mis presets
+Novo preset|New preset|Nuevo preset
+Meu preset|My preset|Mi preset
+Preset salvo|Preset saved|Preset guardado
+Preset atualizado|Preset updated|Preset actualizado
+Remover marcados|Remove selected|Quitar marcados
+Remove o app|Removes the|Quita la app
+Entendi, remover|Got it, remove|Entendido, quitar
+Entendi|Got it|Entendido
+Deixar assim|Leave as is|Dejar así
+Religar|Turn back on|Reactivar
+Continuar|Continue|Continuar
+Aplicando...|Applying...|Aplicando...
+Removendo...|Removing...|Quitando...
+Pontos|Points|Puntos
+Encerrar|Quit|Salir

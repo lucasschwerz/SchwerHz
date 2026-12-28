@@ -1,0 +1,100 @@
+Exige administrador.|Needs administrator.|Requiere administrador.
+Lixeira (apaga definitivamente)|Recycle Bin (deletes for good)|Papelera (borra definitivamente)
+Última limpeza automática: {0}|Last automatic cleanup: {0}|Última limpieza automática: {0}
+Nova versão {0}|New version {0}|Nueva versión {0}
+Versão atual: v{0} → disponível: {1}|Current version: v{0} → available: {1}|Versión actual: v{0} → disponible: {1}
+Baixar e verificar|Download and check|Descargar y verificar
+1 item selecionado|1 item selected|1 elemento seleccionado
+{0} itens selecionados|{0} items selected|{0} elementos seleccionados
+Arquivos encontrados|Files found|Archivos encontrados
+Esvaziar a Lixeira automaticamente|Empty the Recycle Bin automatically|Vaciar la Papelera automáticamente
+Será limpo: {0}.{1}|Will be cleaned: {0}.{1}|Se limpiará: {0}.{1}
+Instalando... pode levar alguns minutos|Installing... it may take a few minutes|Instalando... puede tardar unos minutos
+Abrindo o site oficial...|Opening the official website...|Abriendo el sitio oficial...
+Instalado!|Installed!|¡Instalado!
+Nada urgente encontrado|Nothing urgent found|No se encontró nada urgente
+Pede administrador|Needs administrator|Pide administrador
+Pede administrador.|Needs administrator.|Pide administrador.
+{0} liberados|{0} freed|{0} liberados
+DNS trocado|DNS changed|DNS cambiado
+Abrir {0}|Open {0}|Abrir {0}
+Preset criado|Preset created|Preset creado
+Procurando dispositivos...|Looking for devices...|Buscando dispositivos...
+Procurando mouse e teclado...|Looking for mouse and keyboard...|Buscando ratón y teclado...
+Leva alguns segundos.|Takes a few seconds.|Tarda unos segundos.
+Instalada: {0}|Installed: {0}|Instalada: {0}
+Analisou a BIOS|Checked the BIOS|Analizó la BIOS
+Procurando caches nos seus programas...|Looking for caches in your programs...|Buscando cachés en tus programas...
+Parte não terminou: {0}|Some did not finish: {0}|Una parte no terminó: {0}
+O Windows Update|Windows Update|Windows Update
+Chipset, Wi-Fi e vídeo integrado.|Chipset, Wi-Fi and integrated graphics.|Chipset, Wi-Fi y gráficos integrados.
+Baixando e instalando... pode levar alguns minutos.|Downloading and installing... it may take a few minutes.|Descargando e instalando... puede tardar unos minutos.
+Driver atualizado|Driver updated|Controlador actualizado
+O Windows Update recusou|Windows Update refused|Windows Update lo rechazó
+Modo MSI: {0}|MSI mode: {0}|Modo MSI: {0}
+1 entrada|1 entry|1 entrada
+{0} entradas|{0} entries|{0} entradas
+1 chave|1 key|1 clave
+{0} chaves|{0} keys|{0} claves
+Apaga configurações de rede feitas à mão, como IP fixo, e pode afetar VPN. O Wi-Fi salvo continua. Reinicie o PC depois.|Deletes network settings made by hand, such as a fixed IP, and may affect VPNs. Saved Wi-Fi stays. Restart the PC afterwards.|Borra configuraciones de red hechas a mano, como IP fija, y puede afectar a la VPN. El Wi-Fi guardado continúa. Reinicia el PC después.
+Instalando {0}|Installing {0}|Instalando {0}
+Removeu o app Xbox e a Game Bar|Removed the Xbox app and Game Bar|Quitó la app Xbox y la Game Bar
+Entendi, desbloquear|Got it, unlock|Entendido, desbloquear
+Desbloquear|Unlock|Desbloquear
+{0} o modo MSI|{0} MSI mode|{0} el modo MSI
+Como funciona o timer|How the timer works|Cómo funciona el temporizador
+Esvaziar a Lixeira?|Empty the Recycle Bin?|¿Vaciar la Papelera?
+Registro limpo|Registry cleaned|Registro limpio
+Drivers desatualizados|Drivers out of date|Controladores desactualizados
+Lista salva|List saved|Lista guardada
+Cache limpo|Cache cleared|Caché limpia
+Sombras desligadas|Shadows off|Sombras desactivadas
+Sombras e reflexos desligados|Shadows and reflections off|Sombras y reflejos desactivados
+1 teste|1 test|1 prueba
+Limpeza rápida: {0} {1}|Quick cleanup: {0} {1}|Limpieza rápida: {0} {1}
+Instalou "{0}"|Installed "{0}"|Instaló "{0}"
+Aplicativo desconhecido.|Unknown app.|Aplicación desconocida.
+Atualizou o driver "{0}"|Updated driver "{0}"|Actualizó el controlador "{0}"
+Memória {0} rodando a {1} MHz, mas o pente informa {2} MHz.{3}|{0} memory running at {1} MHz, but the stick reports {2} MHz.{3}|Memoria {0} funcionando a {1} MHz, pero el módulo informa {2} MHz.{3}
+Memória {0} rodando a {1} MHz, mas o pente informa {2} MHz.|{0} memory running at {1} MHz, but the stick reports {2} MHz.|Memoria {0} funcionando a {1} MHz, pero el módulo informa {2} MHz.
+Memória {0} a {1} MHz, que é a velocidade padrão do tipo.{2}|{0} memory at {1} MHz, which is the default speed for its type.{2}|Memoria {0} a {1} MHz, que es la velocidad normal de su tipo.{2}
+Memória {0} a {1} MHz, que é a velocidade padrão do tipo.|{0} memory at {1} MHz, which is the default speed for its type.|Memoria {0} a {1} MHz, que es la velocidad normal de su tipo.
+Último Diagnóstico de Memória do Windows: {0}|Last Windows Memory Diagnostic: {0}|Último Diagnóstico de memoria de Windows: {0}
+{0} Último Diagnóstico de Memória do Windows: {1}|{0} Last Windows Memory Diagnostic: {1}|{0} Último Diagnóstico de memoria de Windows: {1}
+Redirecionamentos demais|Too many redirects|Demasiadas redirecciones
+Tempo esgotado|Timed out|Tiempo agotado
+Abriu "{0}"|Opened "{0}"|Abrió "{0}"
+Abriu "{0}" com o Modo Jogo|Opened "{0}" with Game Mode|Abrió "{0}" con el Modo Juego
+Trocou o DNS|Changed the DNS|Cambió el DNS
+Reiniciou o som|Restarted the sound|Reinició el sonido
+Reiniciou o Bluetooth|Restarted Bluetooth|Reinició el Bluetooth
+Aplicou|Applied|Aplicó
+Desfez|Undid|Deshizo
+Ligou|Turned on|Activó
+Desligou|Turned off|Desactivó
+Ligou o Modo Jogo ({0})|Turned on Game Mode ({0})|Activó el Modo Juego ({0})
+Desligou o Modo Jogo ({0})|Turned off Game Mode ({0})|Desactivó el Modo Juego ({0})
+Boot, CSM: desligue|Boot, CSM: turn it off|Boot, CSM: desactívalo
+Ai Tweaker, Ai Overclock Tuner: DOCP ou EXPO|Ai Tweaker, Ai Overclock Tuner: DOCP or EXPO|Ai Tweaker, Ai Overclock Tuner: DOCP o EXPO
+Tweaker, Extreme Memory Profile ou EXPO|Tweaker, Extreme Memory Profile or EXPO|Tweaker, Extreme Memory Profile o EXPO
+Tweaker ou Settings, AMD Overclocking|Tweaker or Settings, AMD Overclocking|Tweaker o Settings, AMD Overclocking
+OC Tweaker ou Advanced, AMD Overclocking|OC Tweaker or Advanced, AMD Overclocking|OC Tweaker o Advanced, AMD Overclocking
+Escolha o perfil 1.|Choose profile 1.|Elige el perfil 1.
+Ligue "Above 4G Decoding" e depois "Re-Size BAR Support". O CSM precisa estar desligado.|Turn on "Above 4G Decoding" and then "Re-Size BAR Support". CSM must be off.|Activa "Above 4G Decoding" y después "Re-Size BAR Support". El CSM debe estar desactivado.
+Ligue o fTPM ou o PTT.|Turn on fTPM or PTT.|Activa fTPM o PTT.
+Desligue o CSM.|Turn off CSM.|Desactiva el CSM.
+PBO e Curve Optimizer|PBO and Curve Optimizer|PBO y Curve Optimizer
+Economiza poucos segundos|Saves a few seconds|Ahorra pocos segundos
+Corrige bugs e compatibilidade|Fixes bugs and compatibility|Corrige errores y compatibilidad
+Cuidado:|Careful:|Cuidado:
+Nada ficou alterado.|Nothing was left changed.|Nada quedó cambiado.
+{0} Nada ficou alterado.|{0} Nothing was left changed.|{0} Nada quedó cambiado.
+{0} Parte do ajuste ficou aplicada; use a aba Restaurar.|{0} Part of the tweak was applied; use the Restore tab.|{0} Parte del ajuste quedó aplicada; usa la pestaña Restaurar.
+Falhou|Failed|Falló
+Escolha o .exe do jogo|Choose the game's .exe|Elige el .exe del juego
+Virgínia|Virginia|Virginia
+Atlanta|Atlanta|Atlanta
+Londres|London|Londres
+Estocolmo|Stockholm|Estocolmo
+Madri|Madrid|Madrid
+CS2 ({0})|CS2 ({0})|CS2 ({0})

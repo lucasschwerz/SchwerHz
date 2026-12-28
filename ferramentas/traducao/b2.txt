@@ -1,0 +1,323 @@
+0|Português|Português
+1|Lilac|Lila
+2|Lime|Lima
+3|mouse button (mouse1)|botón del ratón (mouse1)
+4|mouse button (mouse2)|botón del ratón (mouse2)
+5|middle mouse button (mouse3)|botón central del ratón (mouse3)
+6|side mouse button (mouse4)|botón lateral del ratón (mouse4)
+7|side mouse button (mouse5)|botón lateral del ratón (mouse5)
+8|mouse wheel up|rueda del ratón hacia arriba
+9|mouse wheel down|rueda del ratón hacia abajo
+10|{0} takes out the molotov/incendiary|{0} saca el molotov/incendiaria
+11|{0} switches the radar zoom between 1 and 0.4|{0} alterna el zoom del radar entre 1 y 0.4
+12|{0} hold to talk in voice chat|{0} mantén para hablar en el chat de voz
+13|{0} throws again the last grenade you threw, same as before|{0} vuelve a lanzar la última granada que lanzaste, igual que antes
+14|{0} raises game speed from 1 to 11 in steps of 10|{0} aumenta la velocidad del juego de 1 a 11 en pasos de 10
+15|Speed not reported|Frecuencia no informada
+16|Default mode|Modo predeterminado
+17|RAM speed|Frecuencia de la RAM
+18|The name after +exec is what you type in "Cfg name" (the main config field follows it). Steam → Library → CS2 → Properties → General → Launch options|El nombre después de +exec es el que escribas en "Nombre de la cfg" (el campo de la config principal lo sigue). Steam → Biblioteca → CS2 → Propiedades → General → Opciones de lanzamiento
+19|Click the key and press the new button (keyboard, mouse or wheel). Esc cancels. Option off: the cfg does not include that bind.|Haz clic en la tecla y pulsa el nuevo botón (teclado, ratón o rueda). Esc cancela. Opción desactivada: la cfg no incluye esa bind.
+21|Rolling the mouse wheel jumps (bhop).|Girar la rueda del ratón salta (bhop).
+22|One key switches the radar zoom between 1 and 0.4.|Una tecla alterna el zoom del radar entre 1 y 0.4.
+23|GENERAL|GENERAL
+24|PERFORMANCE|RENDIMIENTO
+25|SECURITY|SEGURIDAD
+26|Temporary files|Archivos temporales
+27|User temp (the system one only as administrator).|Temp del usuario (la del sistema solo con administrador).
+28|Windows Update cache|Caché de Windows Update
+29|Choose what automatic cleanup removes. The frequency is in "Repeat", at the top of the page. It runs in the background while the program is in the tray and checks the schedule every 30 minutes.|Elige qué quita la limpieza automática. La frecuencia está en "Repetir", arriba en la página. Se ejecuta en segundo plano mientras el programa esté en la bandeja y revisa la agenda cada 30 minutos.
+30|Only runs automatically if you allow it here.|Solo se ejecuta automáticamente si lo autorizas aquí.
+31|Run now|Ejecutar ahora
+37|Could not detect the hardware. Try again or open as administrator.|No pude detectar el hardware. Inténtalo de nuevo o abre como administrador.
+39|GRAPHICS CARD|TARJETA GRÁFICA
+40|NETWORK|RED
+41|AUDIO|AUDIO
+42|Open Windows Update|Abrir Windows Update
+46|Check finished|Análisis terminado
+47|Ready to check|Listo para analizar
+48|Start check|Iniciar análisis
+61|The check failed.|El análisis falló.
+66|Startup|Inicio
+67|Start with Windows|Iniciar con Windows
+69|Always open as administrator|Abrir siempre como administrador
+71|Updates|Actualizaciones
+72|Current version: v{0}. The program downloads the installer from the GitHub Release, checks the SHA-256 checksum and only then installs. Your settings are kept.|Versión actual: v{0}. El programa descarga el instalador de la Release de GitHub, comprueba el checksum SHA-256 y solo entonces instala. Tu configuración se mantiene.
+73|Check for updates|Buscar actualizaciones
+74|Update|Actualización
+75|Close|Cerrar
+76|You already have the latest version (v{0}).|Ya tienes la versión más reciente (v{0}).
+77|Downloading update|Descargando actualización
+78|Do not close the program.|No cierres el programa.
+79|Could not update|No se pudo actualizar
+80|Nothing was changed in your installation.|Nada cambió en tu instalación.
+81|Try again|Intentar de nuevo
+82|Valid digital signature.|Firma digital válida.
+83|The installer has no digital signature; its authenticity comes from the checksum published on GitHub (HTTPS).|El instalador no tiene firma digital; la autenticidad viene del checksum publicado en GitHub (HTTPS).
+84|Ready to install|Listo para instalar
+85|SHA-256 checksum matches the one published in the Release.|El checksum SHA-256 coincide con el publicado en la Release.
+86|The program will close and the installer will open. Your settings are kept.|El programa se cerrará y se abrirá el instalador. Tu configuración se mantiene.
+87|Install now|Instalar ahora
+88|The Release has no SHA-256 checksum; automatic installation is blocked for safety.|La Release no tiene checksum SHA-256; la instalación automática está bloqueada por seguridad.
+89|See on the page|Ver en la página
+90|Critical|Crítico
+92|Luquinhas' settings|Configs de Luquinhas
+93|CS2 optimization|Optimización para CS2
+97|Search tweak...|Buscar ajuste...
+99|No tweaks found.|No se encontraron ajustes.
+100|Prefetch files|Archivos de Prefetch
+101|Thumbnail cache|Caché de miniaturas
+102|No item selected|Ningún elemento seleccionado
+105|Last cleanup|Última limpieza
+107|Could not change it.|No se pudo cambiar.
+108|The program will open together with Windows.|El programa se abrirá junto con Windows.
+109|Startup with Windows turned off.|Inicio con Windows desactivado.
+110|The program will no longer ask for administrator when opening.|El programa ya no pedirá administrador al abrir.
+111|Done! It will always open as administrator.|¡Listo! Siempre se abrirá como administrador.
+112|At each automatic cleanup, the Recycle Bin will be emptied and the files|En cada limpieza automática, la Papelera se vaciará y los archivos
+113|, without warning.|, sin aviso.
+114|Run cleanup now|Ejecutar limpieza ahora
+115|The Recycle Bin will be emptied.|La Papelera se vaciará.
+116|The installation failed.|La instalación falló.
+117|No new driver available on Windows Update.|No hay controladores nuevos en Windows Update.
+118|{0} CORES|{0} NÚCLEOS
+119|DISK|DISCO
+122|Run the check to see the result.|Ejecuta el análisis para ver el resultado.
+123|Run check|Ejecutar análisis
+124|Optimize your PC|Optimiza tu PC
+125|Open Tweaks|Abrir Ajustes
+128|VERSION|VERSIÓN
+129|TIME ON|TIEMPO ENCENDIDO
+130|DISK MODEL|MODELO DEL DISCO
+131|Never|Nunca
+132|Every day|Cada día
+133|Every 7 days|Cada 7 días
+134|Every 30 days|Cada 30 días
+135|Automatic frequency|Frecuencia automática
+136|What to clean automatically|Qué limpiar automáticamente
+137|Clear selection|Limpiar selección
+138|Select all|Seleccionar todo
+139|Cannot be undone|Irreversible
+140|Works in the background while the program is open or in the tray.|Funciona en segundo plano mientras el programa esté abierto o en la bandeja.
+141|Automation on|Automatización activada
+142|Automation off|Automatización desactivada
+143|Save automation|Guardar automatización
+144|Automation saved.|Automatización guardada.
+145|Could not save.|No se pudo guardar.
+146|Safe|Seguro
+147|Caution|Cuidado
+148|Risky|Arriesgado
+149|This tweak needs administrator permission. Use the "Restart as administrator" button at the top.|Este ajuste necesita permiso de administrador. Usa el botón "Reiniciar como administrador" de arriba.
+150|Could not apply.|No se pudo aplicar.
+151|The command ran, but the state did not change. It may need a restart.|El comando se ejecutó, pero el estado no cambió. Puede necesitar reinicio.
+152|Restart the PC for the tweak to take effect.|Reinicia el PC para que el ajuste surta efecto.
+153|already on|ya está activo
+154|needs administrator|necesita administrador
+155|The remaining recommended ones need administrator.|Los recomendados restantes necesitan administrador.
+156|Nothing to apply: everything is already on or not supported.|Nada que aplicar: todo ya está activo o no es compatible.
+157|Read and untick what you do not want. The ones marked|Lee y desmarca lo que no quieras. Los de
+158|may remove something you use, so they start unticked.|pueden quitar algo que usas, por eso empiezan desmarcados.
+159|Tick all|Marcar todos
+160|Risky tweaks, such as turning off the antivirus, never come in here. They can only be turned on by themselves, in their own tab.|Los ajustes arriesgados, como desactivar el antivirus, nunca entran aquí. Solo se activan solos, en su pestaña.
+161|{0} of {1} tweaks applied|{0} de {1} ajustes aplicados
+162|Could not open it.|No se pudo abrir.
+523|Today|Hoy
+524|Yesterday|Ayer
+525|automatic|automático
+526|History|Historial
+527|Can be undone now|Se puede deshacer ahora
+528|1 action|1 acción
+529|{0} actions|{0} acciones
+530|Nothing in the last 30 days|Nada en los últimos 30 días
+531|old version|versión antigua
+532|Goes back to the value your PC had before.|Vuelve al valor que tenía tu PC antes.
+533|Nothing to show here.|Nada que mostrar aquí.
+534|Reading Windows restore points...|Leyendo los puntos de Windows...
+535|No restore point saved on this PC.|Ningún punto guardado en este PC.
+536|Everything the program did in the last 30 days, with the way back|Todo lo que el programa hizo en los últimos 30 días, con el camino de vuelta
+537|GO BACK|VOLVER ATRÁS
+538|Go back whenever you want|Vuelve atrás cuando quieras
+539|Each tweak saves your PC's original value. The Windows restore point is a second safety net.|Cada ajuste guarda el valor original de tu PC. El punto de restauración de Windows es una segunda garantía.
+540|1 action in 30 days|1 acción en 30 días
+541|{0} actions in 30 days|{0} acciones en 30 días
+542|Undo all tweaks|Deshacer todos los ajustes
+543|{0}Create restore point|{0}Crear punto de restauración
+544|Restore points|Puntos de restauración
+545|Named point|Punto con nombre
+546|Open Windows System Restore|Abrir Restaurar sistema de Windows
+547|1 on now|1 activado ahora
+548|{0} on now|{0} activados ahora
+549|Goes back to what the driver chose. Restart afterwards.|Vuelve a lo que eligió el controlador. Reinicia después.
+550|The program only reads the BIOS, so there is nothing of its own to undo there.|El programa solo lee la BIOS, así que no hay nada suyo que deshacer allí.
+551|1 registry copy|1 copia del registro
+552|{0} registry copies|{0} copias del registro
+553|Files deleted by the cleanup do not come back.|Los archivos borrados por la limpieza no vuelven.
+554|Games and Game Mode|Juegos y Modo Juego
+555|1 game with tweaks|1 juego con ajustes
+556|{0} games with tweaks|{0} juegos con ajustes
+557|CS2 video|Vídeo de CS2
+558|Changed by test version 1.5.0.|Cambiado por la versión de prueba 1.5.0.
+559|Game Mode is turned off in the Games tab.|El Modo Juego se desactiva en la pestaña Juegos.
+560|Go back to the previous driver|Volver al controlador anterior
+561|In Device Manager: double-click the device, Driver tab, "Roll Back Driver".|En el Administrador de dispositivos: doble clic en el aparato, pestaña Controlador, "Revertir al controlador anterior".
+562|Reinstall an app from the Apps tab.|Vuelve a instalar una app desde la pestaña Aplicaciones.
+563|The history stays only on this PC and deletes itself after 30 days.|El historial queda solo en este PC y se borra solo después de 30 días.
+564|Delete history|Borrar historial
+565|Windows used the point from the last 24 hours.|Windows usó el punto de las últimas 24 horas.
+566|Windows did not create the point. System Protection may be off.|Windows no creó el punto. La Protección del sistema puede estar desactivada.
+567|Disk Cleanup|Liberador de espacio
+568|The classic Windows tool to free up space.|La herramienta clásica de Windows para liberar espacio.
+569|Storage Sense|Sensor de almacenamiento
+570|Windows deletes files it no longer uses by itself.|Windows borra solo los archivos que ya no usa.
+571|System Information|Información del Sistema
+572|Full report on the parts and Windows.|Informe completo de las piezas y de Windows.
+573|Fast Startup|Inicio Rápido
+574|The PC starts faster because it does not shut down completely.|El PC arranca más rápido porque no se apaga por completo.
+575|Graphics Driver|Controlador Gráfico
+576|Restarts the graphics card when the picture freezes. The screen blinks.|Reinicia la tarjeta gráfica cuando la imagen se congela. La pantalla parpadea.
+577|Restart|Reiniciar
+578|Windows Search and Interface|Búsqueda e Interfaz de Windows
+579|Restarts the taskbar, Start and search. Open folders close.|Reinicia la barra, Inicio y la búsqueda. Las carpetas abiertas se cierran.
+580|Power Plan|Plan de Energía
+581|How the PC balances power and performance.|Cómo el PC equilibra energía y rendimiento.
+582|Clear DNS Cache|Limpiar Caché DNS
+583|Fixes a website that fails to open only on your PC.|Arregla un sitio que no abre solo en tu PC.
+584|Drops the current address. The internet goes down until you renew it.|Suelta la dirección actual. Internet se corta hasta que la renueves.
+585|The internet goes down now and only comes back when you click Renew IP.|Internet se corta ahora y solo vuelve cuando hagas clic en Renovar IP.
+586|Asks the router for a new address.|Pide una dirección nueva al router.
+587|Restarts the service when headphones or a controller will not connect.|Reinicia el servicio cuando los auriculares o el mando no conectan.
+588|System File Checker|Comprobador de Archivos del Sistema
+589|Finds and repairs Windows files. Takes 5 to 15 minutes.|Busca y repara archivos de Windows. Tarda de 5 a 15 minutos.
+590|DISM Repair|Reparación DISM
+591|Downloads from Microsoft what sfc could not repair.|Descarga de Microsoft lo que sfc no pudo reparar.
+592|Check Disk|Comprobar Disco
+593|Looks for errors on the Windows drive, with no restart.|Busca errores en el disco de Windows, sin reiniciar.
+594|Restart Audio Service|Reiniciar Servicio de Audio
+595|When sound disappears or the microphone stops.|Cuando se va el sonido o el micrófono deja de funcionar.
+596|Reset Network|Restablecer Red
+597|Last resort for a broken internet connection. Needs a restart.|Último recurso para internet roto. Requiere reinicio.
+598|High performance|Alto rendimiento
+599|Power saver|Ahorro de energía
+600|Automatic|Automático
+601|The DNS your provider gives you.|El DNS que te da tu proveedor.
+602|1.1.1.1. Fast and focused on privacy.|1.1.1.1. Rápido y centrado en la privacidad.
+603|8.8.8.8. The best known.|8.8.8.8. El más conocido.
+604|9.9.9.9. Blocks scam websites.|9.9.9.9. Bloquea sitios de estafa.
+605|94.140.14.14. Blocks some ads.|94.140.14.14. Bloquea parte de los anuncios.
+606|Windows did not accept the plan.|Windows no aceptó el plan.
+607|Power plan changed|Plan de energía cambiado
+608|One-click fixes and Windows tools|Arreglos y herramientas de Windows con un clic
+609|No connection|Sin conexión
+610|It can make websites open faster or block scams. It does not change your ping in a match.|Puede hacer que los sitios abran más rápido o bloquear estafas. No cambia el ping en la partida.
+611|Another plan|Otro plan
+612|Reading installed programs...|Leyendo los programas instalados...
+613|Install several programs at once, straight from the official source|Instala varios programas a la vez, directo de la fuente oficial
+614|winget not found|winget no encontrado
+615|Install selected|Instalar seleccionados
+616|Search program...|Buscar programa...
+617|Want to remove the apps that come with Windows? Use "Remove Windows Bloatware", in the Tweaks tab.|¿Quieres quitar las apps que vienen con Windows? Usa "Quitar el Bloatware de Windows", en la pestaña Ajustes.
+618|Open now|Abrir ahora
+619|No programs found.|No se encontraron programas.
+620|Install selected ({0})|Instalar seleccionados ({0})
+621|Install 1 program|Instalar 1 programa
+622|Install {0} programs|Instalar {0} programas
+623|Installation uses Microsoft's winget and downloads from each maker. You accept their terms of use.|La instalación usa winget, de Microsoft, y descarga del fabricante de cada uno. Aceptas sus términos de uso.
+624|{0} of {1}. It may take a few minutes. Do not close the program.|{0} de {1}. Puede tardar unos minutos. No cierres el programa.
+625|Stop after this one|Parar después de este
+626|Some were not installed|Algunos no se instalaron
+627|All done|Todo listo
+628|You stopped the queue.|Paraste la cola.
+629|The selected programs were installed or had their official website opened.|Los programas marcados se instalaron o se abrió su sitio oficial.
+630|Remove Windows apps|Quitar apps de Windows
+631|None of these apps is installed. Your Windows is already clean.|Ninguna de esas apps está instalada. Tu Windows ya está limpio.
+632|Nothing goes without your OK. To go back, reinstall from the Microsoft Store.|Nada sale sin tu confirmación. Para volver atrás, reinstala desde Microsoft Store.
+633|Basic|Básico
+634|Removing... it may take a minute.|Quitando... puede tardar un minuto.
+635|Removed {0} Windows apps|Quitó {0} apps de Windows
+636|1 app removed|1 app quitada
+637|{0} apps removed|{0} apps quitadas
+638|Gaming apps removed|Apps de juegos quitadas
+639|Windows did not remove everything.|Windows no quitó todo.
+640|Make the program your own|Deja el programa a tu gusto
+641|User name|Nombre de usuario
+642|What the program calls you on the home screen.|Cómo te llama el programa en la pantalla de inicio.
+643|Type your name|Escribe tu nombre
+644|Use the Windows name|Usar el nombre de Windows
+645|Changes right away, on every screen.|Cambia al momento, en todas las pantallas.
+646|App animations|Animaciones de la app
+647|Motion when switching tabs, in the menu and on the cards. Does not depend on Windows animations.|Movimiento al cambiar de pestaña, en el menú y en las tarjetas. No depende de las animaciones de Windows.
+648|Tweak watcher|Vigilante de ajustes
+649|Check now|Comprobar ahora
+650|Show tray icon|Mostrar icono en la bandeja
+651|The icon near the clock. Without it, closing the window ends the program, and automatic Game Mode stops.|El icono cerca del reloj. Sin él, cerrar la ventana termina el programa y el Modo Juego automático se detiene.
+652|Takes effect next time you open it.|Vale al abrir de nuevo.
+653|Opens hidden in the tray when you sign in to Windows, without administrator permission.|Se abre oculto en la bandeja cuando entras en Windows, sin permiso de administrador.
+654|Keep running in the background|Seguir abierto en segundo plano
+655|Closing the window keeps the program in the tray. Automatic Game Mode and scheduled cleanup need this.|Cerrar la ventana deja el programa en la bandeja. El Modo Juego automático y la limpieza programada lo necesitan.
+656|Always open as administrator|Abrir siempre como administrador
+657|Asks for Windows permission when opening, so all tweaks work.|Pide permiso de Windows al abrir, para que todos los ajustes funcionen.
+658|App telemetry|Telemetría de la app
+659|Logs errors on this PC only.|Anota errores solo en este PC.
+660|Nothing is sent over the internet.|Nada se envía por internet.
+661|If something goes wrong, save the report and send it to whoever is helping you.|Si algo sale mal, guarda el informe y envíalo a quien te vaya a ayudar.
+662|Save report|Guardar informe
+663|UPDATES|ACTUALIZACIONES
+664|Looks for the newest version on GitHub and checks the file before installing.|Busca la versión más nueva en GitHub y comprueba el archivo antes de instalar.
+665|See what changed in each version.|Mira qué cambió en cada versión.
+666|See what's new|Ver novedades
+667|1 copy|1 copia
+668|copies|copias
+669|Registry copies made before each cleanup{0}. They are in|Copias del registro hechas antes de cada limpieza{0}. Están en
+670|Delete backups|Eliminar copias
+671|Clear program cache|Limpiar caché del programa
+672|Saved icons and error logs{0}. Tweaks and undo are not touched.|Iconos guardados y registros de error{0}. Los ajustes y el deshacer no se tocan.
+673|Open logs folder|Abrir carpeta de registros
+674|Clear system information cache|Limpiar caché de información del sistema
+675|Reads the PC's parts again. Use it after swapping one.|Lee de nuevo las piezas del PC. Úsalo después de cambiar una.
+676|Unlock with care|Desbloquear con cuidado
+677|These tweaks can cause instability or remove Windows features. They only show up now: each one still asks before turning on.|Estos ajustes pueden causar inestabilidad o quitar funciones de Windows. Solo aparecen ahora: cada uno todavía pregunta antes de activarse.
+678|Turn off|Desactivar
+679|Turn on|Activar
+680|May reduce delay when the part shares its line with others. If it came on already, leave it as it is.|Puede reducir el retraso cuando la pieza comparte la línea con otras. Si ya venía activado, déjalo como está.
+681|: on an old part, turning it on can make it stop working until you undo it, even in safe mode. Takes effect after a restart.|: en una pieza antigua, activarlo puede hacer que deje de funcionar hasta que lo deshagas, incluso en modo seguro. Vale después de reiniciar.
+682|Change made. Restart the PC.|Cambio hecho. Reinicia el PC.
+683|Optimizing... on a hard drive it can take hours.|Optimizando... en HDD puede tardar horas.
+684|Drive optimized|Disco optimizado
+685|Timer at the minimum while the program is open|Temporizador al mínimo mientras el programa esté abierto
+686|Timer back to default|Temporizador de vuelta al valor normal
+687|Windows did not accept the timer.|Windows no aceptó el temporizador.
+688|The timer says how often Windows wakes up to work. The smaller it is, the more often.|El temporizador dice cada cuánto tiempo Windows se despierta para trabajar. Cuanto menor, más veces.
+689|CS2 already asks for 1 ms by itself, so going to 0.5 ms usually changes little or nothing. The processor rests less and uses a bit more power.|CS2 ya pide 1 ms por su cuenta, así que pasar a 0,5 ms suele cambiar poco o nada. El procesador descansa menos y gasta un poco más de energía.
+690|On Windows 11, a program's request only applies to itself. For it to apply to games, turn on "Global Timer Resolution", in the CPU tab, and restart.|En Windows 11, la petición de un programa solo vale para él mismo. Para que valga en los juegos, activa "Resolución de Temporizador Global", en la pestaña CPU, y reinicia.
+691|Files in the Recycle Bin are deleted for good and do not come back.|Los archivos de la Papelera se borran para siempre y no vuelven.
+692|Delete|Borrar
+693|{0} of {1} items cleaned|{0} de {1} elementos limpiados
+694|Clean the registry|Limpiar el registro
+695|1 history list|1 lista de historial
+696|{0} history lists|{0} listas de historial
+697|{0}. A copy is saved and can be brought back in the Restore tab.|{0}. Se guarda una copia y vuelve desde la pestaña Restaurar.
+698|1 driver has a new version|1 controlador tiene versión nueva
+699|{0} drivers have a new version|{0} controladores tienen versión nueva
+700|The check failed.|La verificación falló.
+701|newer version|versión más nueva
+702|Update one at a time. That way, if something gets worse, you know which one it was.|Actualiza uno a la vez. Así, si algo empeora, sabes cuál fue.
+703|Point name|Nombre del punto
+704|Type a name.|Escribe un nombre.
+705|Take the PC back to this point?|¿Volver el PC a este punto?
+706|restarts now|se reinicia ahora
+707|Restart and go back|Reiniciar y volver
+708|Bring back this registry copy?|¿Devolver esta copia del registro?
+709|The entries deleted in that cleanup go back to their place.|Las entradas borradas en esa limpieza vuelven a su lugar.
+710|Copy brought back|Copia devuelta
+711|The list of what was done goes away. The undo buttons stay.|Desaparece la lista de lo que se hizo. Los botones de deshacer continúan.
+712|Windows does not report this state on this PC.|Windows no informa ese estado en este PC.
+713|Running in another window. Do not close it until it finishes.|Ejecutándose en otra ventana. No la cierres hasta que termine.
+714|Done!|¡Listo!
+715|Tick the programs you want in the list.|Marca los programas que quieres poner en la lista.
+716|Using the Windows name|Usando el nombre de Windows
+717|Close the program completely and open it again for it to take effect.|Cierra el programa por completo y ábrelo de nuevo para que valga.
+718|Report saved. Your account name was replaced with "usuario".|Informe guardado. El nombre de tu cuenta se cambió por "usuario".
+720|After that, what the registry cleanups deleted can no longer be brought back. Undoing tweaks keeps working.|Después de eso, ya no se puede devolver lo que borraron las limpiezas del registro. Deshacer los ajustes sigue funcionando.
+721|Delete|Eliminar
+722|Backups deleted|Copias eliminadas
+723|Information read again|Información leída de nuevo

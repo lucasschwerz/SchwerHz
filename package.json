@@ -41,6 +41,8 @@
       "**/*",
       "!test",
       "!docs",
+      "!ferramentas",
+      "!CLAUDE.md",
       "!.github",
       "!out",
       "!antiga-exe",
