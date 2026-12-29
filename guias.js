@@ -8,17 +8,18 @@ const compOf = x => COMP.find(c => (c.app && x.app === c.app) || c.re.test(Strin
 
 const VS = ['vs', 3, 'b', 'V-Sync desligado', 'Ligado, ele prende o jogo na taxa do monitor e soma atraso no mouse.', 'A imagem pode aparecer cortada em movimentos rápidos. Monitor com G-Sync ou FreeSync reduz isso.'];
 const RX = ['rx', 1, 'c', 'NVIDIA Reflex em "Ligado + Boost"', 'Não é para FPS: corta o atraso entre o clique e o tiro.', 'A média pode cair de 1 a 3% em troca de menos atraso.', p => p.gv !== 'amd'];
+const RXC = ['rx', 1, 'c', 'NVIDIA Reflex em "Ativado", sem o Boost', RX[4], 'O Boost segura a placa no máximo o tempo todo: gasta mais energia, e a média pode cair.', RX[6]]; // no CS2, a aba Vídeo recomenda o mesmo
 const AL = ['al', 1, 'c', 'AMD Anti-Lag 2 ligado', 'Não é para FPS: corta o atraso entre o clique e o tiro.', 'A média pode cair alguns por cento em troca de menos atraso. Use só a opção de dentro do jogo.', p => p.gv === 'amd'];
 const GUIAS = {
   cs2: [
     ['res', 3, 'g', 'Resolução menor, como 1280x960', 'É a mudança que mais rende quando a placa de vídeo limita. Em um teste, passou de 20%.', 'A imagem perde nitidez e, em 4:3, você vê menos dos lados. Com placa forte e processador fraco, quase não muda.'],
     VS,
     ['aa', 3, 'g', 'Anti-aliasing (MSAA) em 2x ou desligado', 'Em 8x é uma das opções mais pesadas do jogo. Em um teste, tirar rendeu 13%.', 'As bordas ficam serrilhadas, e quem está longe fica mais difícil de ver. O 2x é o meio-termo.'],
-    ['sh', 3, 'b', 'Sombras globais no Baixo ou Médio', 'Do Muito alto para o Baixo, um teste mediu 11% a mais.', 'Sombra de inimigo é informação. Muito profissional deixa no Alto por isso: se você usa sombra para jogar, mexa nas outras primeiro.'],
+    ['sh', 3, 'b', 'Sombras globais no Baixo', 'Do Muito alto para o Baixo, um teste mediu 11% a mais.', 'A borda da sombra fica mais áspera. Deixe "Sombras dinâmicas" em "Todas": é ela que mostra a sombra do inimigo.'],
     ['pt', 2, 'g', 'Partículas no Baixo', 'Aparece mais quando tem fumaça, fogo e tiro na tela, que é quando o FPS cai.', 'Fogo e explosões ficam mais simples.'],
     ['md', 2, 'g', 'Modelos e texturas no Baixo ou Médio', 'Alivia placa de vídeo com pouca memória.', 'Armas e paredes ficam com menos detalhe.'],
     ['ao', 2, 'g', 'Oclusão de ambiente desligada e HDR em Desempenho', 'Dois itens que pesam na placa sem ajudar a jogar.', 'O mapa fica com menos profundidade, e o HDR em Desempenho pode mostrar faixas de cor.'],
-    ['fs', 1, 'g', 'FidelityFX desligado, se a placa der conta', 'Só ligue se o FPS estiver baixo: ele desenha o jogo menor e amplia.', 'Ligado, a imagem fica borrada de longe.'], RX, AL],
+    ['fs', 1, 'g', 'FidelityFX desligado, se a placa der conta', 'Só ligue se o FPS estiver baixo: ele desenha o jogo menor e amplia.', 'Ligado, a imagem fica borrada de longe.'], RXC, AL],
   val: [
     ['mt', 3, 'c', 'Renderização multithread ligada', 'Divide o trabalho entre os núcleos. É o maior ganho do VALORANT, porque o jogo depende do processador.', 'A opção só aparece quando o processador aguenta. Em PC muito antigo pode oscilar: compare antes e depois.'],
     VS,

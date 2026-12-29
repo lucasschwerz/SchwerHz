@@ -26,8 +26,9 @@ window.addEventListener('message', async e => {
 function mseOpen() { clearTimeout(MSE.t); if (MSE.f && MSE.l !== S.lang && !MSE.n) mseShut(); /* trocou o idioma: abre de novo */ if (MSE.f) { mseSay('tema', mseVars()); return; } const f = document.createElement('iframe'); f.id = 'msef'; f.title = 'Mouse'; f.src = 'mouse/index.html' + (MSE.q || ''); MSE.vivo = 0; MSE.f = f; MSE.n = 0; MSE.l = S.lang; $('#main').append(f); }
 // tirar o quadro solta o mouse na hora: sem a aba na tela, o programa não fala com ele
 function mseShut() { clearTimeout(MSE.t); if (!MSE.f) return; MSE.f.remove(); MSE.f = null; MSE.n = 0; for (const id of MSE.ids) (MSE.api || api).hidClose(id); MSE.ids.clear(); for (const d of MSW.m.values()) if (d.opened) mswClose(d).catch(() => {}); }
+// a tela é pesada: só abre se a pessoa parar na aba. Quem está só passando não espera por ela
 const mseSync = () => {
-  const on = page === 'mouse' && !document.hidden; $('#main').classList.toggle('mse', page === 'mouse'); if (on) mseOpen(); if (MSE.f) MSE.f.hidden = page !== 'mouse';
+  const on = page === 'mouse' && !document.hidden; $('#main').classList.toggle('mse', page === 'mouse'); clearTimeout(MSE.a); if (on && MSE.f) mseOpen(); else if (on) MSE.a = setTimeout(mseOpen, 250); if (MSE.f) MSE.f.hidden = page !== 'mouse';
   clearTimeout(MSE.t); if (!on && MSE.f) MSE.t = setTimeout(mseShut, MSE.n ? 120000 : 1200); // mudanças ainda não gravadas: espera um pouco antes de esquecer
 };
 PG.mouse = () => '';

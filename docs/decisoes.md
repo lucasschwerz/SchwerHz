@@ -8,6 +8,7 @@ O que já foi conversado e resolvido, para ninguém refazer a mesma discussão. 
 - 1.5: aba Mouse com o OpenMouse (por isso a licença AGPL-3.0), aba Testes, entrada do mouse valendo na hora.
 - 1.6: treino de mira 3D em processo separado.
 - 1.6.3: nome SchwerHz, logo do hexágono com o S, vermelho como cor padrão e Início novo.
+- 1.6.4: aba Vídeo no CS2 (só orienta, com os nomes do menu do jogo), pulo no scroll por direção, Minecraft Launcher da Microsoft Store, a própria mira pelo código no treino, campo de visão na Sensibilidade (só nos jogos com fórmula conhecida) e aba Mouse sem travar ao abrir (só carrega se a pessoa parar nela).
 
 ## O Início
 - Diz o que segura o jogo **neste PC**, com o valor de agora e o botão que resolve.

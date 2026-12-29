@@ -1,0 +1,7 @@
+- **CS2, aba Vídeo:** o que escolher em cada opção gráfica para competir, com o motivo. Mostra o que ajuda a ver o inimigo, o que diminui o atraso e o que só deixa bonito. Você muda no jogo: o programa não mexe no vídeo do CS2.
+- **Pular no scroll:** agora dá para escolher se o pulo é rolando para cima, para baixo ou para os dois lados. Com um lado só, o outro volta a trocar de arma. Depois de escolher, clique em Instalar de novo.
+- **A sua mira no Treino de mira:** em Mira, Minha mira, cole o código do VALORANT ou do CS2 e treine com ela.
+- **Sensibilidade:** PUBG, Rust, ARC Raiders, Squad e Borderlands 3 agora têm o campo de visão, porque nesses jogos ele muda a conta. No PUBG em primeira pessoa, o valor antigo saía alto.
+- **Guia de FPS do CS2:** sombras globais e NVIDIA Reflex agora dizem o mesmo que a aba Vídeo.
+- **Aba Mouse:** não trava mais a janela por 1 segundo ao abrir. Se o seu mouse não tiver suporte, a tela explica o motivo.
+- **Correção:** o Minecraft Launcher instalado pela Microsoft Store não aparecia como instalado na aba Aplicativos.

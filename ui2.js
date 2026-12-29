@@ -79,9 +79,9 @@ async function setAuto(p) { S.auto = await api.autoSet(p); go('clean'); }
 async function loadHub() {
   if (!S.hub) S.hub = await api.hubList();
   hubRender(); loadIcons(S.hub.map(h => h.id)); // desenha já, sem esperar a lista de programas instalados
-  if (!S.appList) { try { S.appList = await api.appsList(); S.sel = new Set(); } catch {} hubMarks(); }
+  if (!S.appList || !S.loja) { const [a, l] = await Promise.all([S.appList ? null : api.appsList().catch(() => null), api.hubLoja().catch(() => [])]); S.loja = l; if (a) { S.appList = a; S.sel = new Set(); } hubMarks(); }
 }
-const hubInst = h => !!(h.m && (S.appList || []).some(a => new RegExp(h.m, 'i').test(a.n)));
+const hubInst = h => (S.loja || []).includes(h.id) || !!(h.m && (S.appList || []).some(a => new RegExp(h.m, 'i').test(a.n)));
 function hubMarks() { // coloca o selo "Instalado" sem redesenhar a tela (evita piscar)
   if (page !== 'apps' || S.appTab !== 'hub' || !S.hub) return;
   document.querySelectorAll('#hubbox .hc[data-hid] .top').forEach(t => { const h = S.hub.find(x => x.id === t.parentNode.dataset.hid); if (h && hubInst(h) && !t.querySelector('.bd')) { t.insertAdjacentHTML('beforeend', '<span class="bd ok">Instalado</span>'); i18n(t); } });

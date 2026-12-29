@@ -19,7 +19,7 @@ contextBridge.exposeInMainWorld('api', {
   bloatRemove: ids => r.invoke('bloat:remove', ids),
   tweaksState: () => r.invoke('tweaks:state'),
   autoGet: () => r.invoke('auto:get'), autoSet: p => r.invoke('auto:set', p), autoRun: () => r.invoke('auto:run'),
-  hubList: () => r.invoke('hub:list'), hubInstall: id => r.invoke('hub:install', id), hubOpen: id => r.invoke('hub:open', id),
+  hubList: () => r.invoke('hub:list'), hubLoja: () => r.invoke('hub:loja'), hubInstall: id => r.invoke('hub:install', id), hubOpen: id => r.invoke('hub:open', id),
   driversScan: () => r.invoke('drivers:scan'), drvCheck: () => r.invoke('drivers:check'), drvFreq: f => r.invoke('drivers:freq', f), drvInstall: k => r.invoke('drivers:install', k), driversOpen: k => r.invoke('drivers:open', k),
   healthFull: () => r.invoke('health:full'), onHealth: f => r.on('health:progress', (_e, d) => f(d)),
   updInfo: () => r.invoke('update:info'), updInstall: () => r.invoke('update:install'), updApply: () => r.invoke('update:apply'), updCancel: () => r.invoke('update:cancel'), onUpd: f => r.on('upd:progress', (_e, d) => f(d)),

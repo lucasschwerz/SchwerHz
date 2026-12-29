@@ -192,9 +192,11 @@ let launchBox=()=>'',launchSync=()=>{},backupRows=()=>''; // definidas em telas6
 const cname=()=>(S.cfgName||'').replace(/[^\w-]/g,'');
 const tname=()=>(S.tName||'').replace(/[^\w-]/g,'');
 const DEF_O={jump:true,radar:true};
-const DEF_B={console:'`',molotov:'c',he:'4',smoke:'z',flash:'mouse4',radar:'mouse5',voice:'v',jumpup:'mwheelup',jumpdown:'mwheeldown'};
+// jd: para que lado da roda pula. Quem vem da 1.6.3 não tem a escolha guardada: ela sai das teclas que a pessoa usava
+const JD=['up','down','both'],optsDe=(o,b)=>{const p={jumpup:'mwheelup',jumpdown:'mwheeldown',...(b||{})},w=[p.jumpup,p.jumpdown],u=w.includes('mwheelup'),d=w.includes('mwheeldown');return{...DEF_O,...(o||{}),jd:JD.includes((o||{}).jd)?o.jd:u===d?'both':u?'up':'down'}};
+const DEF_B={console:'`',molotov:'c',he:'4',smoke:'z',flash:'mouse4',radar:'mouse5',voice:'v'};
 const DEF_T={noclip:'x',rethrow:'h',timescale:'j'};
-const OPT_BINDS={jump:['jumpup','jumpdown'],radar:['radar']};
+const OPT_BINDS={radar:['radar']};
 const isOpt=id=>Object.values(OPT_BINDS).some(a=>a.includes(id));
 const optOn=id=>{for(const k in OPT_BINDS)if(OPT_BINDS[k].includes(id))return S.opts[k]!==false;return true};
 const DEF_THEME={hex:'#ef2b36'},temaDe=t=>!t||(!t.hex&&t.h===271&&t.s===91)?{...DEF_THEME,mode:t&&t.mode}:t; // quem nunca escolheu uma cor (o roxo de fábrica até a 1.6.2) passa para o vermelho da marca; cor escolhida fica
@@ -207,13 +209,11 @@ const BDEFS=[['console','Abrir / fechar console','"toggleconsole"',k=>`${kn(k)} 
 ['smoke','Smoke','"slot8"',k=>`${kn(k)} puxa a smoke`],
 ['flash','Flash','"slot7"',k=>`${kn(k)} puxa a flash`],
 ['radar','Zoom do radar','"toggle cl_radar_scale 1 0.4"',k=>`${kn(k)} alterna o zoom do radar entre 1 e 0.4`],
-['voice','Falar no chat de voz','"+voicerecord"',k=>`${kn(k)} segura para falar no chat de voz`],
-['jumpup','Pular (bhop) 1','+jump',k=>`${kn(k)} pula (bhop)`],
-['jumpdown','Pular (bhop) 2','+jump',k=>`${kn(k)} pula (bhop)`]];
+['voice','Falar no chat de voz','"+voicerecord"',k=>`${kn(k)} segura para falar no chat de voz`]];
 const TDEFS=[['noclip','Noclip (voar)','noclip',k=>`${kn(k)} liga/desliga o noclip (voar atravessando paredes)`],
 ['rethrow','Repetir última granada','"sv_rethrow_last_grenade"',k=>`${kn(k)} rearremessa a última granada que você jogou, igual à anterior`],
 ['timescale','Velocidade do jogo','"incrementvar host_timescale 1 11 10"',k=>`${kn(k)} aumenta a velocidade do jogo de 1 até 11 em passos de 10`]];
-const BRE={console:/^bind\s+"[^"]*"\s+"toggleconsole".*$/m,molotov:/^bind\s+"[^"]*"\s+"slot10".*$/m,he:/^bind\s+"[^"]*"\s+"slot4".*$/m,smoke:/^bind\s+"[^"]*"\s+"slot8".*$/m,flash:/^bind\s+"[^"]*"\s+"slot7".*$/m,radar:/^bind\s+"[^"]*"\s+"toggle cl_radar_scale 1 0\.4".*$/m,voice:/^bind\s+"[^"]*"\s+"\+voicerecord".*$/m,jumpup:/^bind\s+mwheelup\s+\+jump.*$/m,jumpdown:/^bind\s+mwheeldown\s+\+jump.*$/m};
+const BRE={console:/^bind\s+"[^"]*"\s+"toggleconsole".*$/m,molotov:/^bind\s+"[^"]*"\s+"slot10".*$/m,he:/^bind\s+"[^"]*"\s+"slot4".*$/m,smoke:/^bind\s+"[^"]*"\s+"slot8".*$/m,flash:/^bind\s+"[^"]*"\s+"slot7".*$/m,radar:/^bind\s+"[^"]*"\s+"toggle cl_radar_scale 1 0\.4".*$/m,voice:/^bind\s+"[^"]*"\s+"\+voicerecord".*$/m};
 const TRE={noclip:/^bind\s+"[^"]*"\s+noclip.*$/m,rethrow:/^bind\s+"[^"]*"\s+"sv_rethrow_last_grenade".*$/m,timescale:/^bind\s+"[^"]*"\s+"incrementvar host_timescale 1 11 10".*$/m};
 function applyBinds(t,defs,binds,def,pad,res){for(const [id,,cmd,d] of defs){const k=binds[id];if(k===def[id])continue;let l=`bind "${k}" ${cmd}`;l=l.length>=pad?l+'  ':l.padEnd(pad);t=t.replace(res[id],()=>l+'// '+d(k))}return t}
 function buildCfg(){let t=(S.cfgs&&S.cfgs.principal)||'';if(!t)return '';
@@ -222,11 +222,13 @@ function buildCfg(){let t=(S.cfgs&&S.cfgs.principal)||'';if(!t)return '';
  t=applyBinds(t,BDEFS.filter(b=>optOn(b[0])),S.binds,DEF_B,36,BRE);
  if(S.opts.radar===false)t=t.replace(/^bind\s+"[^"]*"\s+"toggle cl_radar_scale 1 0\.4".*\r?\n/m,'');
  if(S.opts.jump===false)t=t.replace(/^bind\s+mwheelup\s+\+jump.*\r?\n/m,'').replace(/^bind\s+mwheeldown\s+\+jump.*\r?\n/m,'').replace(/^\/\/ ===== MOVIMENTAÇÃO =====\r?\n\r?\n?/m,'');
+ else if(S.opts.jd!=='both'){const k=S.opts.jd==='up'?'mwheeldown':'mwheelup',usa=BDEFS.some(b=>optOn(b[0])&&S.binds[b[0]]===k); // o jogo guarda a tecla antiga: só tirar a linha deixaria o outro lado pulando
+  t=t.replace(new RegExp('^bind\\s+'+k+'\\s+\\+jump.*\\r?\\n','m'),()=>usa?'':(k==='mwheelup'?'bind mwheelup "invprev"':'bind mwheeldown "invnext"').padEnd(36)+'// '+tr(k==='mwheelup'?'rolar para cima volta a trocar de arma (padrão do jogo)':'rolar para baixo volta a trocar de arma (padrão do jogo)')+'\n')}
  return t}
 function buildTreino(){const t=(S.cfgs&&S.cfgs.treino)||'';return t?applyBinds(t,TDEFS,S.tbinds,DEF_T,47,TRE):''}
 const SP={Backquote:'`',Space:'space',Tab:'tab',CapsLock:'capslock',Enter:'enter',Backspace:'backspace',ArrowUp:'uparrow',ArrowDown:'downarrow',ArrowLeft:'leftarrow',ArrowRight:'rightarrow',Delete:'del',Insert:'ins',Home:'home',End:'end',PageUp:'pgup',PageDown:'pgdn',ShiftLeft:'shift',ShiftRight:'rshift',ControlLeft:'ctrl',ControlRight:'rctrl',AltLeft:'alt',AltRight:'ralt',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:'semicolon',Quote:"'",Comma:',',Period:'.',Slash:'/'};
 function keyFromEvent(e){const c=e.code;if(/^Key[A-Z]$/.test(c))return c[3].toLowerCase();if(/^Digit\d$/.test(c))return c[5];if(/^F\d{1,2}$/.test(c))return c.toLowerCase();return SP[c]||null}
-function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('lb')||'{}');S.nick=p.nick||'';S.cfgName=p.cfgName||'';S.sens=p.sens||'';S.binds={...DEF_B,...(p.binds||{})};S.tName=p.tName==null?'treino':p.tName;S.tbinds={...DEF_T,...(p.tbinds||{})};S.opts={...DEF_O,...(p.opts||{})};S.lo=p.lo&&typeof p.lo==='object'?p.lo:{};S.mira=p.mira||'donk';S.theme=temaDe(p.theme);S.lang=p.lang||defLang()}catch{S.cfgName='';S.sens='';S.binds={...DEF_B};S.tName='treino';S.tbinds={...DEF_T};S.opts={...DEF_O};S.lo={};S.mira='donk';S.theme={...DEF_THEME};S.lang=defLang()}}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('lb')||'{}');S.nick=p.nick||'';S.cfgName=p.cfgName||'';S.sens=p.sens||'';S.binds={...DEF_B,...(p.binds||{})};S.tName=p.tName==null?'treino':p.tName;S.tbinds={...DEF_T,...(p.tbinds||{})};S.opts=optsDe(p.opts,p.binds);S.lo=p.lo&&typeof p.lo==='object'?p.lo:{};S.mira=p.mira||'donk';S.theme=temaDe(p.theme);S.lang=p.lang||defLang()}catch{S.cfgName='';S.sens='';S.binds={...DEF_B};S.tName='treino';S.tbinds={...DEF_T};S.opts=optsDe();S.lo={};S.mira='donk';S.theme={...DEF_THEME};S.lang=defLang()}}
 const savePrefs=()=>{try{localStorage.setItem('lb',JSON.stringify({nick:S.nick||'',cfgName:S.cfgName,sens:S.sens,binds:S.binds,tName:S.tName,tbinds:S.tbinds,opts:S.opts,lo:S.lo,mira:S.mira,theme:S.theme,lang:S.lang}))}catch{}};
 function toast(m,t){const e=document.createElement('div');e.className='tt '+(t||'');e.textContent=tr(m);$('#toast').append(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),300)},2600)}
 function count(el,to){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
@@ -265,7 +267,7 @@ function go(p){page=p;document.querySelectorAll('.nv').forEach(b=>b.classList.to
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function cfgData(){S.cfgs=S.cfgs||{};for(const id of['principal','treino'])if(S.cfgs[id]==null)S.cfgs[id]=(await api.cs2Cfg(id)).replace(/\r\n/g,'\n')}
 function xoptsHtml(){const sw=(k,t,d)=>`<div class="row"><div><b>${t}</b><small>${d}</small></div><div class="sw ${S.opts[k]!==false?'on':''}" data-opt="${k}"></div></div>`,kb=(id,l)=>`<div class="row sub"><span>${l}</span><button class="kc" data-bind="${id}">${esc(keyLabel(S.binds[id]))}</button></div>`;
- return `<div class="xopt">${sw('jump','Pular no scroll','Rolar a roda do mouse pula (bhop).')}${S.opts.jump!==false?kb('jumpup','Rolar para cima')+kb('jumpdown','Rolar para baixo'):''}${sw('radar','Zoom do radar','Uma tecla alterna o zoom do radar entre 1 e 0.4.')}${S.opts.radar!==false?kb('radar','Tecla do zoom do radar'):''}</div>`}
+ return `<div class="xopt">${sw('jump','Pular no scroll','Rolar a roda do mouse pula (bhop).')}${S.opts.jump!==false?`<div class="row sub jds"><span>Pular ao rolar</span><div class="seg mini" role="radiogroup" aria-label="Pular ao rolar">${[['up','Para cima'],['down','Para baixo'],['both','Os dois']].map(([v,n])=>`<button role="radio" aria-checked="${S.opts.jd===v}" class="sg ${S.opts.jd===v?'on':''}" data-jd="${v}">${n}</button>`).join('')}</div>${S.opts.jd==='both'?'':'<small>O outro lado da roda volta a trocar de arma, como no padrão do jogo.</small>'}</div>`:''}${sw('radar','Zoom do radar','Uma tecla alterna o zoom do radar entre 1 e 0.4.')}${S.opts.radar!==false?kb('radar','Tecla do zoom do radar'):''}</div>`}
 function prev(){const e=$('#cfg-principal');if(e&&S.cfgs&&S.cfgs.principal!=null)e.textContent=buildCfg();const t=$('#cfg-treino');if(t&&S.cfgs&&S.cfgs.treino!=null)t.textContent=buildTreino()}
 async function loadCfg(){await cfgData();prev()}
 let cap=null;
@@ -341,8 +343,9 @@ document.addEventListener('click',async e=>{const c=s=>e.target.closest(s);let e
  if(el=c('#rec'))return applyRecommended(el);
  if(el=c('[data-r]'))return restoreClick(el);
  if(el=c('.sw[data-opt]')){stopCap();const k=el.dataset.opt;S.opts[k]=S.opts[k]===false;savePrefs();$('#xopts').innerHTML=xoptsHtml();i18n($('#xopts'));return prev()}
+ if(el=c('[data-jd]')){stopCap();S.opts.jd=el.dataset.jd;savePrefs();$('#xopts').innerHTML=xoptsHtml();i18n($('#xopts'));return prev()}
  if(el=c('.kc'))return startCap(el);
- if(el=c('#bdef')){S.binds={...DEF_B};S.opts={...DEF_O};savePrefs();return go('cs2')}
+ if(el=c('#bdef')){S.binds={...DEF_B};S.opts=optsDe();savePrefs();return go('cs2')}
  if(el=c('[data-copy]')){const k=el.dataset.copy;let t;if(k==='launch')t=launch();else{await cfgData();t=k==='cfg:principal'?buildCfg():buildTreino()}await api.copy(t);return toast('Copiado!')}
  if(el=c('#tdef')){S.tbinds={...DEF_T};S.tName='treino';savePrefs();return go('cs2')}
  if(el=c('#thr')){S.theme={...DEF_THEME,mode:S.theme.mode};applyTheme(S.theme);savePrefs();syncBar();return go('cfg')}

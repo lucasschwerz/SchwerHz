@@ -87,6 +87,7 @@ module.exports = function (X) {
   // ---------- Central de aplicativos ----------
   const HUB = require('./apps');
   ipcMain.handle('hub:list', () => HUB.map(({ id, cat, ess, n, pub, d, w, m }) => ({ id, cat, ess, n, pub, d, w: w.length > 0, m })));
+  ipcMain.handle('hub:loja', async () => HUB.naLoja((await ps(HUB.filter(h => h.loja).map(h => `(Get-AppxPackage -Name '${h.loja}').Name`).join(';'))).out));
   ipcMain.handle('hub:open', (_e, id) => { const h = HUB.find(x => x.id === id); if (h) shell.openExternal(h.url); return !!h; });
   ipcMain.handle('hub:install', async (_e, id) => {
     const r = await hubInstall(id); if (r.ok && !r.opened) act('apps', `Instalou "${(HUB.find(h => h.id === id) || {}).n}"`); return r;

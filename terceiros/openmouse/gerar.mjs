@@ -26,6 +26,8 @@ const REMENDOS = [
   ['device/firmware-updates.ts', 'const response = await fetch(url, { signal, cache: "no-store" });', 'if (url === FALLBACK_URL) return (globalThis as any).__lbFw; // a lista que veio com o programa\n  const response = await fetch(url, { signal, cache: "no-store" });'],
   ['i18n/index.ts', 'if (locale !== "tr") return value;', 'if (locale !== "tr") return (globalThis as any).__lbTextos.literal(locale, source) ?? (globalThis as any).__lbTextos.literal(locale, value) ?? value;'],
 ];
+// a biblioteca monta, ao abrir, uma tabela com 1.600 combinações de teclas e refaz a mesma conta em cada uma: a janela travava 1 segundo. Guardar as respostas dá o mesmo resultado (test/novas164.test.js)
+REMENDOS.push(['redragon/holtek.js', 'const decode = (value) => {', 'let prontas; const decode = (value) => {'], ['redragon/holtek.js', 'options.find((option) => same(encode(option)))', '(prontas ??= options.map((option) => [option, encode(option)])).find((x) => same(x[1]))?.[0]']);
 // confirm() e prompt() não abrem dentro de um quadro: passam para a pergunta do app (casca/pergunta.ts), que é assíncrona
 const PERG = '(globalThis as any).__lbPergunta(', NOME = '(globalThis as any).__lbNome(', C = 'device/controller.ts', as = (nome, args = '') => [C, `export function ${nome}(${args}): void {`, `export async function ${nome}(${args}): Promise<void> {`];
 REMENDOS.push([C, 'pushToast("success", st("ctl.connectedTo", { name: statusNameForClient(client) }));', '/* a tela já mostra o mouse conectado: sem aviso por cima dos ajustes */'], as('createM2NexProfile'), [C, 'const name = window.prompt(displayText(interfacePreferences.locale, "Profile name"), suggested)?.trim();', `const name = (await ${NOME}displayText(interfacePreferences.locale, "Profile name"), suggested))?.trim();`],
@@ -36,15 +38,16 @@ REMENDOS.push([C, 'pushToast("success", st("ctl.connectedTo", { name: statusName
   ...[['stageKeychronReset', 'if (!latestDeviceStatus?.keychronMouse?.factoryReset) return;', 't(interfacePreferences.locale, "magnetic.factoryHint")'], ['stageWLMouseFactoryReset', 'if (!latestDeviceStatus?.wlmouse) return;', 't(interfacePreferences.locale, "wl.factoryConfirm")'], ['stageAqirysFactoryReset', 'if (latestDeviceStatus?.brand !== "AQIRYS") return;', 't(interfacePreferences.locale, "magnetic.factoryHint")']].map(([f, g, m]) => [C, `export function ${f}(): void {\n  ${g}\n  if (!window.confirm(${m})) return;`, `export async function ${f}(): Promise<void> {\n  ${g}\n  if (!(await ${PERG}${m}))) return;`]),
   as('stageMaintenanceAction', 'action: MaintenanceAction'), [C, 'if (!window.confirm(st(`extra.${action}Confirm`))) return;', 'if (!(await (globalThis as any).__lbPergunta(st(`extra.${action}Confirm`)))) return;'],
   ...['wl.macroOverwrite', 'wl.macroDeleteConfirm'].map(k => ['devices/cards/WLMouseCards.tsx', `!window.confirm(tp(locale, "${k}", { n: slot }))`, `!(await ${PERG}tp(locale, "${k}", { n: slot })))`]));
+const barra = p => p.replaceAll('\\', '/'); // no Windows o caminho vem com a barra invertida
 const usados = new Set();
 const casca = { name: 'casca', setup(b) {
   b.onResolve({ filter: /^\.\.?\// }, a => {
-    if (!a.importer.startsWith(SRC)) return; const p = resolve(a.resolveDir, a.path), r = p.slice(SRC.length + 1).replace(/\.tsx?$/, '');
+    if (!a.importer.startsWith(SRC)) return; const p = barra(resolve(a.resolveDir, a.path)), r = p.slice(SRC.length + 1).replace(/\.tsx?$/, '');
     if (TROCAS[r]) return { path: join(AQUI, 'casca', TROCAS[r]) };
     if (VAZIO.test(p) || (!TESTE && PREVIA.test(p))) return { path: r, namespace: 'vazio' };
   });
   b.onLoad({ filter: /.*/, namespace: 'vazio' }, () => ({ contents: 'module.exports = {}', loader: 'js' }));
-  b.onLoad({ filter: /\/fonte\/src\/(device\/(device-clients|controller|firmware-updates)|i18n\/index|shared\/ui|app\/(Toasts|PendingBar)|features\/devices\/cards\/(AdvancedCards|WLMouseCards))\.tsx?$/ }, a => { let t = readFileSync(a.path, 'utf8'); for (const [f, de, para] of REMENDOS) if (a.path.endsWith(f)) { if (t.split(de).length !== 2) throw new Error('remendo não encaixa em ' + f); t = t.replace(de, () => para); usados.add(f + de); } return { contents: t, loader: a.path.endsWith('x') ? 'tsx' : 'ts' }; });
+  b.onLoad({ filter: /[\\/]@openmouse[\\/]protocol[\\/]dist[\\/]redragon[\\/]holtek\.js$|[\\/]fonte[\\/]src[\\/](device[\\/](device-clients|controller|firmware-updates)|i18n[\\/]index|shared[\\/]ui|app[\\/](Toasts|PendingBar)|features[\\/]devices[\\/]cards[\\/](AdvancedCards|WLMouseCards))\.tsx?$/ }, a => { let t = readFileSync(a.path, 'utf8'); for (const [f, de, para] of REMENDOS) if (barra(a.path).endsWith(f)) { if (t.split(de).length !== 2) throw new Error('remendo não encaixa em ' + f); t = t.replace(de, () => para); usados.add(f + de); } return { contents: t, loader: a.path.endsWith('.js') ? 'js' : a.path.endsWith('x') ? 'tsx' : 'ts' }; });
 } };
 mkdirSync(SAIDA, { recursive: true });
 const r = await build({ entryPoints: { app: join(AQUI, 'casca/entrada.tsx') }, outdir: SAIDA, bundle: true, format: 'iife', platform: 'browser', target: 'chrome140', jsx: 'automatic', jsxImportSource: 'preact', minify: !TESTE, legalComments: 'none', charset: 'utf8', metafile: true, logLevel: 'warning', nodePaths: [join(RAIZ, 'node_modules')],

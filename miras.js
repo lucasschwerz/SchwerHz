@@ -70,6 +70,11 @@ const Mira = (() => {
   // ---------- desenho ----------
   const dec = (g, code) => g === 'val' ? decVal(code) : decCs(code), layers = (g, code, H) => { if (g === 'minha') return drawMia(code, H); if (g === 'cruz' || g === 'ponto') return drawFixa(g === 'ponto', H); const c = dec(g, code); return c ? (g === 'val' ? drawVal(c) : drawCs(c, H)) : null; };
   const reach = ls => Math.max(1, ...ls.flatMap(l => l.l.map(s => s[0] === 'r' ? Math.max(-s[1], -s[2], s[1] + s[3], s[2] + s[4]) : s[3] + 1))); // do centro até a ponta mais longe
+  // o código que a pessoa cola: descobre de que jogo é. err: '' (vazio), 'antigo' (formato CSGO-...) ou 'ruim'
+  function deCod(t) {
+    const c = String(t == null ? '' : t).replace(/\s+/g, ''); if (!c) return { err: '' }; if (/^CSGO-/i.test(c)) return { err: 'antigo' }; if (c.length > 400) return { err: 'ruim' };
+    const g = c[0] === '0' ? 'val' : 'cs2', l = layers(g, c); return l && l.some(x => x.l.length && x.a > 0) && reach(l) <= 200 ? { g, c } : { err: 'ruim' };
+  }
   const arc = ([, x, y, R, w, deg]) => { const r = R - w / 2; if (r <= 0 || deg <= 0) return ''; if (deg >= 360) return `<circle cx="${x}" cy="${y}" r="${r}" stroke-width="${w}"/>`; return [45, 135, 225, 315].map(m => { const p = d => { const t = (d - 90) * Math.PI / 180; return `${(x + r * Math.cos(t)).toFixed(3)} ${(y + r * Math.sin(t)).toFixed(3)}`; }; return `<path d="M${p(m - deg / 2)}A${r} ${r} 0 0 1 ${p(m + deg / 2)}" stroke-width="${w}"/>`; }).join(''); };
   // meio: em mira de espessura ímpar o centro é um pixel, e não o encontro de quatro. Sem contar isso ela aparece meio pixel para o lado
   const meio = ls => { const r = ls.flatMap(l => l.l).filter(s => s[0] === 'r'), a = ls.flatMap(l => l.l).find(s => s[0] === 'a'); if (!r.length) return a ? a[1] : 0; const c = (Math.min(...r.map(s => s[1])) + Math.max(...r.map(s => s[1] + s[3]))) / 2; return Math.max(-.5, Math.min(.5, c)); };
@@ -84,7 +89,7 @@ const Mira = (() => {
     const ls = layers(g, code, H); if (!ls) return ''; const mm = meio(ls); const col = l => `rgb(${l.col.join(' ')})`;
     return `<svg class="mxs" width="${win * z}" height="${win * z}" viewBox="${-win / 2 + mm} ${-win / 2 + mm} ${win} ${win}" aria-hidden="true"${ls.al < 1 ? ` style="opacity:${ls.al}"` : ''}>${ls.map(l => `<g fill="${col(l)}" stroke="none" opacity="${+l.a.toFixed(3)}" shape-rendering="crispEdges">${l.l.filter(s => s[0] === 'r').map(s => `<rect x="${s[1]}" y="${s[2]}" width="${s[3]}" height="${s[4]}"/>`).join('')}</g>${l.l.some(s => s[0] === 'a') ? `<g fill="none" stroke="${col(l)}" opacity="${+l.a.toFixed(3)}">${l.l.filter(s => s[0] === 'a').map(arc).join('')}</g>` : ''}`).join('')}</svg>`;
   }
-  return { dec, fit, meio, layers, reach, svg, tela, limpa, MIA, MLIM };
+  return { dec, deCod, fit, meio, layers, reach, svg, tela, limpa, MIA, MLIM };
 })();
 // lê o miras.txt. Linha com defeito é pulada (e listada em bad), para um erro de digitação não derrubar a lista toda.
 function parseMiras(text) {

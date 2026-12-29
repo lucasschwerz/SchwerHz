@@ -73,4 +73,7 @@ surfshark|s|Surfshark|Surfshark.Surfshark|https://surfshark.com|VPN paga.
 express|s|ExpressVPN|ExpressVPN.ExpressVPN|https://www.expressvpn.com|VPN paga.`;
 const ESS = new Set(['7zip', 'vcredist', 'directx', 'discord', 'steam']);
 const rx = s => '^' + s.replace(/ \(.*/, '').replace(/[.+?^${}()|[\]\\]/g, '\\$&');
-module.exports = L.split('\n').map(x => { const [id, c, n, w, url, d, ...m] = x.split('|'); return { id, cat: C[c], ess: ESS.has(id) ? 1 : 0, n, d, w: w ? w.split(',') : [], url, m: m.length ? m.join('|') : rx(n) }; });
+// apps que também vêm pela Microsoft Store: ficam fora da lista de programas do Windows, e só o nome do pacote mostra que estão instalados
+const LOJA = { minecraft: 'Microsoft.4297127D64EC6' };
+module.exports = L.split('\n').map(x => { const [id, c, n, w, url, d, ...m] = x.split('|'); return { id, cat: C[c], ess: ESS.has(id) ? 1 : 0, n, d, w: w ? w.split(',') : [], url, m: m.length ? m.join('|') : rx(n), loja: LOJA[id] || '' }; });
+module.exports.naLoja = t => { const l = new Set(String(t || '').split(/\r?\n/).map(x => x.trim())); return module.exports.filter(h => h.loja && l.has(h.loja)).map(h => h.id); };

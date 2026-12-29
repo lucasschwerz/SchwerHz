@@ -3,6 +3,8 @@
 (function (g, f) { if (typeof module !== 'undefined') module.exports = f(); else g.SENSI = f(); })(this, () => {
   const V = 914.4; // 360 graus x 2,54 cm
   // y: graus por sinal com sensibilidade 1. f/i: ida e volta, para jogos em que a escala não é uma multiplicação. st: menor passo que o jogo aceita. d: casas mostradas quando o passo não é conhecido
+  // fv: jogo em que o giro cresce na mesma proporção do campo de visão (d: o de fábrica, para o qual y e f valem; a e b: limites). Conferido em 29/12/2026: PUBG em três fontes (1,125 vez em 90 e 1,29 em 103),
+  // ARC Raiders em duas, Borderlands 3 na fórmula 0,07 x campo/90, Rust em dois valores publicados (75 e 90) e Squad na configuração do jogo (FOVScale 0,01111). THE FINALS e Helldivers 2 não mudam mais o giro.
   // w: onde fica no jogo. o: observação. re: como o jogo aparece na biblioteca. c: tipo (tat, br, war, are, camp)
   // os Call of Duty de antes do Black Ops 4 usam a escala da Quake, 3,33 vezes maior que a dos novos
   const OLD = '\\((?:2003|2009|2011)\\)|duty 2$|4: modern|world at war|black ops(?: ii| iii| 1| 2| 3)?$|ghosts|advanced warfare|infinite warfare|ww ?(?:ii|2)|remastered';
@@ -14,13 +16,13 @@
     { id: 'r6', n: 'Rainbow Six Siege', y: .00572957795, st: 1, min: 1, w: 'Opções → Controles. Use o mesmo valor na horizontal e na vertical', o: 'O jogo só aceita número inteiro, por isso pode sobrar uma diferença.', re: /rainbow six.*siege/i },
     { id: 'cod', n: 'Call of Duty e Warzone', y: .0066, st: .01, w: 'Configurações → Teclado e mouse', o: 'Warzone, Black Ops 4, 6, 7 e Cold War, Vanguard e todo Modern Warfare de 2019 em diante.', re: new RegExp(`warzone|^(?!.*(?:${OLD})).*call of duty`, 'i') },
     { id: 'ow2', n: 'Overwatch 2', y: .0066, st: .01, max: 100, w: 'Opções → Controles → Geral', re: /overwatch/i },
-    { id: 'pubg', n: 'PUBG', f: s => 80 / 18000 * 10 ** (s / 50), i: g => 50 * Math.log10(g * 18000 / 80), d: 1, min: 1, max: 100, o: 'Vale para a terceira pessoa. Na primeira, confira com a régua.', re: /pubg|battlegrounds/i },
+    { id: 'pubg', n: 'PUBG', f: s => 80 / 18000 * 10 ** (s / 50), i: g => 50 * Math.log10(g * 18000 / 80), d: 1, min: 1, max: 100, fv: { d: 80, a: 80, b: 103 }, o: 'Terceira pessoa: deixe em 80. Primeira pessoa: use o das suas configurações.', re: /pubg|battlegrounds/i },
     { id: 'rivals', n: 'Marvel Rivals', y: .0175, st: .01, o: 'Desligue a aceleração e a suavização do mouse no jogo.', re: /marvel rivals/i },
     { id: 'bf6', c: 'war', n: 'Battlefield 6', f: s => .00173623 * s + .00231498, i: g => (g - .00231498) / .00173623, d: 1, min: .1, max: 100, re: /battlefield.{0,3}6/i },
     { id: 'finals', c: 'are', n: 'THE FINALS', y: .001, d: 1, re: /the finals/i },
-    { id: 'arc', c: 'br', n: 'ARC Raiders', y: .001360975, d: 1, o: 'Vale para o campo de visão 70.', re: /arc raiders/i },
+    { id: 'arc', c: 'br', n: 'ARC Raiders', y: .001360975, d: 1, fv: { d: 70, a: 60, b: 80 }, o: 'Use o campo de visão das suas configurações.', re: /arc raiders/i },
     { id: 'dead', c: 'are', n: 'Deadlock', y: .044, d: 2, re: /deadlock/i },
-    { id: 'rust', c: 'br', n: 'Rust', y: .1125, d: 3, o: 'Vale para o campo de visão 75.', re: /^rust$/i },
+    { id: 'rust', c: 'br', n: 'Rust', y: .1125, d: 3, fv: { d: 75, a: 60, b: 110 }, o: 'Use o campo de visão das suas configurações. Nem toda fonte concorda neste jogo: confira com a régua.', re: /^rust$/i },
     { id: 'eft', c: 'br', n: 'Escape from Tarkov', y: .125, d: 2, re: /tarkov/i },
     { id: 'd2', c: 'camp', n: 'Destiny 2', y: .0066, d: 2, re: /destiny 2/i },
     { id: 'tf2', c: 'are', n: 'Team Fortress 2', y: .022, d: 3, re: /team fortress 2/i },
@@ -45,7 +47,7 @@
     { id: 'f84', c: 'br', n: 'Farlight 84', y: .022, d: 2, re: /farlight/i },
     { id: 'sdtd', c: 'br', n: '7 Days to Die', y: .25, d: 3, re: /7 days to die/i },
     { id: 'bfo', c: 'war', n: 'Battlefield 4, 1 e V', f: s => .0034377468 * s + .011459156, i: g => (g - .011459156) / .0034377468, d: 1, min: .1, max: 100, re: /battlefield.{0,3}(4|1|v)$/i },
-    { id: 'squad', c: 'war', n: 'Squad', y: .174983, d: 3, o: 'Vale para o campo de visão 90.', re: /^squad$/i },
+    { id: 'squad', c: 'war', n: 'Squad', y: .174983, d: 3, fv: { d: 90, a: 60, b: 120 }, o: 'Use o campo de visão das suas configurações.', re: /^squad$/i },
     { id: 'bbr', c: 'war', n: 'BattleBit Remastered', y: .0005, d: 1, re: /battlebit/i },
     { id: 'wdg', c: 'war', n: 'WARDOGS', f: s => .07 * (.47368421 * s + .05263158), i: g => (g / .07 - .05263158) / .47368421, d: 2, re: /wardogs/i },
     { id: 'codo', c: 'war', n: 'Call of Duty clássicos', y: .022, d: 2, o: 'Do primeiro ao WWII, incluindo Black Ops 1, 2 e 3 e os Modern Warfare antigos.', re: new RegExp(`^(?=.*call of duty).*(?:${OLD})`, 'i') },
@@ -69,7 +71,7 @@
     { id: 'cp77', c: 'camp', n: 'Cyberpunk 2077', y: .01, d: 1, re: /cyberpunk/i },
     { id: 'hd2', c: 'camp', n: 'Helldivers 2', y: .5729578, d: 3, re: /helldivers.{0,2} 2/i },
     { id: 'bl2', c: 'camp', n: 'Borderlands 2', y: 360 / 65536, d: 1, re: /borderlands 2/i },
-    { id: 'bl3', c: 'camp', n: 'Borderlands 3', y: .00700389, d: 1, o: 'Vale para o campo de visão 90.', re: /borderlands.? 3/i },
+    { id: 'bl3', c: 'camp', n: 'Borderlands 3', y: .00700389, d: 1, fv: { d: 90, a: 70, b: 110 }, o: 'Use o campo de visão das suas configurações.', re: /borderlands.? 3/i },
     { id: 'pd2', c: 'camp', n: 'PAYDAY 2', y: .015, d: 2, re: /payday 2/i },
     { id: 'pd3', c: 'camp', n: 'PAYDAY 3', y: .07, d: 3, re: /payday 3/i },
     { id: 'ror2', c: 'camp', n: 'Risk of Rain 2', y: .5, d: 3, re: /risk of rain 2/i },
@@ -85,16 +87,19 @@
     { id: 'a3d', n: '3D Aim Trainer', y: .0066, d: 2, t: 1, o: 'Com a escala do Overwatch.', re: /3d aim trainer/i },
   ];
   const by = id => G.find(x => x.id === id), num = v => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : null; };
-  const deg = (x, s) => x.f ? x.f(s) : x.y * s, inv = (x, g) => x.i ? x.i(g) : g / x.y;
+  // campo de visão que vale: vazio é o de fábrica; fora do limite é null
+  const fovDe = (x, v) => { if (!x.fv) return 0; if (v == null || String(v).trim() === '') return x.fv.d; const n = num(v); return n && n >= x.fv.a && n <= x.fv.b ? n : null; }, k = (x, c) => x.fv ? c / x.fv.d : 1;
+  const deg = (x, s, c) => (x.f ? x.f(s) : x.y * s) * k(x, c), inv = (x, g, c) => x.i ? x.i(g / k(x, c)) : g / k(x, c) / x.y;
   const round = (v, st) => { const k = Math.round(1 / st); return Math.round(v * k) / k; }, dec = x => x.st ? Math.max(0, Math.round(-Math.log10(x.st))) : x.d;
   // g: jogo de origem, ou "cm" quando a pessoa mediu a volta com a régua. dpi2: DPI que vai usar no outro jogo
-  function convert({ g, s, dpi, dpi2 }) {
+  // fv: { id do jogo: campo de visão }
+  function convert({ g, s, dpi, dpi2, fv }) {
     s = num(s); dpi = num(dpi); dpi2 = num(dpi2) || dpi; const x = by(g); if (!s || !dpi || (g !== 'cm' && !x) || s > 5000 || dpi > 64000 || dpi2 > 64000 || dpi < 50 || dpi2 < 50) return null;
-    const d = g === 'cm' ? V / (s * dpi) : deg(x, s); if (!(d > 0)) return null; const cm = V / (d * dpi), t = d * dpi / dpi2;
+    const C = q => fovDe(q, fv && typeof fv === 'object' ? fv[q.id] : ''), c0 = g === 'cm' ? 0 : C(x); if (c0 === null) return null; const d = g === 'cm' ? V / (s * dpi) : deg(x, s, c0); if (!(d > 0)) return null; const cm = V / (d * dpi), t = d * dpi / dpi2;
     if (cm < .5 || cm > 2000) return null; // fora do que alguém usaria: número digitado errado
     const rows = G.map(q => {
-      const e = inv(q, t), lo = q.min === undefined ? 10 ** -dec(q) : q.min, out = !Number.isFinite(e) || e < lo - 10 ** -dec(q) / 2 || (q.max && e > q.max + 10 ** -dec(q) / 2); if (out) return { id: q.id, out: true };
-      let v = round(e, q.st || 10 ** -q.d); if (q.max && v > q.max) v = q.max; if (v < lo) v = lo; const c = V / (deg(q, v) * dpi2); return { id: q.id, v, x: e, cm: c, off: (cm / c - 1) * 100, txt: v.toFixed(dec(q)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') };
+      const cv = C(q); if (cv === null) return { id: q.id, out: true, fv: true }; const e = inv(q, t, cv), lo = q.min === undefined ? 10 ** -dec(q) : q.min, out = !Number.isFinite(e) || e < lo - 10 ** -dec(q) / 2 || (q.max && e > q.max + 10 ** -dec(q) / 2); if (out) return { id: q.id, out: true };
+      let v = round(e, q.st || 10 ** -q.d); if (q.max && v > q.max) v = q.max; if (v < lo) v = lo; const c = V / (deg(q, v, cv) * dpi2); return { id: q.id, v, x: e, cm: c, off: (cm / c - 1) * 100, txt: v.toFixed(dec(q)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') };
     });
     return { cm, half: cm / 2, edpi: g === 'cm' ? null : s * dpi, speed: cm < 25 ? 'fast' : cm <= 55 ? 'mid' : 'slow', rows, dpi: dpi2 };
   }

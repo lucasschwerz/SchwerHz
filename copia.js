@@ -13,7 +13,7 @@ function clean(d, { tweaks, launch }) {
   if (d.prefs) {
     r.look = { nick: txt(p.nick, 24), lang: ['pt', 'en', 'es'].includes(p.lang) ? p.lang : 'pt', theme, calm: d.calm === true, cols: arr(d.cols).filter(h => typeof h === 'string' && HEX.test(h)).map(h => h.toLowerCase()).slice(0, 8) };
     const nm = x => typeof x === 'string' ? x.replace(/[^\w-]/g, '').slice(0, 30) : '', s = String(p.sens || '');
-    r.cs2 = { cfgName: nm(p.cfgName), tName: nm(p.tName), binds: keys(p.binds, BINDS), tbinds: keys(p.tbinds, TB), opts: flags(p.opts, ['jump', 'radar']), lo: flags(p.lo, launch) }; if (/^\d+(\.\d+)?$/.test(s) && +s > 0 && +s <= 100) r.cs2.sens = s.slice(0, 10);
+    r.cs2 = { cfgName: nm(p.cfgName), tName: nm(p.tName), binds: keys(p.binds, BINDS), tbinds: keys(p.tbinds, TB), opts: { ...flags(p.opts, ['jump', 'radar']), ...(['up', 'down', 'both'].includes(obj(p.opts).jd) ? { jd: p.opts.jd } : {}) }, lo: flags(p.lo, launch) }; if (/^\d+(\.\d+)?$/.test(s) && +s > 0 && +s <= 100) r.cs2.sens = s.slice(0, 10);
     const fav = k => [...new Set(arr(obj(m.fav)[k]).map(x => txt(x, 24)).filter(Boolean))].slice(0, 200);
     r.mira = { cs2: txt(p.mira, 24), val: txt(m.val, 24), fav: { cs2: fav('cs2'), val: fav('val') } };
   }
@@ -26,7 +26,7 @@ function clean(d, { tweaks, launch }) {
   // guias marcados e comparações do Antes e depois
   const id = k => /^[a-z0-9]{1,12}$/.test(k), gd = {}; for (const [k, v] of Object.entries(obj(d.guides))) if (id(k)) { const o = {}; for (const [i, x] of Object.entries(obj(v)).slice(0, 60)) if (id(i) && x) o[i] = 1; if (Object.keys(o).length) gd[k] = o; }
   if (Object.keys(gd).length) r.guides = gd;
-  const sn = obj(d.sn), nu = (x, n) => typeof x === 'string' && /^\d{1,5}(\.\d{1,5})?$/.test(x) ? x.slice(0, n) : ''; if (id(sn.g) && nu(sn.s, 8)) r.sn = { g: sn.g, s: nu(sn.s, 8), dpi: nu(sn.dpi, 5) || '800', dpi2: nu(sn.dpi2, 5) };
+  const sn = obj(d.sn), nu = (x, n) => typeof x === 'string' && /^\d{1,5}(\.\d{1,5})?$/.test(x) ? x.slice(0, n) : ''; if (id(sn.g) && nu(sn.s, 8)) r.sn = { g: sn.g, s: nu(sn.s, 8), dpi: nu(sn.dpi, 5) || '800', dpi2: nu(sn.dpi2, 5) }; if (r.sn) { const f = {}; for (const [k, v] of Object.entries(obj(sn.fv)).slice(0, 20)) if (id(k) && nu(v, 5) && +v >= 50 && +v <= 130) f[k] = nu(v, 5); if (Object.keys(f).length) r.sn.fv = f; }
   const c = obj(d.cmp), run = l => arr(l).map(x => ({ avg: pct(obj(x).avg), low: pct(obj(x).low) })).filter(x => x.avg !== null).slice(0, 10), dif = x => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) < 1e4 ? x : null;
   const hist = arr(c.hist).map(h => ({ w: txt(obj(h).w, 60), g: id(obj(h).g) ? h.g : '', t: Number.isFinite(obj(h).t) ? h.t : 0, v: ['up', 'down', 'mix', 'same'].includes(obj(h).v) ? h.v : 'same', d: dif(obj(h).d), l: dif(obj(h).l) })).filter(h => h.d !== null).slice(0, 30);
   if (hist.length || arr(c.b).length || arr(c.a).length) r.cmp = { g: id(c.g) ? c.g : 'cs2', b: run(c.b), a: run(c.a), w: txt(c.w, 60), hist };
