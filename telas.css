@@ -152,7 +152,7 @@ html[data-mode=light] .ico[data-ic=gclub]{background:#15121b}
 /* cor neutra (branco, prata): o botão das chaves e o raio da logo precisam contrastar */
 html.mono .sw.on::after,html.mono .sw.on::before{background:var(--onac)}html.mono:not([data-mode=light]) .lgL path{stroke:#85858f}html.mono:not([data-mode=light]) .wmS,html.mono:not([data-mode=light]) .nS path{fill:#85858f}html.mono:not([data-mode=light]) .spL path{stroke:#85858f}
 /* ===== 1.4.4 ===== */
-.c4{--nc:#f87171}.nvn{padding:12px 0 16px;border-top:1px solid var(--line)}
+.c4{--nc:#60a5fa}.nvn{padding:12px 0 16px;border-top:1px solid var(--line)}
 /* anel e medidor da tela inicial: o brilho passa da borda do desenho sem ser cortado */
 .rgc svg,.gg2>svg{overflow:visible}.act .rgc .fg{filter:none}.act .rgc::before,.gg2::before{content:'';position:absolute;inset:-34px;border-radius:50%;pointer-events:none;background:none;opacity:calc(.3 + var(--p,1)*.7)}.act .rgc{position:relative}.act .rgc svg{position:relative}
 .gg2{position:relative;width:118px;height:112px;margin:0 auto}.gg2>svg{position:absolute;left:0;top:0;width:118px;height:118px}.gg2>svg path{fill:none;stroke-linecap:round;stroke-width:7}.gg2 .tr0{stroke:var(--alt)}

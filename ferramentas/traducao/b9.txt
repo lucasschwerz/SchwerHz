@@ -1579,3 +1579,99 @@ Campo de visão nele|Field of view in it|Campo de visión en él
 Use um campo de visão de {0} a {1}.|Use a field of view from {0} to {1}.|Usa un campo de visión de {0} a {1}.
 O campo de visão muda a conta em poucos jogos|Field of view changes the math in only a few games|El campo de visión cambia el cálculo en pocos juegos
 PUBG, Rust, ARC Raiders, Squad e Borderlands 3 giram mais quando ele aumenta, por isso têm um espaço para você preencher. No CS2, no VALORANT, no Apex e no Overwatch 2, ele muda a imagem, e não o giro.|PUBG, Rust, ARC Raiders, Squad and Borderlands 3 turn faster as it goes up, so they have a box for you to fill in. In CS2, VALORANT, Apex and Overwatch 2, it changes the picture, not the turn.|PUBG, Rust, ARC Raiders, Squad y Borderlands 3 giran más cuando aumenta, por eso tienen un espacio para rellenar. En CS2, VALORANT, Apex y Overwatch 2, cambia la imagen, no el giro.
+O driver desta placa não informa|This GPU's driver doesn't report it|El controlador de esta gráfica no lo informa
+O driver desta placa não informou|This GPU's driver didn't report it|El controlador de esta gráfica no lo informó
+Não deu para ler agora|Couldn't read it right now|No se pudo leer ahora
+Usa a RAM do PC, até {0} GB|Uses the PC's RAM, up to {0} GB|Usa la RAM del PC, hasta {0} GB
+O driver desta placa de vídeo não informou a temperatura. A do processador o Windows não informa.|This GPU's driver didn't report the temperature. Windows doesn't report the processor's.|El controlador de esta gráfica no informó la temperatura. La del procesador Windows no la informa.
+Passou de {0} °C. Limpe a poeira, melhore a entrada de ar do gabinete ou suba a curva da ventoinha.|It went above {0} °C. Clean out the dust, improve the case airflow or raise the fan curve.|Pasó de {0} °C. Limpia el polvo, mejora la entrada de aire del gabinete o sube la curva del ventilador.
+Está desligado. Ligue para saber, depois de jogar, o que limitou o FPS.|It's off. Turn it on to find out what limited your FPS after you play.|Está desactivado. Actívalo para saber, después de jugar, qué limitó los FPS.
+O relatório da partida está desligado. Esta escolha vale quando você ligar.|The match report is off. This choice applies once you turn it on.|El informe de la partida está desactivado. Esta elección vale cuando lo actives.
+Sem Histórico de Atividades|No Activity History|Sin Historial de Actividad
+Sem Copilot|No Copilot|Sin Copilot
+Sem Enviar Atualizações a Outros PCs|No Update Sharing with Other PCs|Sin Enviar Actualizaciones a Otros PC
+Sem Rastreamento de Localização|No Location Tracking|Sin Rastreo de Ubicación
+Sem Telemetria|No Telemetry|Sin Telemetría
+Modo Escuro|Dark Mode|Modo Oscuro
+Menu Iniciar sem Recomendações|Start Menu without Recommendations|Menú Inicio sin Recomendaciones
+Sem Efeitos Visuais|No Visual Effects|Sin Efectos Visuales
+Sem Transparência|No Transparency|Sin Transparencia
+Menu de Contexto Clássico|Classic Context Menu|Menú Contextual Clásico
+Apps da Microsoft Store Parados em Segundo Plano|No Microsoft Store Apps in the Background|Apps de Microsoft Store Detenidas en Segundo Plano
+Sem Tela de Bloqueio|No Lock Screen|Sin Pantalla de Bloqueo
+Tela de Bloqueio sem Dicas|Lock Screen without Tips|Pantalla de Bloqueo sin Consejos
+Tela de Login sem Desfoque|Sign-in Screen without Blur|Pantalla de Inicio de Sesión sin Desenfoque
+Sem Windows Recall|No Windows Recall|Sin Windows Recall
+Suspensão Moderna sem Rede (S0)|Modern Standby without Network (S0)|Suspensión Moderna sin Red (S0)
+Sem Wi-Fi Sense|No Wi-Fi Sense|Sin Wi-Fi Sense
+Sem Encaixe de Janelas|No Window Snapping|Sin Acoplamiento de Ventanas
+Caminhos Longos|Long Paths|Rutas Largas
+Otimização para Jogos em Janela|Windowed Game Optimization|Optimización para Juegos en Ventana
+Mensagens Detalhadas de Login|Detailed Sign-in Messages|Mensajes Detallados de Inicio de Sesión
+Configurações sem Página Inicial|Settings without the Home Page|Configuración sin Página de Inicio
+Barra de Tarefas sem Busca|Taskbar without Search|Barra de Tareas sin Búsqueda
+Sem Visão de Tarefas e Widgets|No Task View and Widgets|Sin Vista de Tareas ni Widgets
+Menus sem Atraso|Menus without Delay|Menús sin Retraso
+Explorer sem Início e Galeria|Explorer without Home and Gallery|Explorador sin Inicio ni Galería
+Busca sem Bing|Search without Bing|Búsqueda sin Bing
+Sem Apps Promovidos|No Promoted Apps|Sin Apps Promocionadas
+Sem Proteção em Tempo Real do Defender|No Defender Real-Time Protection|Sin Protección en Tiempo Real de Defender
+Sem Otimizações de Tela Cheia|No Fullscreen Optimizations|Sin Optimizaciones de Pantalla Completa
+Sem Gravação em Segundo Plano|No Background Recording|Sin Grabación en Segundo Plano
+Sem Game Bar|No Game Bar|Sin Game Bar
+Sem IPv6|No IPv6|Sin IPv6
+Sem Central de Notificações|No Notification Center|Sin Centro de Notificaciones
+Sem Avisos de RDP para Arquivos não Assinados|No RDP Warnings for Unsigned Files|Sin Avisos de RDP para Archivos sin Firmar
+Busca sem Sugestões da Store|Search without Store Suggestions|Búsqueda sin Sugerencias de la Store
+Sem Teredo|No Teredo|Sin Teredo
+Suspensão S3|S3 Sleep|Suspensión S3
+Layout Antigo do Menu Iniciar|Old Start Menu Layout|Diseño Antiguo del Menú Inicio
+Sem WPBT|No WPBT|Sin WPBT
+Prioridade para a Janela em Uso|Priority for the Active Window|Prioridad para la Ventana en Uso
+Sem Estacionamento de Núcleos|No Core Parking|Sin Estacionamiento de Núcleos
+Sem Ticking Dinâmico|No Dynamic Tick|Sin Tick Dinámico
+Núcleo do Windows Sempre na RAM|Windows Kernel Always in RAM|Núcleo de Windows Siempre en la RAM
+Sem SysMain|No SysMain|Sin SysMain
+Sem Compressão de Memória|No Memory Compression|Sin Compresión de Memoria
+Mouse sem Aceleração|Mouse without Acceleration|Ratón sin Aceleración
+Sem Teclas de Aderência|No Sticky Keys|Sin Teclas Especiales
+USB sem Suspensão|USB without Suspend|USB sin Suspensión
+Num Lock Ligado ao Iniciar|Num Lock On at Startup|Bloq Num Activado al Iniciar
+Sem Inicialização Rápida|No Fast Startup|Sin Inicio Rápido
+NTFS sem Registro de Último Acesso|NTFS without Last Access Records|NTFS sin Registro de Último Acceso
+Sem Sensor de Armazenamento|No Storage Sense|Sin Sensor de Almacenamiento
+Sem Nomes Curtos 8.3|No 8.3 Short Names|Sin Nombres Cortos 8.3
+Sem Hibernação|No Hibernation|Sin Hibernación
+Sem Armazenamento Reservado|No Reserved Storage|Sin Almacenamiento Reservado
+O que a análise confere|What the check covers|Lo que revisa el análisis
+Peças|Parts|Piezas
+O que está rodando e pesando no processador, na placa e na memória.|What's running and weighing on the processor, GPU and memory.|Lo que está abierto y pesa en el procesador, la gráfica y la memoria.
+Os ajustes que mudam o FPS e a resposta, e os que estão desligados.|The tweaks that affect FPS and responsiveness, and which ones are off.|Los ajustes que cambian los FPS y la respuesta, y los que están desactivados.
+Memória, monitor, disco e temperatura, pelo que o Windows informa.|Memory, monitor, drive and temperature, as reported by Windows.|Memoria, monitor, disco y temperatura, según lo que informa Windows.
+O que o Windows consegue ler dela. O resto vira uma lista para você conferir.|What Windows can read from it. The rest becomes a list for you to check.|Lo que Windows consigue leer de ella. El resto queda en una lista para que lo revises.
+O que FACEIT, Gamers Club e Vanguard pedem.|What FACEIT, Gamers Club and Vanguard require.|Lo que piden FACEIT, Gamers Club y Vanguard.
+A análise não muda nada no PC. No fim, você escolhe o que resolver.|The check doesn't change anything on your PC. At the end, you choose what to fix.|El análisis no cambia nada en el PC. Al final, tú eliges qué resolver.
+O teste não baixa o ping. Ele mostra se o lag vem da sua casa, do provedor ou do servidor.|The test doesn't lower your ping. It shows if the lag comes from your home, provider or the server.|La prueba no baja el ping. Muestra si el lag viene de tu casa, del proveedor o del servidor.
+Seu PC|Your PC|Tu PC
+O teste sai daqui.|The test starts here.|La prueba sale de aquí.
+Internet|Internet|Internet
+Se oscila já aqui, o problema está na sua casa: Wi-Fi, cabo ou roteador.|If it's already unstable here, the problem is in your home: Wi-Fi, cable or router.|Si ya oscila aquí, el problema está en tu casa: Wi-Fi, cable o router.
+Se começa aqui, o problema está no provedor.|If it starts here, the problem is with your provider.|Si empieza aquí, el problema está en el proveedor.
+Os servidores da Valve mais perto de você.|The Valve servers closest to you.|Los servidores de Valve más cercanos a ti.
+Uma estimativa: a Riot não responde a este teste, então ele mede São Paulo.|An estimate: Riot doesn't respond to this test, so it measures São Paulo.|Una estimación: Riot no responde a esta prueba, así que mide São Paulo.
+O servidor do Brasil.|The Brazil server.|El servidor de Brasil.
+{0} de {1} ajustes para jogar ligados|{0} of {1} gaming tweaks on|{0} de {1} ajustes para jugar activados
+Falta ligar: {0}|Still off: {0}|Falta activar: {0}
+Ver o que mudar na BIOS|See what to change in the BIOS|Ver qué cambiar en la BIOS
+Não deu para somar agora|Couldn't add it up right now|No se pudo sumar ahora
+Somando os arquivos...|Adding up the files...|Sumando los archivos...
+Você confere a lista antes de apagar.|You review the list before anything is deleted.|Revisas la lista antes de borrar.
+Libere espaço apagando o que não faz falta. Senhas e histórico do navegador ficam de fora.|Free up space by deleting what you don't need. Browser passwords and history are left alone.|Libera espacio borrando lo que no hace falta. Las contraseñas y el historial del navegador no se tocan.
+Cada ajuste guarda o valor original do seu PC.|Every tweak saves your PC's original value.|Cada ajuste guarda el valor original de tu PC.
+Ponto de restauração|Restore point|Punto de restauración
+Desfazer por parte|Undo by section|Deshacer por partes
+Para jogar neste PC|For gaming on this PC|Para jugar en este PC
+PARA JOGAR NESTE PC|FOR GAMING ON THIS PC|PARA JUGAR EN ESTE PC
+Os que mais rendem vêm primeiro. Os últimos melhoram a resposta, não o FPS.|The ones that pay off most come first. The last ones improve response, not FPS.|Los que más rinden van primero. Los últimos mejoran la respuesta, no los FPS.
+Boa base para qualquer PC, mas não é aqui que o FPS sobe.|A good base for any PC, but this is not where FPS goes up.|Buena base para cualquier PC, pero no es aquí donde suben los FPS.
+não respondeu|no reply|sin respuesta

@@ -249,7 +249,7 @@ require('./entrada').wire(T, wt.ps, log);
 // uma leitura só: quem pedir enquanto ela roda espera a mesma. Leitura vazia não fica guardada
 let sysP = null; const sys = () => sysP || (sysP = readSys().then(s => { if (!s.os) sysP = null; return s; }, e => { sysP = null; throw e; }));
 async function readSys() {
-  const r = await ps("$d=Get-CimInstance Win32_DiskDrive|select -First 1;$o=Get-CimInstance Win32_OperatingSystem;$cp=Get-CimInstance Win32_Processor|select -First 1;$v=0;Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11cd-bfc1-08002be10318}' -ErrorAction SilentlyContinue|ForEach-Object{$m=(Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).'HardwareInformation.qwMemorySize';if($m -is [byte[]]){$m=[BitConverter]::ToInt64($m,0)};if($m -gt $v){$v=$m}};$pd=Get-PhysicalDisk -ErrorAction SilentlyContinue|select -First 1;$dt=if($pd.BusType -eq 'NVMe'){'NVMe'}else{[string]$pd.MediaType};$dv=(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion').DisplayVersion;@{pcores=$cp.NumberOfCores;vram=[math]::Round($v/1GB);dtype=$dt;dver=$dv;gpus=@(Get-CimInstance Win32_VideoController|Select-Object Name);ch=@((Get-CimInstance Win32_SystemEnclosure).ChassisTypes);bat=@(Get-CimInstance Win32_Battery).Count;disk=$d.Model;size=[math]::Round($d.Size/1GB);os=$o.Caption;ver=$o.Version;rams=@(Get-CimInstance Win32_PhysicalMemory|Select-Object SMBIOSMemoryType,Speed,ConfiguredClockSpeed)}|ConvertTo-Json -Depth 3 -Compress");
+  const r = await ps("$d=Get-CimInstance Win32_DiskDrive|select -First 1;$o=Get-CimInstance Win32_OperatingSystem;$cp=Get-CimInstance Win32_Processor|select -First 1;$v=0;Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}' -ErrorAction SilentlyContinue|ForEach-Object{$m=(Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).'HardwareInformation.qwMemorySize';if($m -is [byte[]]){$m=[BitConverter]::ToInt64($m,0)};if($m -gt $v){$v=$m}};$pd=Get-PhysicalDisk -ErrorAction SilentlyContinue|select -First 1;$dt=if($pd.BusType -eq 'NVMe'){'NVMe'}else{[string]$pd.MediaType};$dv=(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion').DisplayVersion;@{pcores=$cp.NumberOfCores;vram=[math]::Round($v/1GB);dtype=$dt;dver=$dv;gpus=@(Get-CimInstance Win32_VideoController|Select-Object Name);ch=@((Get-CimInstance Win32_SystemEnclosure).ChassisTypes);bat=@(Get-CimInstance Win32_Battery).Count;disk=$d.Model;size=[math]::Round($d.Size/1GB);os=$o.Caption;ver=$o.Version;rams=@(Get-CimInstance Win32_PhysicalMemory|Select-Object SMBIOSMemoryType,Speed,ConfiguredClockSpeed)}|ConvertTo-Json -Depth 3 -Compress");
   let j = {}; try { j = JSON.parse(r.out); } catch {}
   const rs = [].concat(j.rams || []), TY = { 24: 'DDR3', 26: 'DDR4', 29: 'LPDDR3', 30: 'LPDDR4', 34: 'DDR5', 35: 'LPDDR5' };
   const rated = Math.max(0, ...rs.map(x => x.Speed || 0)), run = Math.max(0, ...rs.map(x => x.ConfiguredClockSpeed || 0)) || rated;
@@ -279,7 +279,9 @@ const Energia = require('./energia'), FPS = require('./fps');
 const Game = require('./game');
 const activePlan = async () => ((await out('powercfg', ['/getactivescheme'])).match(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/i) || [null])[0];
 const game = Game({ load, save, log, io: {
-  now: () => Date.now(), tasks: async () => Game.parseTasks(await out('tasklist', ['/FO', 'CSV', '/NH'])),
+  // leve: só os programas com mais de 30 MB, o que custa um terço de listar tudo; jogo aberto sempre passa disso
+  now: () => Date.now(), tasks: async leve => Game.parseTasks(await out('tasklist', [...(leve ? ['/FI', 'MEMUSAGE gt 30000'] : []), '/FO', 'CSV', '/NH'])),
+  alive: async (pid, exe) => { const o = await out('tasklist', ['/FI', 'PID eq ' + pid, '/FO', 'CSV', '/NH']), l = Game.parseTasks(o); return l ? l.some(x => x.pid === pid && x.name === exe) : o.trim() ? false : null; }, // null: a leitura falhou
   plan: activePlan, setPlan: async g => (await runx('powercfg /setactive ' + g)).ok && String(await activePlan()).toLowerCase() === g.toLowerCase(), powerTweak: () => (load().applied || []).some(i => i === 'power' || i === 'pmode'),
   ov: async () => Energia.norm(await regGet(Energia.KEY, Energia.VAL)), setOv: async g => { await wt.ps(Energia.script(g)); return Energia.norm(await regGet(Energia.KEY, Energia.VAL)) === g; },
   svcRunning: async n => /:\s*4\s+RUNNING/i.test(await out('sc', ['query', n])), svcStart: async n => (await runx(`net start ${n}`)).ok,
@@ -288,7 +290,8 @@ const sendAll = (ch, d) => { if (win && !win.isDestroyed()) win.webContents.send
 // sem jogo aberto, olha a cada 30 s. Com o relatório desligado, só olha se a janela está minimizada (para ela sair da memória durante o jogo)
 let gameAt = 0; const gameLook = () => { if (game.playing()) return true; if (!(game.state().conf.report || slept || (win && !win.isDestroyed() && win.isMinimized())) || Date.now() - gameAt < 28000) return false; gameAt = Date.now(); return true; };
 const gameTick = async () => { try { if (gameLook() && await game.tick()) sendAll('game:change', game.state()); if (novos6) novos6.tick(); await sleepWin(); } catch (e) { log('jogo aberto: ' + e.message); } };
-ipcMain.handle('game:get', () => game.state()); ipcMain.handle('game:set', (_e, p) => { game.set(p); gameAt = 0; gameTick(); return game.state(); });
+// com o relatório desligado ninguém acompanha o jogo: a tela pergunta na hora, no máximo a cada 28 s, para não analisar o PC no meio de uma partida
+let espia = { t: 0, n: null }; ipcMain.handle('game:get', async () => { const s = game.state(); if (s.playing || s.conf.report) return s; if (Date.now() - espia.t > 28000) espia = { t: Date.now(), n: await game.peek().catch(() => null) }; return { ...s, playing: espia.n }; }); ipcMain.handle('game:set', (_e, p) => { game.set(p); gameAt = 0; gameTick(); return game.state(); });
 
 // ---------- Vídeo do CS2 (só desfazer) ----------
 // A 1.5.0 de teste mudava o vídeo do CS2. O recurso saiu, mas quem aplicou ainda consegue voltar ao que era, em Restaurar.
@@ -449,29 +452,28 @@ const getJSON = (url, d = 0) => new Promise(res => {
 const { newer } = require('./versao');
 ipcMain.handle('open', (_e, u) => /^https:\/\/(github\.com|support\.riotgames\.com)\//.test(u) && shell.openExternal(u));
 // ---------- monitor ao vivo do Painel (só roda enquanto o Painel está aberto) ----------
-let liveT = null, livePS = null, liveCpu = null, liveGD = { gpu: 0, disk: 0 }, liveWanted = false, liveWC = null;
+let liveT = null, liveCpu = null, liveGD = { gpu: null, disk: 0 }, liveWanted = false, liveWC = null;
 const cpuTimes = () => { let idle = 0, total = 0; for (const c of os.cpus()) { for (const k in c.times) total += c.times[k]; idle += c.times.idle; } return { idle, total }; };
+// GPU e disco vêm de contadores do Windows via CIM (nomes em inglês, funcionam em qualquer idioma do Windows). Roda com prioridade ociosa e a cada ~2 s.
+const LIVE = `$ErrorActionPreference='SilentlyContinue';try{[System.Diagnostics.Process]::GetCurrentProcess().PriorityClass='Idle'}catch{};while($true){if(-not(Get-Process -Id ${process.pid})){exit};$g=-1;try{$e=@(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine);if($e.Count){$g=[int]($e|Group-Object{($_.Name -split 'engtype_')[1]}|ForEach-Object{($_.Group|Measure-Object UtilizationPercentage -Sum).Sum}|Measure-Object -Maximum).Maximum}}catch{$g=-1};$d=0;try{$d=[int](Get-CimInstance Win32_PerfFormattedData_PerfDisk_PhysicalDisk -Filter \"Name='_Total'\").PercentDiskTime}catch{};[Console]::Out.WriteLine('{\"gpu\":'+[math]::Min(100,$g)+',\"disk\":'+[math]::Min(100,$d)+'}');[Console]::Out.Flush();Start-Sleep -Milliseconds 2000}`;
+const livePS = require('./vivo').unico(() => spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', LIVE], { windowsHide: true }));
 // para de amostrar (sem processo do PowerShell e sem timer)
-function liveHalt() { if (liveT) clearInterval(liveT); liveT = null; if (livePS) { try { livePS.kill(); } catch {} livePS = null; } }
+function liveHalt() { if (liveT) clearInterval(liveT); liveT = null; livePS.fecha(); }
 function liveStop() { liveWanted = false; liveHalt(); }
 // Em segundo plano (janela sem foco, minimizada ou na bandeja) NADA é consultado: zero uso de CPU/GPU enquanto você joga.
 const liveCan = () => liveWanted && win && !win.isDestroyed() && win.isVisible() && !win.isMinimized() && win.isFocused();
 function liveSync() { if (liveCan()) { if (!liveT && liveWC && !liveWC.isDestroyed()) liveBegin(liveWC); } else liveHalt(); }
 function liveBegin(wc) {
   liveHalt(); liveCpu = cpuTimes();
-  // GPU e disco vêm de contadores do Windows via CIM (nomes em inglês, funcionam em qualquer idioma do Windows). Roda com prioridade ociosa e a cada ~2 s.
-  const script = `$ErrorActionPreference='SilentlyContinue';try{[System.Diagnostics.Process]::GetCurrentProcess().PriorityClass='Idle'}catch{};while($true){$g=0;try{$g=[int](Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine|Group-Object{($_.Name -split 'engtype_')[1]}|ForEach-Object{($_.Group|Measure-Object UtilizationPercentage -Sum).Sum}|Measure-Object -Maximum).Maximum}catch{};$d=0;try{$d=[int](Get-CimInstance Win32_PerfFormattedData_PerfDisk_PhysicalDisk -Filter \"Name='_Total'\").PercentDiskTime}catch{};[Console]::Out.WriteLine('{\"gpu\":'+[math]::Min(100,$g)+',\"disk\":'+[math]::Min(100,$d)+'}');[Console]::Out.Flush();Start-Sleep -Milliseconds 2000}`;
   try {
-    livePS = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', script], { windowsHide: true });
-    try { os.setPriority(livePS.pid, os.constants.priority.PRIORITY_LOW); } catch {}
-    livePS.stdout.on('data', d => { const l = String(d).trim().split(/\r?\n/).pop(); try { liveGD = JSON.parse(l); } catch {} });
-    livePS.on('error', () => { livePS = null; }); livePS.on('exit', () => { livePS = null; });
+    const p = livePS.abre(); try { os.setPriority(p.pid, os.constants.priority.PRIORITY_LOW); } catch {}
+    p.stdout.on('data', d => { const l = String(d).trim().split(/\r?\n/).pop(); try { liveGD = JSON.parse(l); } catch {} });
   } catch {}
   liveT = setInterval(() => {
     if (wc.isDestroyed() || !liveCan()) return liveSync();
     const c = cpuTimes(), dt = c.total - liveCpu.total, di = c.idle - liveCpu.idle; liveCpu = c;
     const tot = os.totalmem(), used = tot - os.freemem();
-    wc.send('live:tick', { cpu: dt > 0 ? Math.max(0, Math.min(100, Math.round(100 * (1 - di / dt)))) : 0, ram: Math.round(100 * used / tot), ramUsed: +(used / 2 ** 30).toFixed(1), gpu: liveGD.gpu || 0, disk: liveGD.disk || 0, up: os.uptime() });
+    wc.send('live:tick', { cpu: dt > 0 ? Math.max(0, Math.min(100, Math.round(100 * (1 - di / dt)))) : 0, ram: Math.round(100 * used / tot), ramUsed: +(used / 2 ** 30).toFixed(1), gpu: Math.max(0, liveGD.gpu || 0), gpuR: liveGD.gpu, disk: liveGD.disk || 0, up: os.uptime() });
   }, 1000);
 }
 ipcMain.handle('live:start', e => { liveWanted = true; liveWC = e.sender; liveSync(); return true; });
@@ -607,7 +609,7 @@ else {
     if (!process.argv.includes('--hidden')) sys().catch(() => {}); setTimeout(tidy, 60000); // já vai lendo as peças enquanto a janela abre
     planUpgrade().catch(() => {}).then(planName).catch(() => {}).then(fxUpgrade).catch(() => {}).then(nvUpgrade).catch(() => {}).then(() => gbar.sync()).catch(() => {}); // só depois de saber se há permissão de administrador
     mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), energy: async pw => { const p = FPS.profile(await sys()); return p.power !== 'pmode' ? null : { ok: Energia.fine(String(pw), await regGet(Energia.KEY, Energia.VAL), p.kind) }; }, hags: async () => { const s = await hags(); return { ...s, text: Hags.text(s) }; }, isAdmin: () => adminNow, gameRunning: () => game.running() });
-    novos = require('./novos')({ fala, game, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => game.running(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysP = null; }, ver: app.getVersion(), logPath, T });
+    novos = require('./novos')({ fala, game, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, sys, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => game.running(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysP = null; }, ver: app.getVersion(), logPath, T });
     novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, playing: () => game.running(), isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'SchwerHz', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
     novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start(); require('./novos5')({ psx: wt.ps, out, regGet, sys, plan: plan0, steamPath, load, log }); require('./novos7')({ log }); novos8 = require('./novos8')({ log, win: () => win });
     novos6 = require('./novos6')({ T, fala, psx: wt.ps, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver: app.getVersion(), logPath, plan: activePlan, monitors: () => novos4.monitors(), isAdmin: () => adminNow, win: () => win, showWindow: createWindow, send: sendAll }); novos6.start();

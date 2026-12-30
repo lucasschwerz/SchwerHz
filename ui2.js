@@ -329,7 +329,7 @@ grid = function () {
 
 // ---- Limpeza ----
 const CL_UI = { temp: ['Arquivos temporários', 'file'], prefetch: ['Arquivos do Prefetch', 'gauge'], bin: ['Lixeira', 'trash'], wu: ['Cache do Windows Update', 'refresh'], thumbs: ['Cache de miniaturas', 'img'] };
-const fmtB = b => b >= 1073741824 ? (b / 1073741824).toFixed(1) + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : b >= 1024 ? Math.round(b / 1024) + ' KB' : b + ' B';
+const fmtB = b => b >= 1073741824 ? (b / 1073741824).toFixed(1).replace('.', DEC()) + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', DEC()) + ' MB' : b >= 1024 ? Math.round(b / 1024) + ' KB' : b + ' B';
 PG.clean = () => {
   const lc = S.lastClean ? new Date(S.lastClean).toLocaleString(LOC(), { dateStyle: 'short', timeStyle: 'short' }) : tr('nunca'), n = cl.size, fq = (S.auto && S.auto.freq) || 'never';
   return `<div class="opH st"><div class="opT"><span class="ptile">${ico('trash')}</span><div><h1>Limpeza do Sistema</h1><p class="mu">Libere espaço apagando arquivos temporários e lixo acumulado do sistema</p></div></div></div>
@@ -343,14 +343,14 @@ function cleanSel() {
   if (b) { b.id = n ? 'doclean' : 'cleanall'; b.textContent = n ? tr('Limpar Selecionados') : tr('Limpar Tudo'); }
 }
 function paintScan() {
-  if (page !== 'clean') return; const r = S.cscan; let size = 0, cnt = 0;
+  if (page !== 'clean') return; const ct = $('#clt'); if (ct) { ct.innerHTML = clTop(); i18n(ct); } const r = S.cscan; let size = 0, cnt = 0;
   for (const [id] of CLEAN) { const e = $(`[data-sz="${id}"]`), v = r && r[id]; if (e) e.textContent = v ? fmtB(v.size) : '—'; if (v) { size += v.size; cnt += v.count; } }
   const a = $('#cs-size'), b = $('#cs-cnt'); if (a) a.textContent = r ? fmtB(size) : '—'; if (b) b.textContent = r ? String(cnt) : '—';
 }
 async function loadCleanScan() {
   if (S.cscan) return paintScan();
   if (S.cscanBusy) return; S.cscanBusy = true;
-  try { S.cscan = await api.cleanScan(); } catch { S.cscan = null; }
+  S.cscanX = 0; try { S.cscan = await api.cleanScan(); } catch { S.cscan = null; } if (!S.cscan) S.cscanX = 1;
   S.cscanBusy = false; paintScan();
 }
 

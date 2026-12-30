@@ -110,7 +110,7 @@ const _plHm = paintLive; paintLive = function () {
   const w = $('#hmwh'); if (w && !S.hmB) w.textContent = hmWhen();
 };
 // só entrar no Início (ou o relógio, de 10 em 10 segundos) começa uma leitura. Redesenhar a tela também passa por aqui e não pode começar
-const _goHm = go; go = function (p) { const nova = p !== page || !S.hmOn, r = (p !== 'home' && (S.hmPro = false), _goHm(p)); if (p === 'home') { S.hmOn = 1; if (nova) hmScan(); if (!hmT) { hmT = setInterval(() => { if (page === 'home' && !document.hidden) hmScan(); hmTemp(); }, 10000); hmTemp(); } } return r; };
+const _goHm = go; go = function (p) { const nova = p !== page || !S.hmOn, r = (p !== 'home' && (S.hmPro = false), _goHm(p)); if (p === 'home') { S.hmOn = 1; if (nova) hmScan(); if (!hmT) { hmT = setInterval(() => { if (page === 'home' && !document.hidden && document.hasFocus()) hmScan(); hmTemp(); }, 10000); hmTemp(); } } return r; };
 
 // ---------- ações ----------
 async function hmFix(el, id) {

@@ -1287,3 +1287,75 @@ Every key or button pressed in the macro must also be released.|Toda tecla ou bo
 Invalid macro name.|Nome de macro inválido.|Nombre de macro no válido.
 These are not saved Ninjutso Sora settings.|Este arquivo não é de ajustes salvos do Ninjutso Sora.|Este archivo no es de ajustes guardados del Ninjutso Sora.
 The Rapoo MT760 is read-only over the cable. Use its 2.4 GHz receiver.|Pelo cabo, o Rapoo MT760 é só leitura. Use o receptor 2,4 GHz.|Por cable, el Rapoo MT760 es de solo lectura. Usa su receptor 2,4 GHz.
+Save macro {0}|Salvar a macro {0}|Guardar la macro {0}
+Saving macro {0}…|Salvando a macro {0}…|Guardando la macro {0}…
+Set macro {0} playback|Mudar a repetição da macro {0}|Cambiar la repetición de la macro {0}
+Setting macro {0} playback…|Mudando a repetição da macro {0}…|Cambiando la repetición de la macro {0}…
+macro playback|a repetição da macro|la repetición de la macro
+Saved settings|Configurações salvas|Ajustes guardados
+Restore saved settings|Restaurar as configurações salvas|Restaurar los ajustes guardados
+Restoring saved settings…|Restaurando as configurações salvas…|Restaurando los ajustes guardados…
+saved settings|as configurações salvas|los ajustes guardados
+Cycle Profiles|Alternar perfis|Alternar perfiles
+Stop Media|Parar mídia|Detener multimedia
+Triple Click|Clique triplo|Triple clic
+Sniper DPI|DPI de precisão|DPI de precisión
+Shoot Mode {0}|Modo de tiro {0}|Modo de disparo {0}
+At least one button must remain assigned to Left Click.|Pelo menos um botão precisa continuar com o clique esquerdo.|Al menos un botón debe seguir con el clic izquierdo.
+DPI, polling rate, key response, button remaps, and onboard macros persist to flash. Battery updates passively from mouse wake and charge events.|DPI, polling rate, resposta do clique, botões e macros ficam gravados no mouse. A bateria só atualiza quando o mouse acorda ou carrega.|El DPI, el polling rate, la respuesta del clic, los botones y las macros quedan guardados en el ratón. La batería solo se actualiza cuando el ratón despierta o carga.
+125 Hz, 250 Hz, or 500 Hz, set by the receiver.|125, 250 ou 500 Hz, definido pelo receptor.|125, 250 o 500 Hz, definido por el receptor.
+Connect the mouse with its USB cable to change buttons and stage colors.|Ligue o mouse no cabo USB para mudar os botões e as cores dos níveis.|Conecta el ratón con su cable USB para cambiar los botones y los colores de los niveles.
+Buttons and stage colors cannot be changed on this mouse: its replies do not show which setting they belong to.|Neste mouse não dá para mudar os botões nem as cores dos níveis: as respostas dele não dizem a que ajuste pertencem.|En este ratón no se pueden cambiar los botones ni los colores de los niveles: sus respuestas no indican a qué ajuste pertenecen.
+The button settings could not be read. Reconnect the mouse to try again.|Não deu para ler os botões. Reconecte o mouse para tentar de novo.|No se pudieron leer los botones. Vuelve a conectar el ratón para intentarlo de nuevo.
+The button settings stored in this mouse are damaged. Reset the buttons to repair them.|Os botões gravados neste mouse estão corrompidos. Restaure os botões para consertar.|Los botones guardados en este ratón están dañados. Restablécelos para repararlos.
+The button settings stored in this mouse are damaged. Reset the buttons first, then try again.|Os botões gravados neste mouse estão corrompidos. Restaure os botões e tente de novo.|Los botones guardados en este ratón están dañados. Restablécelos primero e inténtalo de nuevo.
+The stage colors stored in this mouse are damaged and cannot be changed here.|As cores dos níveis gravadas neste mouse estão corrompidas e não podem ser mudadas aqui.|Los colores de los niveles guardados en este ratón están dañados y no se pueden cambiar aquí.
+The stage colors stored in this mouse are damaged, so they cannot be changed.|As cores dos níveis gravadas neste mouse estão corrompidas, por isso não podem ser mudadas.|Los colores de los niveles guardados en este ratón están dañados, por eso no se pueden cambiar.
+The DPI stages could not be read, so the default stages are shown. Change the number of stages to store new ones.|Não deu para ler os níveis de DPI, então aparecem os de fábrica. Mude a quantidade de níveis para gravar novos.|No se pudieron leer los niveles de DPI, así que se muestran los de fábrica. Cambia la cantidad de niveles para guardar otros nuevos.
+The DPI stages stored in this mouse could not be read. Change the number of stages first, then try again.|Não deu para ler os níveis de DPI deste mouse. Mude a quantidade de níveis e tente de novo.|No se pudieron leer los niveles de DPI de este ratón. Cambia primero la cantidad de niveles e inténtalo de nuevo.
+Give another button Left Click first, then change this one. Otherwise the mouse cannot click.|Dê o clique esquerdo a outro botão antes de mudar este. Senão, o mouse fica sem clicar.|Asigna primero el clic izquierdo a otro botón y luego cambia este. Si no, el ratón no podrá hacer clic.
+Keep Left Click on at least one button, or the mouse cannot click.|Deixe o clique esquerdo em pelo menos um botão. Senão, o mouse fica sem clicar.|Deja el clic izquierdo en al menos un botón. Si no, el ratón no podrá hacer clic.
+The mouse did not save the change, so its old settings were put back. Try again.|O mouse não gravou a mudança, e as configurações antigas voltaram. Tente de novo.|El ratón no guardó el cambio y se restauraron los ajustes anteriores. Inténtalo de nuevo.
+The change failed, and it is not certain that the old settings are back. Reconnect the USB cable and check the mouse.|A mudança falhou, e não há certeza de que as configurações antigas voltaram. Reconecte o cabo USB e confira o mouse.|El cambio falló y no es seguro que se hayan restaurado los ajustes anteriores. Vuelve a conectar el cable USB y revisa el ratón.
+The AOC GM210 did not answer. Move the mouse to wake it and try again.|O AOC GM210 não respondeu. Mexa o mouse para acordá-lo e tente de novo.|El AOC GM210 no respondió. Mueve el ratón para despertarlo e inténtalo de nuevo.
+The AOC GM210 did not answer. Check the USB connection and try again.|O AOC GM210 não respondeu. Confira o cabo USB e tente de novo.|El AOC GM210 no respondió. Revisa la conexión USB e inténtalo de nuevo.
+OpenMouse does not recognise this mouse, so nothing was changed.|O programa não reconhece este mouse, então nada foi mudado.|El programa no reconoce este ratón, así que no se cambió nada.
+The mouse did not identify itself, so nothing was changed. Move the mouse and try again.|O mouse não se identificou, então nada foi mudado. Mexa o mouse e tente de novo.|El ratón no se identificó, así que no se cambió nada. Mueve el ratón e inténtalo de nuevo.
+The mouse did not return its settings. Move it to wake it up and try again.|O mouse não informou as configurações. Mexa nele para acordá-lo e tente de novo.|El ratón no devolvió sus ajustes. Muévelo para despertarlo e inténtalo de nuevo.
+Move the mouse so its receiver can report which model it is. DPI stays locked until then.|Mexa o mouse para o receptor dizer qual é o modelo. Até lá, o DPI fica travado.|Mueve el ratón para que el receptor indique qué modelo es. Hasta entonces, el DPI queda bloqueado.
+The R1, X3 and X6 look the same to the receiver. Load the mouse's settings to find out which one it is.|Para o receptor, o R1, o X3 e o X6 são iguais. Leia as configurações do mouse para descobrir qual é o seu.|Para el receptor, el R1, el X3 y el X6 son iguales. Lee los ajustes del ratón para saber cuál es el tuyo.
+The settings on this mouse do not show whether it is an R1, X3 or X6. Choose its model to change DPI.|As configurações deste mouse não dizem se ele é um R1, X3 ou X6. Escolha o modelo para mudar o DPI.|Los ajustes de este ratón no indican si es un R1, X3 o X6. Elige el modelo para cambiar el DPI.
+The mouse did not return an Attack Shark R1 DPI table. Move it to wake it up and try again.|O mouse não informou a tabela de DPI do Attack Shark R1. Mexa nele para acordá-lo e tente de novo.|El ratón no devolvió la tabla de DPI del Attack Shark R1. Muévelo para despertarlo e inténtalo de nuevo.
+The settings on this mouse are not in the Attack Shark X3's format. Choose another model.|As configurações deste mouse não são do Attack Shark X3. Escolha outro modelo.|Los ajustes de este ratón no tienen el formato del Attack Shark X3. Elige otro modelo.
+This mouse holds a DPI table in another model's format. X3 defaults are shown; any change writes a new X3 table.|O DPI gravado neste mouse está no formato de outro modelo. Aparecem os valores de fábrica do X3, e qualquer mudança grava uma tabela nova do X3.|El DPI guardado en este ratón tiene el formato de otro modelo. Se muestran los valores de fábrica del X3, y cualquier cambio guarda una tabla nueva del X3.
+DPI quick toggle is not available on this connection.|A troca rápida de DPI não funciona nesta conexão.|El cambio rápido de DPI no está disponible en esta conexión.
+This Cooler Master mouse has no lighting.|Este mouse da Cooler Master não tem luzes.|Este ratón de Cooler Master no tiene iluminación.
+This MM710 answered with a settings layout OpenMouse does not know, so nothing was changed.|Este MM710 respondeu de um jeito que o programa não conhece, então nada foi mudado.|Este MM710 respondió con un formato que el programa no conoce, así que no se cambió nada.
+The Cooler Master MM710 did not keep the new setting.|O Cooler Master MM710 não guardou o ajuste novo.|El Cooler Master MM710 no conservó el nuevo ajuste.
+This onboard profile uses a lighting effect OpenMouse doesn't support yet. Brightness can still be changed here.|Este perfil usa um efeito de luz que o programa ainda não conhece. O brilho ainda pode ser mudado aqui.|Este perfil usa un efecto de luz que el programa aún no admite. El brillo sí se puede cambiar aquí.
+The mouse's lighting layers could not be read completely. Reconnect the mouse and try again.|Não deu para ler todas as luzes do mouse. Reconecte o mouse e tente de novo.|No se pudieron leer todas las luces del ratón. Vuelve a conectarlo e inténtalo de nuevo.
+Connect the UltralightX dongle to read or change settings.|Ligue o receptor do UltralightX para ler ou mudar as configurações.|Conecta el receptor del UltralightX para leer o cambiar los ajustes.
+Live travel|Curso ao vivo|Recorrido en vivo
+SLX click settings are incomplete. Refresh the mouse first.|Faltam dados do clique do SLX. Clique em Ler de novo antes.|Faltan datos del clic del SLX. Haz clic en Leer de nuevo primero.
+SLX actuation readings are incomplete. Refresh the mouse first.|Faltam dados do acionamento do SLX. Clique em Ler de novo antes.|Faltan datos del accionamiento del SLX. Haz clic en Leer de nuevo primero.
+The mouse did not confirm the profile change. Refresh the mouse first.|O mouse não confirmou a troca de perfil. Clique em Ler de novo antes.|El ratón no confirmó el cambio de perfil. Haz clic en Leer de nuevo primero.
+The SLX profile changed while reading settings. Refresh the mouse.|O perfil do SLX mudou durante a leitura. Clique em Ler de novo.|El perfil del SLX cambió durante la lectura. Haz clic en Leer de nuevo.
+The {0} button is not calibrated, so Ultraclick cannot be turned on for it.|O botão {0} não está calibrado, então o Ultraclick não pode ser ligado nele.|El botón {0} no está calibrado, así que no se puede activar Ultraclick en él.
+Neither mouse button is calibrated, so the actuation cannot be changed.|Nenhum dos dois botões está calibrado, então o acionamento não pode ser mudado.|Ninguno de los dos botones está calibrado, así que no se puede cambiar el accionamiento.
+Lingbao M1 Pro sent an unreadable answer. Try again.|O Lingbao M1 Pro mandou uma resposta que não deu para ler. Tente de novo.|El Lingbao M1 Pro envió una respuesta ilegible. Inténtalo de nuevo.
+Lingbao M1 Pro is offline or disconnected from receiver|O Lingbao M1 Pro está desligado ou sem conexão com o receptor|El Lingbao M1 Pro está apagado o sin conexión con el receptor
+Lingbao M1 Pro wireless mouse is asleep or offline|O Lingbao M1 Pro está dormindo ou desligado|El Lingbao M1 Pro está en reposo o apagado
+This mouse did not identify as a Lingbao M1 Pro, so its settings cannot be used.|Este mouse não se identificou como Lingbao M1 Pro, então os ajustes dele não podem ser usados.|Este ratón no se identificó como Lingbao M1 Pro, así que no se pueden usar sus ajustes.
+The mouse is on DPI stage {0}, which is not set here yet. Choose one of the shown stages first.|O mouse está no nível de DPI {0}, que ainda não foi definido aqui. Escolha antes um dos níveis que aparecem.|El ratón está en el nivel de DPI {0}, que aún no está definido aquí. Elige primero uno de los niveles que aparecen.
+This mouse cannot report its DPI stages, buttons or macros. The page shows the last values set here, or the defaults. The first change replaces the stages or buttons stored on the mouse with the ones shown.|Este mouse não informa os níveis de DPI, os botões nem as macros. Aparecem os últimos valores definidos aqui, ou os de fábrica. A primeira mudança troca o que está gravado no mouse pelo que aparece na tela.|Este ratón no informa sus niveles de DPI, botones ni macros. Se muestran los últimos valores definidos aquí o los de fábrica. El primer cambio reemplaza lo guardado en el ratón por lo que aparece en pantalla.
+The mouse did not confirm the DPI change. Try again.|O mouse não confirmou a mudança de DPI. Tente de novo.|El ratón no confirmó el cambio de DPI. Inténtalo de nuevo.
+The mouse did not confirm {0} Hz. Try again.|O mouse não confirmou {0} Hz. Tente de novo.|El ratón no confirmó {0} Hz. Inténtalo de nuevo.
+2.4 GHz 4K receiver|Receptor 4K de 2,4 GHz|Receptor 4K de 2,4 GHz
+This Redragon {0} does not return its current button assignments on read; button remapping is skipped to avoid overwriting existing bindings.|Este Redragon {0} não informa a função atual dos botões. Para não apagar o que você já tem, os botões não podem ser mudados aqui.|Este Redragon {0} no informa la función actual de los botones. Para no borrar lo que ya tienes, los botones no se pueden cambiar aquí.
+The Redragon M910-KS did not keep the new settings (read-back differs).|O Redragon M910-KS não guardou os ajustes novos.|El Redragon M910-KS no conservó los ajustes nuevos.
+DPI must be 50 to 30,000 in 50 DPI steps, or 30,100 and up in 100 DPI steps.|O DPI vai de 50 a 30.000, de 50 em 50, e de 30.100 para cima, de 100 em 100.|El DPI va de 50 a 30.000, de 50 en 50, y desde 30.100, de 100 en 100.
+Colorful Tail|Rastro colorido|Estela de colores
+Colorful Steady|Colorido fixo|Colores fijos
+Flicker|Tremulação|Parpadeo
+Stars twinkle|Estrelas piscando|Estrellas parpadeantes
+LED OFF|Luz desligada|Luz apagada

@@ -1,0 +1,6 @@
+- **Visual novo:** telas mais limpas, em listas, com letra própria nos títulos. Os ajustes agora dizem o resultado, como "Sem Telemetria". A busca ainda acha o nome antigo.
+- **Mais leve em segundo plano:** o Início podia deixar leituras rodando escondidas depois que você trocava de janela, gastando memória e processador. Corrigido.
+- **Relatório da partida:** agora vem desligado. Para usar, ligue em FPS e Jogos.
+- **Conexão e DNS com Radmin VPN, Hamachi e parecidos:** o app podia pegar a rede da VPN no lugar da sua internet. Agora usa a rede por onde a internet sai. Se você trocou o DNS pelo app com um desses programas instalado, confira em Utilitários.
+- **Placas AMD e Intel:** a aba Hardware mostra uso, memória e versão do driver, e a temperatura quando o driver informa.
+- **Aba Mouse:** alguns teclados Akko apareciam como mouse. Corrigido. A lista de mouses compatíveis também foi atualizada.

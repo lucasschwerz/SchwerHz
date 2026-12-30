@@ -46,7 +46,7 @@ module.exports = function ({ T, psx, load, save, log, act, win, game, repo, fetc
   const opt = () => ({ tweaks: T.map(t => t.id), launch }); let last = null;
   on('bk:save', async d => {
     const day = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), { filePath } = await dialog.showSaveDialog({ defaultPath: `backup-schwerhz-${day}.json`, filters: [{ name: 'Backup do SchwerHz', extensions: ['json'] }] }); if (!filePath) return { ok: false, cancel: true };
-    const c = load(), g = game.state().conf, a = c.auto || {}; fs.writeFileSync(filePath, Copia.pack({ ...d, tweaks: (c.applied || []).filter(i => T.some(t => t.id === i)), nv: c.nvSel, game: { report: g.report, extra: g.extra }, auto: { freq: a.freq, items: a.items, background: a.background } }, ver, Date.now()));
+    const c = load(), g = game.state().conf, a = c.auto || {}; fs.writeFileSync(filePath, Copia.pack({ ...d, tweaks: (c.applied || []).filter(i => T.some(t => t.id === i)), nv: c.nvSel, game: { report: g.report, esc: g.esc, extra: g.extra }, auto: { freq: a.freq, items: a.items, background: a.background } }, ver, Date.now()));
     act('cfg', 'Salvou um backup do programa'); return { ok: true, file: path.basename(filePath) };
   });
   on('bk:open', async () => {

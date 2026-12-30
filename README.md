@@ -22,7 +22,7 @@ Programa gratuito para Windows que limpa e otimiza o PC para jogar **CS2**, com 
 - **Restaurar:** histórico de 30 dias, desfazer de cada item e pontos de restauração do Windows.
 - **Inicialização:** escolha o que abre junto com o Windows. É o mesmo interruptor do Gerenciador de Tarefas e não desinstala nada.
 - **Monitor:** avisa quando a tela está abaixo da taxa máxima e troca com um clique, voltando sozinho se você não confirmar em 15 segundos.
-- **Relatório da partida:** quando um jogo abre, lê a cada 10 segundos o uso e a temperatura da placa, o processador e a memória. No fim, diz o que limitou o FPS. Não mede FPS e não toca no jogo.
+- **Relatório da partida:** vem desligado. Com ele ligado, quando um jogo abre, lê a cada 10 segundos o uso e a temperatura da placa, o processador e a memória. No fim, diz o que limitou o FPS. Não mede FPS e não toca no jogo.
 - **O que muda por baixo:** cada ajuste mostra as chaves do registro, os serviços e os comandos, com o valor de antes e o de agora.
 - **Backup:** salva ajustes, presets, cores, miras favoritas, jogos adicionados, guias marcados, comparações e a config do CS2 em um arquivo. Na volta, os ajustes passam pela lista de avisos, e os arriscados não entram.
 - **Conexão:** mede ping, oscilação e perda até o roteador, a internet e os servidores do CS2, do VALORANT (estimativa, pela Amazon de São Paulo) e do Fortnite, e diz em que trecho está o problema.
@@ -69,6 +69,8 @@ Para publicar uma versão: aumente `version` no `package.json`, escreva `docs/no
 ## Licença
 
 O programa é livre, com a licença [GNU AGPL-3.0](LICENSE). Você pode usar, copiar e modificar. Se distribuir uma versão modificada, ela precisa continuar com o código aberto e com esta mesma licença.
+
+A letra dos títulos é a [Archivo](https://github.com/Omnibus-Type/Archivo), com a licença [SIL OFL 1.1](fontes/Archivo-OFL.txt).
 
 O som “osu!” do Treino de mira (`mira/osu.js`) é a exceção: é um som do jogo [osu!](https://osu.ppy.sh), de ppy Pty Ltd e colaboradores, que publicam os recursos dele em [osu-resources](https://github.com/ppy/osu-resources) com a licença [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br). Pode usar e repassar com este crédito, mas não vender. O programa não tem ligação com o osu!.
 

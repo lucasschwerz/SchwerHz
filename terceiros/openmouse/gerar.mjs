@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const AQUI = dirname(fileURLToPath(import.meta.url)), RAIZ = resolve(AQUI, '../..'), FONTE = join(AQUI, 'fonte'), SRC = join(FONTE, 'src'), SAIDA = resolve(process.argv[2] || join(RAIZ, 'mouse')), TESTE = process.env.OM_TESTE === '1';
-rmSync(FONTE, { recursive: true, force: true }); mkdirSync(FONTE); execFileSync('tar', ['xzf', join(AQUI, 'openmouse.tgz'), '-C', FONTE]);
+rmSync(FONTE, { recursive: true, force: true }); mkdirSync(FONTE); execFileSync(process.platform === 'win32' ? join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar', ['xzf', join(AQUI, 'openmouse.tgz'), '-C', FONTE]);
 
 // partes do site que não entram: estatísticas de uso, notícias, o ajudante "Bridge" (o app já tem o acesso nativo), sons, fotos na internet e teclados
 const TROCAS = { 'platform/analytics': 'sem-estatisticas.ts', 'platform/sound-manager': 'sem-som.ts', 'features/bridge/bridge': 'sem-bridge.ts', 'features/bridge/bridge-hid': 'sem-bridge.ts', 'features/bridge/bridge-status-store': 'sem-bridge.ts', 'shared/device-images': 'imagens.ts', 'shared/social-links': 'links.ts', 'features/devices/cards/KeyboardPanel': 'sem-teclado.ts' };

@@ -1,9 +1,9 @@
 // novos.js - funções da 1.4.0 no processo principal: BIOS, jogos, limpeza avançada, memória, histórico, DNS, utilitários, timer e sensor da GPU.
 const { app, ipcMain, dialog, shell, net } = require('electron'), fs = require('fs'), path = require('path'), { execFile, spawn } = require('child_process');
-const Bios = require('./bios'), Jogos = require('./jogos'), Limpeza = require('./limpeza');
+const Bios = require('./bios'), Jogos = require('./jogos'), Limpeza = require('./limpeza'), Placa = require('./placa'), { PLACA } = require('./rede'), { unico } = require('./vivo');
 const { readScript, parseRead, restoreArgs } = require('./undo');
 
-module.exports = function ({ fala, game, restartExplorer, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, isAdmin, win, act }) {
+module.exports = function ({ fala, game, restartExplorer, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, sys, isAdmin, win, act }) {
   const LAD = process.env.LOCALAPPDATA || '', APPD = process.env.APPDATA || '', PD = process.env.ProgramData || 'C:\\ProgramData', WD = process.env.SystemRoot || 'C:\\Windows';
   const enc = c => Buffer.from(c, 'utf16le').toString('base64');
   const psx = (c, ms = 60000) => new Promise(r => execFile('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', enc("$ProgressPreference='SilentlyContinue';" + c)], { windowsHide: true, timeout: ms, maxBuffer: 1 << 24 }, (e, o) => r({ ok: !e, out: String(o || '').trim() })));
@@ -89,7 +89,7 @@ const riotClient = () => { try { const j = JSON.parse(fs.readFileSync(path.join(
 
   // ---------- DNS ----------
   const DNS = { cloudflare: ['1.1.1.1', '1.0.0.1'], google: ['8.8.8.8', '8.8.4.4'], quad9: ['9.9.9.9', '149.112.112.112'], adguard: ['94.140.14.14', '94.140.15.15'] };
-  const dnsRead = async () => { const r = await ps("$c=Get-NetIPConfiguration|Where-Object{$_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up'}|Select-Object -First 1;if($c){$g=$c.NetAdapter.InterfaceGuid;$n=[string](Get-ItemProperty ('HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\'+$g)).NameServer;$s=@((Get-DnsClientServerAddress -InterfaceIndex $c.InterfaceIndex -AddressFamily IPv4).ServerAddresses);@{i=$c.InterfaceIndex;name=$c.InterfaceAlias;manual=$n;now=$s}|ConvertTo-Json -Compress}"); try { return JSON.parse(r.out); } catch { return null; } };
+  const dnsRead = async () => { const r = await ps(PLACA + ";if($c){$g=$c.NetAdapter.InterfaceGuid;$n=[string](Get-ItemProperty ('HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\'+$g)).NameServer;$s=@((Get-DnsClientServerAddress -InterfaceIndex $c.InterfaceIndex -AddressFamily IPv4).ServerAddresses);@{i=$c.InterfaceIndex;name=$c.InterfaceAlias;manual=$n;now=$s}|ConvertTo-Json -Compress}"); try { return JSON.parse(r.out); } catch { return null; } };
   const dnsOut = d => { if (!d) return { ok: false, err: 'Não encontrei uma conexão ativa.' }; const now = [].concat(d.now || []), cur = !d.manual ? 'auto' : Object.keys(DNS).find(k => DNS[k][0] === now[0]) || 'custom'; return { ok: true, name: d.name, now, cur }; };
   on('dns:get', async () => dnsOut(await dnsRead()));
   on('dns:set', async k => { if (!isAdmin()) return NEED; const d = await dnsRead(); if (!d) return dnsOut(d); if (k !== 'auto' && !DNS[k]) return { ok: false }; const i = parseInt(d.i); const r = await ps(k === 'auto' ? `Set-DnsClientServerAddress -InterfaceIndex ${i} -ResetServerAddresses -ErrorAction Stop` : `Set-DnsClientServerAddress -InterfaceIndex ${i} -ServerAddresses ${DNS[k].map(x => `'${x}'`).join(',')} -ErrorAction Stop`); await runx('ipconfig /flushdns'); const n = dnsOut(await dnsRead()); if (r.ok) act('utils', k === 'auto' ? 'Voltou o DNS para automático' : 'Trocou o DNS'); return r.ok && n.cur === k ? n : { ...n, ok: false, err: 'O Windows não aceitou o DNS.' }; });
@@ -112,16 +112,17 @@ const riotClient = () => { try { const j = JSON.parse(fs.readFileSync(path.join(
 
   // ---------- Timer de 0,5 ms (enquanto o programa estiver aberto) ----------
   const TDEF = `Add-Type -Namespace LB -Name T -MemberDefinition '[DllImport("ntdll.dll")]public static extern int NtSetTimerResolution(uint d,bool s,out uint c);[DllImport("ntdll.dll")]public static extern int NtQueryTimerResolution(out uint a,out uint b,out uint c);';$a=[uint32]0;$b=[uint32]0;$c=[uint32]0;`;
-  let tp = null;
-  const timerOn = () => { if (tp) return; tp = spawn('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', enc(TDEF + `[void][LB.T]::NtQueryTimerResolution([ref]$a,[ref]$b,[ref]$c);[void][LB.T]::NtSetTimerResolution($b,$true,[ref]$c);$p=Get-Process -Id ${process.pid};$p.WaitForExit()`)], { windowsHide: true, stdio: 'ignore' }); tp.on('exit', () => { tp = null; }); tp.on('error', () => { tp = null; }); };
-  const timerOff = () => { if (tp) { try { tp.kill(); } catch {} tp = null; } };
-  const timerGet = async () => { const r = await psx(TDEF + `[void][LB.T]::NtQueryTimerResolution([ref]$a,[ref]$b,[ref]$c);"$a|$b|$c"`), v = r.out.split('|').map(x => +x / 10000); return { on: !!tp, worst: v[0] || null, best: v[1] || null, cur: v[2] || null, global: await regGet('HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel', 'GlobalTimerResolutionRequests') === 1 }; };
+    const tp = unico(() => spawn('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', enc(TDEF + `[void][LB.T]::NtQueryTimerResolution([ref]$a,[ref]$b,[ref]$c);[void][LB.T]::NtSetTimerResolution($b,$true,[ref]$c);$p=Get-Process -Id ${process.pid};$p.WaitForExit()`)], { windowsHide: true, stdio: 'ignore' })), timerOn = () => { tp.abre(); };
+  const timerOff = () => tp.fecha();
+  const timerGet = async () => { const r = await psx(TDEF + `[void][LB.T]::NtQueryTimerResolution([ref]$a,[ref]$b,[ref]$c);"$a|$b|$c"`), v = r.out.split('|').map(x => +x / 10000); return { on: tp.aberto(), worst: v[0] || null, best: v[1] || null, cur: v[2] || null, global: await regGet('HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel', 'GlobalTimerResolutionRequests') === 1 }; };
   on('timer:get', timerGet);
   on('timer:set', async w => { w ? timerOn() : timerOff(); upd(c => { c.timer = !!w; }); await new Promise(r => setTimeout(r, 1500)); return timerGet(); });
 
-  // ---------- sensor da placa NVIDIA ----------
-  const SMI = ['nvidia-smi', 'C:\\Windows\\System32\\nvidia-smi.exe', 'C:\\Program Files\\NVIDIA Corporation\\NVSMI\\nvidia-smi.exe'];
-  on('gpu:info', async () => { for (const s of SMI) { const v = (await out(s, ['--query-gpu=name,temperature.gpu,utilization.gpu,memory.used,memory.total,driver_version,clocks.gr,power.draw', '--format=csv,noheader,nounits'])).split(/\r?\n/)[0].split(',').map(x => x.trim()); if (v.length >= 6) return { ok: true, name: v[0], temp: +v[1], use: +v[2], mem: +v[3], memT: +v[4], drv: v[5], clk: +v[6] || 0, w: Math.round(+v[7]) || 0 }; } return { ok: false }; });
+  // ---------- sensor da placa de vídeo ----------
+  // NVIDIA: pelo driver dela. AMD, Intel e integradas (e NVIDIA sem o nvidia-smi): pelo Windows (placa.js)
+  const SMI = ['nvidia-smi', 'C:\\Windows\\System32\\nvidia-smi.exe', 'C:\\Program Files\\NVIDIA Corporation\\NVSMI\\nvidia-smi.exe'], placa = Placa.leitor({ spawn, pid: process.pid, log });
+  const smi = async () => { for (const s of SMI) { const v = (await out(s, ['--query-gpu=name,temperature.gpu,utilization.gpu,memory.used,memory.total,driver_version,clocks.gr,power.draw', '--format=csv,noheader,nounits'])).split(/\r?\n/)[0].split(',').map(x => x.trim()); if (v.length >= 6) return { ok: true, name: v[0], temp: +v[1], use: +v[2], mem: +v[3], memT: +v[4], drv: v[5], clk: +v[6] || 0, w: Math.round(+v[7]) || 0 }; } return null; };
+  on('gpu:info', async () => { const n = (await sys().catch(() => null) || {}).gpu || ''; return (!n || /nvidia|geforce|quadro|titan|rtx|gtx/i.test(n) ? await smi() : null) || Placa.info(Placa.escolhe(await placa.ler(), n)); });
 
-  return { start: () => { if (load().timer) timerOn(); }, stop: timerOff };
+  return { start: () => { if (load().timer) timerOn(); }, stop: () => { timerOff(); placa.fecha(); } };
 };

@@ -20,7 +20,7 @@ function clean(d, { tweaks, launch }) {
   const known = l => [...new Set(arr(l).filter(i => typeof i === 'string' && tweaks.includes(i)))];
   r.presets = arr(d.presets).map(x => ({ n: txt(obj(x).n, 40), d: txt(obj(x).d, 120), ids: known(obj(x).ids) })).filter(x => x.n && x.ids.length).slice(0, 50);
   r.tweaks = known(d.tweaks);
-  if (d.game) r.game = { ...flags(g, ['report']), extra: arr(g.extra).filter(x => x && exe(x.exe)).map(x => ({ exe: x.exe, n: txt(x.n, 60) || x.exe })).slice(0, 30) }; // backups até a 1.5.0 traziam o Modo Jogo, que saiu
+  if (d.game) r.game = { ...(g.report === true && g.esc !== true ? {} : flags(g, ['report', 'esc'])), extra: arr(g.extra).filter(x => x && exe(x.exe)).map(x => ({ exe: x.exe, n: txt(x.n, 60) || x.exe })).slice(0, 30) }; // backups até a 1.5.0 traziam o Modo Jogo, que saiu; até a 1.6.4, o relatório ligado por padrão (sem esc)
   if (d.auto) r.auto = { freq: ['never', 'daily', 'd3', 'weekly', 'd15'].includes(a.freq) ? a.freq : 'never', items: arr(a.items).filter(i => ['temp', 'wer', 'dopt'].includes(i)), ...flags(a, ['background']) }; // a Lixeira automática não volta: cada PC autoriza a sua
   if (Array.isArray(d.nv)) { const l = NV.ALL.filter(k => d.nv.includes(k)); if (l.length) r.nv = l; }
   // guias marcados e comparações do Antes e depois

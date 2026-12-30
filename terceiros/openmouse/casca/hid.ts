@@ -1,6 +1,7 @@
 // navigator.hid deste quadro. Os aparelhos comuns são os da janela do programa, por mensagem (telas10.js), porque um quadro file:// não ganha acesso ao WebHID.
 // Os mouses da Razer têm outro caminho: O Chromium não deixa mais a página usar a parte protegida deles, então o acesso vem do programa (hidnativo.js).
 import { ouvir, pedir } from "./pai.ts";
+import { ehTeclado, nomeDeTeclado } from "./teclado.ts";
 type Nativo = { id: string; vid: number; pid: number; name: string; page: number; usage: number };
 const RAZER = 0x1532, bytes = (d: BufferSource) => [...(d instanceof ArrayBuffer ? new Uint8Array(d) : new Uint8Array(d.buffer, d.byteOffset, d.byteLength))];
 const nota = (d: Nativo) => (d.page === 1 && d.usage === 2 ? 0 : d.page === 12 ? 1 : 2); // a parte que costuma responder primeiro
@@ -38,18 +39,23 @@ export let outros: string[] = []; // mouses que o Windows vê, para dizer o nome
 export function instalarHid() {
   const rem = new Map<number, Remoto>(), remoto = (d: Info) => { let r = rem.get(d.id); if (!r) rem.set(d.id, r = new Remoto(d)); return r as unknown as HIDDevice; };
   const f: Record<Tipo, Set<(e: any) => void>> = { connect: new Set(), disconnect: new Set() }, avisa = (t: Tipo, device: unknown) => { const e = Object.assign(new Event(t), { device }); for (const g of [...f[t]]) g(e); };
+  let ratos: Set<string> | null = null; // o que o Windows lista como mouse. null: ele ainda não respondeu
   let nat = new Map<string, RazerNativo>(), pronto = false, fila: Promise<void> | null = null;
   const nativos = () => fila ??= (async () => {
-    const l = await pedir("hidList").catch(() => null); if (!l || !l.ok) return; outros = (l.mice as Nativo[]).map((m) => m.name).filter(Boolean);
+    const l = await pedir("hidList").catch(() => null); if (!l || !l.ok) return; outros = (l.mice as Nativo[]).map((m) => m.name).filter((n) => n && !nomeDeTeclado(n)); ratos = new Set((l.mice as Nativo[]).map((m) => `${m.vid}:${m.pid}`));
     const g = new Map<string, Nativo[]>(); for (const d of l.razer as Nativo[]) { const k = `${d.vid}:${d.pid}`; g.set(k, [...(g.get(k) ?? []), d]); }
     const novo = new Map<string, RazerNativo>(), vem: RazerNativo[] = [], vai: RazerNativo[] = [];
     for (const [k, p] of g) { p.sort((a, b) => nota(a) - nota(b)); const v = nat.get(k), ids = (x: Nativo[]) => x.map((y) => y.id).sort().join(); if (v && ids(v.partes) === ids(p)) novo.set(k, v); else { if (v) vai.push(v); const d = new RazerNativo(p); novo.set(k, d); vem.push(d); } }
     for (const [k, v] of nat) if (!novo.has(k)) vai.push(v); nat = novo; for (const d of vai) d.opened = false; if (pronto) { for (const d of vai) avisa("disconnect", d); for (const d of vem) avisa("connect", d); } pronto = true;
   })().finally(() => { fila = null; });
-  const todos = async () => { const [w] = await Promise.all([pedir<Info[]>("webList").then((l) => l.map(remoto)).catch(() => [] as HIDDevice[]), nativos()]); return [...w.filter((d) => d.vendorId !== RAZER), ...(nat.values() as unknown as Iterable<HIDDevice>)]; };
+  const todos = async () => { const [w] = await Promise.all([pedir<Info[]>("webList").then((l) => l.map(remoto)).catch(() => [] as HIDDevice[]), nativos()]); return [...w.filter((d) => d.vendorId !== RAZER && !ehTeclado(d, ratos)), ...(nat.values() as unknown as Iterable<HIDDevice>)]; };
   const casa = (d: HIDDevice, x: HIDDeviceFilter) => (x.vendorId === undefined || x.vendorId === d.vendorId) && (x.productId === undefined || x.productId === d.productId) && (x.usagePage === undefined || d.vendorId === RAZER || d.collections.some((c) => c.usagePage === x.usagePage && (x.usage === undefined || x.usage === c.usage)));
   ouvir("entrada", (m) => { const d = rem.get(m.id); if (d?.opened) d.dispatchEvent(Object.assign(new Event("inputreport"), { device: d, reportId: m.r, data: new DataView(m.b.buffer, m.b.byteOffset, m.b.byteLength) })); });
-  ouvir("pluga", (m) => { if (m.d.vendorId === RAZER) return void nativos(); const d = remoto(m.d) as unknown as Remoto; if (m.t === "disconnect") { d.opened = false; rem.delete(d.id); } avisa(m.t, d); });
+  ouvir("pluga", (m) => { if (m.d.vendorId === RAZER) return void nativos(); const d = remoto(m.d) as unknown as Remoto; if (m.t === "disconnect") { d.opened = false; rem.delete(d.id); return avisa(m.t, d); }
+    // o Windows pode demorar para listar as partes do aparelho novo: quem ficou de fora é conferido de novo, duas vezes
+    const entra = () => rem.get(d.id) !== d || (!ehTeclado(d, ratos) && (avisa(m.t, d), true)), deNovo = () => (fila ? fila.then(nativos) : nativos()).then(entra);
+    if (!entra()) void deNovo().then((ok) => { if (!ok) setTimeout(() => void deNovo(), 1500); });
+  });
   setInterval(() => { if (!document.hidden) void nativos(); }, 5000);
   Object.defineProperty(navigator, "hid", { configurable: true, value: { getDevices: todos, requestDevice: async (o: { filters: HIDDeviceFilter[] }) => (await todos()).filter((d) => !o.filters.length || o.filters.some((x) => casa(d, x))), addEventListener: (t: Tipo, g: (e: any) => void) => f[t]?.add(g), removeEventListener: (t: Tipo, g: (e: any) => void) => f[t]?.delete(g) } });
 }

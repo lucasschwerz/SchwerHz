@@ -36,7 +36,7 @@ const vanRows = () => { const n = s => s.toLowerCase().replace(/^van[\s:]*/, '')
 const vanSeg = () => `<div class="seg st vsg"><button class="sg ${S.bvt === 'van' ? '' : 'on'}" data-bvt="fg">FACEIT e Gamers Club</button><button class="sg ${S.bvt === 'van' ? 'on' : ''}" data-bvt="van">Vanguard (VALORANT)</button></div>`;
 vanPage = rb => {
   const b = S.bios, v = b && b.van, x = v ? VDV[v.verdict] : ['Verificando o seu PC', 'Leva alguns segundos.', 'n'];
-  return heroB('VEREDITO', x[0], x[1], v ? tg(tf('{0} de {1} itens certos', v.items.filter(i => i.state === 'ok').length, v.items.length), x[2], 'check') : '', rb, 'shield')
+  return heroB('VEREDITO', x[0], x[1], v ? tg(tf('{0} de {1} itens certos', v.items.filter(i => i.state === 'ok').length, v.items.length), x[2], x[2] === 'g' ? 'check' : 'warn') : '', rb, 'shield')
     + (v ? osec('lock', v.w11 ? 'EXIGIDO DE TODOS NO WINDOWS 11' : 'EXIGIDO NO WINDOWS 10') + (v.w11 ? '' : '<p class="sub1 secd">No Windows 10, TPM 2.0 e Secure Boot são exigidos de quem é Ascendente ou acima, desde 11 de dezembro de 2026.</p>') + `<div class="vfl">${v.items.filter(i => i.need === 'all').map(vRow).join('')}</div>`
       + osec('shield', 'O VANGUARD PODE PEDIR') + `<div class="vfl">${v.items.filter(i => i.need === 'part').map(vRow).join('')}</div>`
       + `<div class="card strip bl st mtop"><span class="ptile">${ico('power')}</span><div><b>Vanguard só durante o jogo</b><span class="sub1">${v.od ? 'Pelo que dá para ler, seu PC atende. Abra o ícone do Vanguard perto do relógio e procure por Vanguard Pre-Check.' : 'Ele pode deixar de abrir com o Windows, mas precisa do Windows 11 25H2 e de todos os itens acima certos.'}</span></div>${tg(v.od ? 'Disponível' : 'Ainda não', v.od ? 'g' : 'n')}</div>`

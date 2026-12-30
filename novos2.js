@@ -1,7 +1,7 @@
 // novos2.js - funções da 1.4.0 no processo principal: histórico, pontos de restauração, registro, limpeza de um clique,
 // interrupções (MSI), discos, plano de energia, DNS manual e a parte "Outros" das Configurações.
 const { app, ipcMain, dialog, shell } = require('electron'), fs = require('fs'), path = require('path'), os = require('os'), { execFile } = require('child_process');
-const Reg = require('./registro');
+const Reg = require('./registro'), { PLACA } = require('./rede');
 
 module.exports = function ({ onLang, restartExplorer, report, gameOn, run, runx, ps, psx, out, load, save, log, act, regGet, wipe, dirStat, isAdmin, clearSys, ver, logPath, T }) {
   const NEED = { ok: false, err: 'Abra o programa como administrador para usar isto.' }, UD = app.getPath('userData'), BK = path.join(UD, 'backup-registro');
@@ -77,7 +77,7 @@ module.exports = function ({ onLang, restartExplorer, report, gameOn, run, runx,
   });
   on('dns:custom', async (i4) => { // DNS digitado à mão
     if (!isAdmin()) return NEED; const l = (Array.isArray(i4) ? i4 : []).map(x => String(x).trim()).filter(Boolean); if (!l.length || l.length > 2 || !l.every(x => /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/.test(x))) return { ok: false, err: 'Digite um endereço no formato 1.1.1.1.' };
-    const r = await ps(`$ErrorActionPreference='Stop';$c=Get-NetIPConfiguration|Where-Object{$_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up'}|Select-Object -First 1;Set-DnsClientServerAddress -InterfaceIndex $c.InterfaceIndex -ServerAddresses ${l.map(x => `'${x}'`).join(',')}`); await runx('ipconfig /flushdns'); if (r.ok) act('utils', 'Trocou o DNS para ' + l.join(' e ')); return r.ok ? { ok: true } : { ok: false, err: 'O Windows não aceitou o DNS.' };
+    const r = await ps(`$ErrorActionPreference='Stop';${PLACA};Set-DnsClientServerAddress -InterfaceIndex $c.InterfaceIndex -ServerAddresses ${l.map(x => `'${x}'`).join(',')}`); await runx('ipconfig /flushdns'); if (r.ok) act('utils', 'Trocou o DNS para ' + l.join(' e ')); return r.ok ? { ok: true } : { ok: false, err: 'O Windows não aceitou o DNS.' };
   });
 
   // ---------- Configurações > Outros ----------

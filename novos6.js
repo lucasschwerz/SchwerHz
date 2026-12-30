@@ -1,6 +1,6 @@
 // novos6.js - 1.4.8: o que cada ajuste muda por baixo, escolhas do perfil da NVIDIA, relatório da partida e texto de ajuda para copiar.
 const { ipcMain, Notification } = require('electron'), fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
-const Tec = require('./tecnico'), NV = require('./nvidia'), P = require('./partida'), Rel = require('./relatorio');
+const Tec = require('./tecnico'), NV = require('./nvidia'), P = require('./partida'), Placa = require('./placa'), Rel = require('./relatorio');
 const Saidas = require('./saidas');
 module.exports = ({ T, fala, psx, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver, logPath, plan, monitors, isAdmin, win, showWindow, send }) => {
   const on = (ch, f) => ipcMain.handle(ch, async (_e, ...a) => { try { return await f(...a); } catch (e) { log(ch + ': ' + e.message); return { ok: false, err: 'Não foi possível concluir.' }; } });
@@ -41,12 +41,13 @@ module.exports = ({ T, fala, psx, out, load, save, log, act, engine, svcCapOf, r
     let smi = null; for (const x of ['nvidia-smi', 'C:\\Windows\\System32\\nvidia-smi.exe', 'C:\\Program Files\\NVIDIA Corporation\\NVSMI\\nvidia-smi.exe']) if (!smi && P.parseSmi((await out(x, P.SMI.slice(0, 2))).split(/\r?\n/)[0])) smi = x;
     if (dead()) return; const fresh = v => v && Date.now() - v.t < P.EVERY * 2.5 ? v : {};
     let nv = null; if (smi) c.ps.push(nv = lines(spawn(smi, P.SMI, { windowsHide: true }), l => { const v = P.parseSmi(l); if (v) c.smi = { ...v, t: Date.now() }; }));
-    c.ps.push(lines(spawn('powershell', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(P.script(!smi, process.pid, nv && nv.pid), 'utf16le').toString('base64')], { windowsHide: true }), l => { const v = P.parsePs(l); if (v) c.w = { ...v, t: Date.now() }; }));
-    c.iv = setInterval(() => { const n = os.cpus(), u = P.cpuUse(c.cpu, n) || {}, a = fresh(c.smi), w = fresh(c.w), tot = os.totalmem(); c.cpu = n; if (c.s.length > 5000) return; c.s.push({ g: a.g !== undefined ? a.g : w.g, gt: a.gt, vm: a.vm, c: u.c, m: u.m, p: w.p, mhz: w.mhz, r: Math.round(100 * (1 - os.freemem() / tot)) }); }, P.EVERY);
+    const le = Placa.junta(), nome = smi ? '' : ((await sys().catch(() => null)) || {}).gpu || ''; if (dead()) return; if (!smi) c.hot = 95; // fora da NVIDIA, temperatura e memória vêm do Windows
+    c.ps.push(lines(spawn('powershell', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(P.script(!smi, process.pid, nv && nv.pid), 'utf16le').toString('base64')], { windowsHide: true }), l => { const v = P.parsePs(l); if (v) c.w = { ...c.w, ...v, t: Date.now() }; else if (!smi) { const x = le(l), a = x && Placa.escolhe(x, nome); if (a) c.w = { ...c.w, gt: a.temp, vm: a.int || a.use === null || !a.tot ? null : Math.round(a.use / a.tot * 100), t: Date.now() }; } }));
+    c.iv = setInterval(() => { const n = os.cpus(), u = P.cpuUse(c.cpu, n) || {}, a = fresh(c.smi), w = fresh(c.w), tot = os.totalmem(); c.cpu = n; if (c.s.length > 5000) return; c.s.push({ g: a.g !== undefined ? a.g : w.g, gt: a.gt !== undefined ? a.gt : w.gt, vm: a.vm !== undefined ? a.vm : w.vm, c: u.c, m: u.m, p: w.p, mhz: w.mhz, r: Math.round(100 * (1 - os.freemem() / tot)) }); }, P.EVERY);
   }
   function finish() {
     const c = cur; cur = null; if (!c) return null; kill(c); if (c.s.length < 6) return null; // menos de um minuto: não era uma partida
-    const r = P.summary(c.s, { name: c.name, at: c.at, end: Date.now() }); put([r, ...list()]); send('rep:new', r); return r;
+    const r = P.summary(c.s, { name: c.name, at: c.at, end: Date.now(), hot: c.hot }); put([r, ...list()]); send('rep:new', r); return r;
   }
   const SAY = { gpu: 'Quem limitou o FPS foi a placa de vídeo.', cpu: 'Quem limitou o FPS foi o processador.', mix: 'Placa de vídeo e processador se revezaram no limite.', free: 'A placa de vídeo ficou com folga.' };
   // chamado a cada verificação de jogo aberto (15 s)

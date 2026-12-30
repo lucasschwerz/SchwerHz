@@ -8,6 +8,9 @@ const swi = (on, attr) => `<div class="sw ${on ? 'on' : ''}" role="switch" tabin
 const head = (ic, t, d, right = '') => `<div class="opH st"><div class="opT"><span class="ptile">${ic === 'cs' ? '<span class="cs2i"></span>' : ico(ic)}</span><div><h1>${t}</h1><p class="mu">${d}</p></div></div>${right}</div>`;
 const tg = (t, c = '', ic = '') => `<span class="tg2 ${c}">${ic ? ico(ic) : ''}<span>${t}</span></span>`;
 const heroB = (kick, t, d, meta, acts, ic) => `<div class="bhero hx1 st"><div class="bhx"><span class="bkick"><i></i>${kick}</span><h2>${t}</h2><p>${d}</p>${meta ? `<div class="meta">${meta}</div>` : ''}<div class="acts">${acts}</div></div><div class="orb"><i></i><i></i><i></i><span class="oc">${ico(ic)}</span></div></div>`;
+const faixa = (d, meta, acts) => `<div class="bhero hx1 ln st"><div class="bhx"><p>${d}</p>${meta ? `<div class="meta">${meta}</div>` : ''}</div><div class="acts">${acts}</div></div>`; // tela parada: uma linha com o que faz e o botão. O bloco grande (heroB) fica só para resultado
+const oque = (t, l) => osec('', t) + `<div class="lsr st">${l.map(([a, b]) => `<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>`;
+const hexs = (n, t) => `<i class="hxs" aria-hidden="true">${Array.from({ length: t }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</i>`;
 const osec = (ic, t, n, right = '') => `<div class="osec st"><span class="oh">${ico(ic)}${t}${n != null ? ` <em>${n}</em>` : ''}</span>${right}</div>`;
 const say = (r, ok) => { toast(r && r.ok ? ok : (r && r.err) || 'Não foi possível concluir.', r && r.ok ? '' : 'err'); return r && r.ok; };
 
@@ -42,22 +45,30 @@ const rgc = (p, inner) => `<div class="rgc" style="--p:${p / 100}"><svg viewBox=
 paintLive = function () {
   const L = liveS(), d = L.last; if (!d || (page !== 'home' && page !== 'hw')) return;
   for (const k of ['cpu', 'gpu', 'ram', 'disk']) { const e = $(`[data-lv="${k}"]`), p = $(`[data-sp="${k}"]`), f = $(`[data-sf="${k}"]`); if (e) e.textContent = d[k] + '%'; if (p) p.setAttribute('d', sparkD(L[k])); if (f) f.setAttribute('d', sparkD(L[k]) + 'L240,40L0,40Z'); }
-  const u = $('#upt'); if (u) u.textContent = fmtUp(upNow());
+  const u = $('#upt'); if (u) u.textContent = fmtUp(upNow()); if (page === 'hw' && S.hwt === 'gpu' && !S.guS) gpuW('gu', PLACA.uso(d.gpuR));
 };
 
 // ---------- Análise do PC ----------
 PG.health = () => {
   const st = S.hscan ? ['run', 'Analisando...'] : S.hres ? ['ok', 'Análise concluída'] : ['idle', 'Pronto para analisar'], sc = score();
-  return head('heart', 'Análise do PC', 'Lê o seu PC e mostra o que ainda dá para melhorar', `<span class="stp ${st[0]}" id="hst"><i></i>${st[1]}</span>`)
-    + `<div class="bhero hx1 st"><div class="bhx"><span class="bkick"><i></i>${sc ? 'RESULTADO' : 'WINDOWS, HARDWARE, BIOS E O QUE ROUBA FPS'}</span><h2>${sc ? tf('Nota {0} de 100', sc.n) : 'Descubra o que o seu PC precisa'}</h2><p>${sc ? 'A nota junta o que o Windows informa sobre o seu hardware (60%) e os ajustes de FPS ativos (40%).' : 'Uma análise só, e uma lista só, do que mais pesa para o que menos pesa. Ela não muda nada: você escolhe o que resolver.'}</p><div class="acts"><button class="btn" id="hscan">${ico('play')}${S.hres ? 'Analisar de novo' : 'Iniciar análise'}</button>${tg('Não muda nada sozinha', 'n', 'shield')}</div></div>${sc ? gauge(sc) : `<div class="orb"><i></i><i></i><i></i><span class="oc">${ico('heart')}</span></div>`}</div>
-<div id="hbody">${S.hscan ? '<div class="card"><p id="hp" class="mu">Iniciando...</p><div class="prog"><i id="hpb"></i></div></div>' : ''}</div>`;
+  return head('heart', 'Análise do PC', sc ? 'Lê o seu PC e mostra o que ainda dá para melhorar' : 'A análise não muda nada no PC. No fim, você escolhe o que resolver.', `<span class="stp ${st[0]}" id="hst"><i></i>${st[1]}</span>` + (sc ? '' : `<button class="btn" id="hscan">${ico('play')}${S.hres ? 'Analisar de novo' : 'Iniciar análise'}</button>`))
+    + (!sc ? '' : `<div class="bhero hx1 st"><div class="bhx"><span class="bkick"><i></i>${sc ? 'RESULTADO' : 'WINDOWS, HARDWARE, BIOS E O QUE ROUBA FPS'}</span><h2>${sc ? tf('Nota {0} de 100', sc.n) : 'Descubra o que o seu PC precisa'}</h2><p>${sc ? 'A nota junta o que o Windows informa sobre o seu hardware (60%) e os ajustes de FPS ativos (40%).' : 'Uma análise só, e uma lista só, do que mais pesa para o que menos pesa. Ela não muda nada: você escolhe o que resolver.'}</p><div class="acts"><button class="btn" id="hscan">${ico('play')}${S.hres ? 'Analisar de novo' : 'Iniciar análise'}</button>${tg('Não muda nada sozinha', 'n', 'shield')}</div></div>${sc ? gauge(sc) : `<div class="orb"><i></i><i></i><i></i><span class="oc">${ico('heart')}</span></div>`}</div>`) + `
+${sc || S.hscan ? '' : oque('O que a análise confere', [['Agora', 'O que está rodando e pesando no processador, na placa e na memória.'], ['Windows', 'Os ajustes que mudam o FPS e a resposta, e os que estão desligados.'], ['Peças', 'Memória, monitor, disco e temperatura, pelo que o Windows informa.'], ['BIOS', 'O que o Windows consegue ler dela. O resto vira uma lista para você conferir.'], ['Anti-cheat', 'O que FACEIT, Gamers Club e Vanguard pedem.']])}<div id="hbody">${S.hscan ? '<div class="card"><p id="hp" class="mu">Iniciando...</p><div class="prog"><i id="hpb"></i></div></div>' : ''}</div>`;
 };
 
 // ---------- Hardware ----------
 const HWT = [['gpu', 'GPU', 'gpu', LV_COL.gpu], ['cpu', 'CPU', 'chip', LV_COL.cpu], ['ram', 'RAM', 'ram', LV_COL.ram], ['input', 'Mouse e teclado', 'mouse', '244,114,182'], ['disk', 'Armazenamento', 'disk', LV_COL.disk], ['timer', 'Timer', 'clock', '34,211,238']];
 let afterTw, hwGrid, restLoad; // definidas em telas2.js
-let gpT = null;
-function gpuPoll() { clearInterval(gpT); if (page !== 'hw' || S.hwt !== 'gpu') return; const f = async () => { if (page !== 'hw' || S.hwt !== 'gpu') return clearInterval(gpT); if (document.hidden || !document.hasFocus()) return; const g = await api.gpuInfo(); if (!g.ok) { clearInterval(gpT); return; } const a = $('#gt'), b = $('#gm'), c = $('#gd'); if (a) a.textContent = g.temp + ' °C'; if (b) b.textContent = `${(g.mem / 1024).toFixed(1).replace('.', DEC())} de ${(g.memT / 1024).toFixed(0)} GB`; const w = (i, v, s) => { const e = $('#' + i + 'b'), t = $('#' + i + 's'); if (e) e.style.width = Math.min(100, v) + '%'; if (t && s) t.textContent = s; }; const u = $('#gu'); if (u) u.textContent = g.use + '%'; w('gu', g.use, g.clk ? g.clk + ' MHz' : ''); w('gt', g.temp, g.temp < 75 ? 'Normal' : g.temp < 85 ? 'Quente' : 'Alta demais'); w('gm', g.mem / g.memT * 100, Math.round(g.mem / g.memT * 100) + '% usada'); if (c) c.textContent = g.drv; }; f(); gpT = setInterval(f, 3000); }
+let gpT = null; // S.guS: o uso está vindo do nvidia-smi; nas outras placas vem da leitura ao vivo (paintLive)
+function gpuW(i, l) { if (!l) return; const e = $('#' + i), s = $('#' + i + 's'), b = $('#' + i + 'b'); if (e) e.textContent = tf(l[0], ...(l[4] || [])); if (s && l[1]) s.textContent = tf(l[1], ...(l[2] || [])); if (b) b.style.width = Math.min(100, l[3]) + '%'; }
+function gpuPoll() {
+  clearInterval(gpT); if (page !== 'hw' || S.hwt !== 'gpu') return; let lendo = 0; const w = gpuW;
+  const f = async () => {
+    if (page !== 'hw' || S.hwt !== 'gpu') return clearInterval(gpT); if (lendo || document.hidden || !document.hasFocus()) return;
+    lendo = 1; const g = await api.gpuInfo().catch(() => null), t = PLACA.tela(g, DEC()); lendo = 0; S.guS = !!(g && g.use >= 0); w('gt', t.temp); if (!g || !g.ok) return clearInterval(gpT);
+    w('gm', t.mem); const d = $('#gd'); if (d) d.textContent = t.drv; if (S.guS) w('gu', [g.use + '%', g.clk ? g.clk + ' MHz' : '', [], g.use]);
+  }; f(); gpT = setInterval(f, 3000);
+}
 
 // ---------- BIOS ----------
 const VD = { full: ['Pronto para FACEIT e Gamers Club', 'Tudo que as duas plataformas podem pedir está ligado.', 'g'], base: ['O básico está pronto', 'O que é exigido de todos está ligado. Parte dos jogadores também precisa dos itens que faltam abaixo.', ''], no: ['Falta ligar algo obrigatório', 'Do jeito que está, o anti-cheat pode não deixar você jogar.', 'y'], unknown: ['Não deu para confirmar tudo', 'Veja abaixo os itens marcados com "Não sei". Alguns só aparecem com o programa aberto como administrador.', 'n'] };
