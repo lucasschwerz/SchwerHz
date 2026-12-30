@@ -83,8 +83,8 @@ module.exports = function ({ onLang, restartExplorer, report, gameOn, run, runx,
   // ---------- Configurações > Outros ----------
   const ICON = path.join(UD, 'icons');
   on('cfg:info', async () => ({ baks: baks().length, bakSize: (await dirStat([BK])).size, cache: (await dirStat([ICON])).size + (fs.existsSync(logPath()) ? fs.statSync(logPath()).size : 0), dir: BK, diag: load().diag !== false, tray: load().tray !== false }));
-  on('cfg:delbaks', () => { const n = baks().length; wipe(BK); return { ok: true, n }; });
-  on('cfg:cache', () => { wipe(ICON); try { fs.rmSync(logPath(), { force: true }); } catch {} for (const f of fs.readdirSync(os.tmpdir())) if (/^(lb-upd-|luquinhas-boost-upd)/i.test(f)) try { fs.rmSync(path.join(os.tmpdir(), f), { recursive: true, force: true }); } catch {} return { ok: true }; });
+  on('cfg:delbaks', async () => { const n = baks().length; await wipe(BK); return { ok: true, n }; });
+  on('cfg:cache', async () => { await wipe(ICON); try { fs.rmSync(logPath(), { force: true }); } catch {} for (const f of fs.readdirSync(os.tmpdir())) if (/^(lb-upd-|luquinhas-boost-upd)/i.test(f)) try { fs.rmSync(path.join(os.tmpdir(), f), { recursive: true, force: true }); } catch {} return { ok: true }; });
   on('cfg:sys', () => { clearSys(); return { ok: true }; });
   on('cfg:logs', () => { shell.openPath(UD); return { ok: true }; });
   on('cfg:set', p => { if (p.lang) setImmediate(onLang); upd(c => { if (['pt', 'en', 'es'].includes(p.lang)) c.lang = p.lang; if (typeof p.tray === 'boolean') c.tray = p.tray; if (typeof p.diag === 'boolean') { c.diag = p.diag; if (!p.diag) delete c.use; } }); return { ok: true }; });

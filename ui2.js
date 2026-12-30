@@ -50,7 +50,7 @@ renderNav = function () {
 function ovl(html, btns) {
   const o = document.createElement('div'); o.className = 'mdl'; o.innerHTML = '<div class="mbox"><div class="mb"></div><div class="bar mbt"></div></div>'; document.body.append(o);
   requestAnimationFrame(() => o.classList.add('on'));
-  const m = { el: o, set(h, b) { o.querySelector('.mb').innerHTML = h; o.querySelector('.mbt').innerHTML = (b || []).map((x, i) => `<button class="btn ${x.cls || ''}" data-mb="${i}">${x.t}</button>`).join(''); o._b = b || []; i18n(o); }, close() { o.classList.remove('on'); setTimeout(() => o.remove(), 200); } };
+  const m = { el: o, set(h, b) { o.querySelector('.mb').innerHTML = h; o.querySelector('.mbt').innerHTML = (b || []).map((x, i) => `<button class="btn ${x.cls || ''}" data-mb="${i}"${x.esc ? ' data-esc' : ''}>${x.t}</button>`).join(''); o._b = b || []; i18n(o); }, close() { o.classList.remove('on'); setTimeout(() => o.remove(), 200); } };
   o.addEventListener('click', e => { const b = e.target.closest('[data-mb]'); if (b) { const f = o._b[+b.dataset.mb]; if (f && f.f) f.f(m); } });
   m.set(html, btns); return m;
 }

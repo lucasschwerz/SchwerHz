@@ -1675,3 +1675,127 @@ PARA JOGAR NESTE PC|FOR GAMING ON THIS PC|PARA JUGAR EN ESTE PC
 Os que mais rendem vêm primeiro. Os últimos melhoram a resposta, não o FPS.|The ones that pay off most come first. The last ones improve response, not FPS.|Los que más rinden van primero. Los últimos mejoran la respuesta, no los FPS.
 Boa base para qualquer PC, mas não é aqui que o FPS sobe.|A good base for any PC, but this is not where FPS goes up.|Buena base para cualquier PC, pero no es aquí donde suben los FPS.
 não respondeu|no reply|sin respuesta
+Testar periféricos|Test your gear|Probar periféricos
+Aparência|Appearance|Apariencia
+APARÊNCIA|APPEARANCE|APARIENCIA
+O automático acompanha o claro ou escuro do Windows.|Automatic follows the Windows light or dark setting.|El automático sigue el claro u oscuro de Windows.
+Grafite|Graphite|Grafito
+Tamanho da interface|Interface size|Tamaño de la interfaz
+Aumenta ou diminui textos e botões no programa todo.|Makes text and buttons larger or smaller across the whole app.|Aumenta o reduce textos y botones en todo el programa.
+Menor|Smaller|Más pequeño
+Normal|Normal|Normal
+Maior|Larger|Más grande
+Abertura animada|Opening animation|Apertura animada
+O logo que aparece ao abrir. Desligada, o programa abre direto.|The logo shown at startup. When off, the app opens right away.|El logo que aparece al abrir. Desactivada, el programa abre directamente.
+Visual padrão|Default look|Aspecto original
+Volta tema, cor, tamanho e animações para o jeito original. As suas cores guardadas ficam.|Puts theme, color, size and animations back to the original. Your saved colors stay.|Devuelve tema, color, tamaño y animaciones a como venían. Tus colores guardados se quedan.
+Restaurar visual|Restore look|Restaurar aspecto
+Visual padrão de volta|Default look restored|Aspecto original restaurado
+Tema automático|Automatic theme|Tema automático
+Tema preto|Black theme|Tema negro
+Tema grafite|Graphite theme|Tema grafito
+O disco do Windows está quase cheio|The Windows drive is almost full|El disco de Windows está casi lleno
+Sobram {0} GB de {1} GB. Sem espaço, o PC pode travar e o Windows e os jogos podem não atualizar.|{0} GB of {1} GB left. Without space, the PC can freeze and Windows and your games may fail to update.|Quedan {0} GB de {1} GB. Sin espacio, el PC puede trabarse y Windows y los juegos pueden no actualizarse.
+Abrir a Limpeza|Open Cleanup|Abrir Limpieza
+livres no disco do Windows|free on the Windows drive|libres en el disco de Windows
+A memória virtual está desligada|Virtual memory is turned off|La memoria virtual está desactivada
+Quando a RAM enche, o jogo pode fechar sozinho, sem aviso.|When RAM fills up, the game can close on its own without warning.|Cuando la RAM se llena, el juego puede cerrarse solo, sin aviso.
+Ligar de novo|Turn back on|Volver a activar
+memória virtual|virtual memory|memoria virtual
+Ligar a memória virtual?|Turn on virtual memory?|¿Activar la memoria virtual?
+O Windows volta a cuidar do tamanho dela, que é o padrão. Ela usa alguns GB do disco e vale depois de reiniciar o PC.|Windows goes back to managing its size, which is the default. It uses a few GB on the drive and takes effect after you restart the PC.|Windows vuelve a gestionar su tamaño, que es lo predeterminado. Usa algunos GB del disco y se aplica después de reiniciar el PC.
+Para desligar outra vez: Configurações avançadas do sistema, Desempenho, Avançado, Memória virtual.|To turn it off again: Advanced system settings, Performance, Advanced, Virtual memory.|Para desactivarla otra vez: Configuración avanzada del sistema, Rendimiento, Opciones avanzadas, Memoria virtual.
+Memória virtual ligada. Reinicie o PC para valer.|Virtual memory is on. Restart the PC to apply it.|Memoria virtual activada. Reinicia el PC para aplicarlo.
+Ligou a memória virtual, que estava desligada|Turned on virtual memory, which was off|Activó la memoria virtual, que estaba desactivada
+Veja se fone, microfone, teclado, mouse e monitor estão bons para jogar|Check that your headset, microphone, keyboard, mouse and monitor are ready to play|Comprueba si los auriculares, el micrófono, el teclado, el mouse y el monitor están bien para jugar
+Rodinha, para cima|Wheel up|Rueda hacia arriba
+Rodinha, para baixo|Wheel down|Rueda hacia abajo
+Rodinha, clique|Wheel click|Clic de la rueda
+Lateral da frente|Front side button|Lateral delantero
+Lateral de trás|Back side button|Lateral trasero
+1 passo|1 step|1 paso
+{0} passos|{0} steps|{0} pasos
+1 clique|1 click|1 clic
+{0} cliques|{0} clicks|{0} clics
+Falta testar|Not tested yet|Falta probar
+Funcionando|Working|Funciona
+Dobrou 1 vez|Doubled once|Se duplicó 1 vez
+Dobrou {0} vezes|Doubled {0} times|Se duplicó {0} veces
+TESTADOS|TESTED|PROBADOS
+Todos funcionaram|All of them work|Todos funcionan
+O seu mouse não tem os laterais? Ignore os dois|No side buttons on your mouse? Skip those two|¿Tu mouse no tiene laterales? Ignora esos dos
+CLIQUES DOBRADOS|DOUBLED CLICKS|CLICS DUPLICADOS
+Botão que dobra sozinho aparece aqui|A button that double-clicks on its own shows up here|El botón que se duplica solo aparece aquí
+RESPOSTA|RESPONSE|RESPUESTA
+cerca de {0} Hz|about {0} Hz|cerca de {0} Hz
+Vezes por segundo que ele responde|Times per second it reports|Veces por segundo que responde
+Use o teste de taxa, aqui embaixo|Use the rate test below|Usa la prueba de tasa, aquí abajo
+Aperte cada botão aqui dentro|Press every button inside this box|Pulsa cada botón aquí dentro
+Algum botão falhando?|Is a button acting up?|¿Falla algún botón?
+Verde já funcionou. Vermelho dobrou sozinho. Gire também a rodinha.|Green works. Red double-clicked on its own. Scroll the wheel too.|Verde ya funcionó. Rojo se duplicó solo. Gira también la rueda.
+Clique em Começar e aperte cada botão do mouse dentro deste quadro.|Click Start and press every mouse button inside this box.|Haz clic en Empezar y pulsa cada botón del mouse dentro de este cuadro.
+O clique dobrou sozinho?|Did a click double on its own?|¿El clic se duplicó solo?
+Teste de novo, com cliques calmos. Se repetir, o botão pode estar gasto. Em alguns mouses, dá para aumentar o filtro do clique na aba Mouse.|Test again with slow clicks. If it happens again, the switch may be worn out. On some mice you can raise the debounce time in the Mouse tab.|Prueba de nuevo, con clics tranquilos. Si se repite, el botón puede estar gastado. En algunos mouse puedes aumentar el filtro del clic en la pestaña Mouse.
+O lag só aparece quando alguém usa a internet?|Do you only lag when someone else is online?|¿El lag solo aparece cuando alguien usa internet?
+Baixando|Downloading|Descargando
+Enviando|Uploading|Enviando
+Baixar faz o seu ping subir|Downloads raise your ping|Descargar hace subir tu ping
+Enviar faz o seu ping subir|Uploads raise your ping|Enviar hace subir tu ping
+Pause os downloads enquanto joga ou limite a velocidade deles no roteador.|Pause downloads while you play or cap their speed on your router.|Pausa las descargas mientras juegas o limita su velocidad en el router.
+Pause o envio enquanto joga ou limite a velocidade dele no roteador.|Pause uploads while you play or cap their speed on your router.|Pausa el envío mientras juegas o limita su velocidad en el router.
+Pause downloads e envios enquanto joga. Se o roteador tiver a opção SQM ou QoS, ligue.|Pause downloads and uploads while you play. If your router has SQM or QoS, turn it on.|Pausa descargas y envíos mientras juegas. Si el router tiene SQM o QoS, actívalo.
+Medindo o ping com a internet livre...|Measuring ping with the connection idle...|Midiendo el ping con internet libre...
+A demora já aparece até o roteador, então o Wi-Fi pesa. Teste no cabo.|The delay already shows up on the way to the router, so Wi-Fi is part of it. Try a cable.|La demora ya aparece hasta el router, así que el Wi-Fi influye. Prueba con cable.
+A sua rede não responde a este tipo de teste.|Your network does not respond to this kind of test.|Tu red no responde a este tipo de prueba.
+Testar|Test|Probar
+Internet livre|Idle|Internet libre
+Com a internet em uso|While your connection is in use|Con internet en uso
+O seu ping aguentou|Your ping held up|Tu ping aguantó
+Com esse uso, o ping quase não mudou.|With that much use, your ping barely changed.|Con ese uso, el ping casi no cambió.
+Durante o download, o ping subiu {0} ms.|During the download, your ping went up by {0} ms.|Durante la descarga, el ping subió {0} ms.
+Durante o envio, o ping subiu {0} ms.|During the upload, your ping went up by {0} ms.|Durante el envío, el ping subió {0} ms.
+A internet em uso faz o seu ping subir|Using the connection raises your ping|Usar internet hace subir tu ping
+Baixando ou enviando, o ping subiu até {0} ms.|Downloading or uploading, your ping went up by as much as {0} ms.|Descargando o enviando, el ping subió hasta {0} ms.
+Com a internet em uso, uma parte dos dados se perdeu no caminho.|With the connection in use, some data was lost along the way.|Con internet en uso, una parte de los datos se perdió en el camino.
+Não testado|Not tested|Sin probar
+a {0} Mb/s|at {0} Mbps|a {0} Mb/s
+Não baixe nem envie nada por alguns segundos.|Do not download or upload anything for a few seconds.|No descargues ni envíes nada durante unos segundos.
+Agora use a internet|Now use your connection|Ahora usa internet
+Baixe um jogo e mande um arquivo grande para a nuvem. Pode ser um só. A barra enche quando o programa já mediu o bastante.|Download a game and upload a large file to the cloud. Just one of them is fine. The bar fills up once the app has measured enough.|Descarga un juego y sube un archivo grande a la nube. Puede ser solo uno. La barra se llena cuando el programa ya midió lo suficiente.
+Ver resultado|See result|Ver resultado
+O programa mede o ping com a internet livre e depois enquanto você baixa ou envia algo. Ele só observa: não baixa nem envia nada.|The app measures your ping with the connection idle, then while you download or upload something. It only watches: it does not download or upload anything.|El programa mide el ping con internet libre y luego mientras descargas o envías algo. Solo observa: no descarga ni envía nada.
+A internet já está em uso. Pause os downloads e teste de novo.|Your connection is already in use. Pause your downloads and test again.|Internet ya está en uso. Pausa las descargas y prueba de nuevo.
+O programa não viu a internet em uso. Comece um download ou um envio grande durante o teste.|The app did not see your connection in use. Start a large download or upload during the test.|El programa no vio internet en uso. Empieza una descarga o un envío grande durante la prueba.
+Testou a conexão com a internet em uso|Tested the connection while in use|Probó la conexión con internet en uso
+Pronto|Done|Listo
+Botão direito|Right button|Botón derecho
+Botão esquerdo|Left button|Botón izquierdo
+CLIQUES POR SEGUNDO|CLICKS PER SECOND|CLICS POR SEGUNDO
+Recorde: {0}|Best: {0}|Récord: {0}
+Clique o mais rápido que puder|Click as fast as you can|Haz clic lo más rápido que puedas
+Clique com calma para achar botão que dobra sozinho. Clique rápido para medir os cliques por segundo.|Click slowly to catch a button that double-clicks on its own. Click fast to measure your clicks per second.|Haz clic con calma para detectar un botón que hace doble clic solo. Haz clic rápido para medir tus clics por segundo.
+Cartão do PC|PC card|Tarjeta del PC
+Uma imagem com as suas peças e o nível delas para jogos, para postar ou mandar para um amigo.|An image with your parts and how they rate for gaming, ready to post or send to a friend.|Una imagen con tus componentes y su nivel para juegos, para publicar o enviar a un amigo.
+Criar cartão|Create card|Crear tarjeta
+Peças equilibradas: nenhuma segura a outra.|Balanced parts: neither holds the other back.|Componentes equilibrados: ninguno frena al otro.
+A placa de vídeo é o que limita primeiro.|The graphics card is the first limit.|La tarjeta gráfica es lo que limita primero.
+O processador é o que limita primeiro.|The processor is the first limit.|El procesador es lo que limita primero.
+A memória é o que limita primeiro.|Memory is the first limit.|La memoria es lo que limita primero.
+Só um pente de memória: com dois iguais, o processador rende mais.|Only one memory stick: a matching pair helps the processor.|Solo un módulo de memoria: con dos iguales, el procesador rinde más.
+Básico|Basic|Básico
+Bom|Good|Bueno
+Forte|Strong|Fuerte
+Muito forte|Very strong|Muy fuerte
+O meu PC|My PC|Mi PC
+Memória|Memory|Memoria
+Sistema|System|Sistema
+Jogos competitivos|Competitive games|Juegos competitivos
+Jogos pesados em {0}|Demanding games at {0}|Juegos exigentes en {0}
+Estimativa pelas peças, sem medir FPS|Estimated from the parts, FPS not measured|Estimación por componentes, sin medir FPS
+Grátis para Windows|Free for Windows|Gratis para Windows
+O nível é uma estimativa pelas peças, com base em testes publicados pelo Tom's Hardware e pela Notebookcheck. Nada é enviado.|The rating is an estimate based on your parts, using tests published by Tom's Hardware and Notebookcheck. Nothing is sent.|El nivel es una estimación por componentes, según pruebas publicadas por Tom's Hardware y Notebookcheck. No se envía nada.
+Uma das suas peças ainda não está na lista, então o cartão sai sem o nível. Nada é enviado.|One of your parts isn't on the list yet, so the card has no rating. Nothing is sent.|Uno de tus componentes aún no está en la lista, así que la tarjeta sale sin nivel. No se envía nada.
+Imagem copiada. Cole onde quiser.|Image copied. Paste it anywhere.|Imagen copiada. Pégala donde quieras.
+Imagem salva.|Image saved.|Imagen guardada.
+Salvar imagem|Save image|Guardar imagen
+Salvou o cartão do PC|Saved the PC card|Guardó la tarjeta del PC

@@ -70,6 +70,8 @@ function dedupe(l) { const s = [], norm = d => d.toLowerCase().replace(/\//g, '\
 function setFlag(cur, flag, on) { const l = String(cur || '').split(/\s+/).filter(x => x && x !== '~' && x !== flag); if (on) l.push(flag); return l.length ? '~ ' + l.join(' ') : ''; }
 const hasFlag = (cur, flag) => String(cur || '').split(/\s+/).includes(flag);
 const TW = { fse: ['L', 'DISABLEDXMAXIMIZEDWINDOWEDMODE'], dpi: ['L', 'HIGHDPIAWARE'], gpu: ['G', '2'] };
-function setGpu(cur, on) { const l = String(cur || '').split(';').map(s => s.trim()).filter(s => s && !/^GpuPreference=/i.test(s)); if (on) l.push('GpuPreference=2'); return l.length ? l.join(';') + ';' : ''; }
+// was: a escolha que a pessoa já tinha no Windows, devolvida ao desligar
+const gpuWas = cur => { const m = String(cur || '').match(/GpuPreference=(\d+)/i); return m && m[1] !== '2' ? m[1] : ''; };
+function setGpu(cur, on, was) { const l = String(cur || '').split(';').map(s => s.trim()).filter(s => s && !/^GpuPreference=/i.test(s)); if (on) l.push('GpuPreference=2'); else if (was) l.push('GpuPreference=' + was); return l.length ? l.join(';') + ';' : ''; }
 const state = (lay, gpu) => ({ fse: hasFlag(lay, TW.fse[1]), dpi: hasFlag(lay, TW.dpi[1]), gpu: /GpuPreference=2/i.test(gpu || '') });
-module.exports = { LAY, GPU, SREG, mainExe, steamGames, steamCover, epicGames, epicNew, epicCover, xboxGames, regGames, robloxGame, dedupe, imgUri, setFlag, setGpu, state, TW };
+module.exports = { LAY, GPU, SREG, mainExe, steamGames, steamCover, epicGames, epicNew, epicCover, xboxGames, regGames, robloxGame, dedupe, imgUri, setFlag, setGpu, gpuWas, state, TW };

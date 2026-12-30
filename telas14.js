@@ -2,7 +2,7 @@
 const hmSkip = () => stGet().skip || {}, hmMons = () => { const l = mons(), p = l.find(m => m.main); return l.map(m => m.skip || (p && m !== p) ? { ...m, low: false } : m); }, hmMain = () => mons().find(m => m.main) || mons()[0] || null;
 // o jogo roda no monitor principal, então só ele conta. Programa leve em segundo plano é para conferir, não é defeito
 const hmBusy = () => Math.min(100, ((S.detF && S.detF.cpu) || []).filter(x => x.p >= 4).reduce((s, x) => s + x.p, 0));
-const hmTh = () => S.detF ? FPS.thieves({ ...S.detF, mons: hmMons(), hz: S.mhz }, prof()).filter(x => !(S.detF.play && ['cpu', 'ram'].includes(x.id))).map(x => x.id === 'cpu' && x.lv === 'bad' && hmBusy() < 20 ? { ...x, lv: 'warn' } : x) : [];
+const hmTh = () => S.detF ? FPS.thieves({ ...S.detF, mons: hmMons(), hz: S.mhz }, prof()).filter(x => !(S.detF.play && ['cpu', 'ram'].includes(x.id))).map(x => x.id === 'cpu' && x.lv === 'bad' && hmBusy() < 20 ? { ...x, lv: 'warn' } : x).concat(sisTh()) : [];
 const hmPlan = () => String((S.detF && S.detF.plan) || '').slice(0, 8).toLowerCase(), hmFast = () => /^(8c5e7fda|e9a42b02|7c1b5e30)$/.test(hmPlan()), hmMax = () => /^ded574b5/i.test(String((S.detF && S.detF.ov) || ''));
 const hmPlanN = () => ({ '381b4222': 'Equilibrado', '8c5e7fda': 'Alto desempenho', a1841308: 'Economia', e9a42b02: 'Desempenho máximo', '7c1b5e30': 'SchwerHz' })[hmPlan()] || (hmPlan() ? 'Outro plano' : '');
 // ajustes que rendem neste PC e estão desligados. O que o Windows não informou não conta, e outro plano de alto desempenho também serve
@@ -17,7 +17,7 @@ const HM1 = {
   plan: () => [hmPlanN(), hmBest()], cable: () => ['Placa-mãe', 'onde o cabo está'], unplug: () => ['Na bateria', 'fora da tomada'],
   xmp: () => [S.detF.mem.run + ' MHz', tf('a memória aceita {0}', S.detF.mem.rated)], ram: () => [S.detF.ram.pct + '%', 'da memória em uso'],
   cpu: () => [hmBusy() + '%', 'usado por programas', 'Programas pesando no processador', esc(S.detF.cpu.filter(x => x.p >= 4).slice(0, 3).map(x => x.n).join(', ')) + '.'], pcie: () => [tf('{0} vias', S.detF.pcie.cur), tf('a placa aceita {0}', S.detF.pcie.max)],
-  mouse: () => [S.mhz + ' Hz', 'taxa do mouse'], stability: () => ['Erros', 'de hardware'],
+  mouse: () => [S.mhz + ' Hz', 'taxa do mouse'], space: () => [Math.floor(S.detF.disk.free / 2 ** 30) + ' GB', 'livres no disco do Windows'], page: () => ['Desligada', 'memória virtual'], stability: () => ['Erros', 'de hardware'],
   'tw:gamemode': () => ['Desligado', 'Modo de Jogo', 'O Modo de Jogo está desligado', fpsPack().why.gamemode],
   'tw:nvidia': () => ['Padrão', 'perfil da NVIDIA', 'O driver da NVIDIA está no padrão', 'Ele pode baixar o clock da placa para economizar energia no meio da partida.'],
   'tw:bgrec': () => HM1.dvr(),
@@ -70,7 +70,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Tab') return hmProSet(false, true);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const o = [...document.querySelectorAll('.hmp2:not(.sai) button')]; e.preventDefault(); o[(o.indexOf(document.activeElement) + 1) % o.length].focus({ preventScroll: true }); }
 });
-const hmLinks = ok => `<div class="hmk st">${[ok ? ['go', 'sens', 'ruler', 'Converter sensibilidade'] : ['go', 'mira', 'alvo', 'Aquecer a mira'], null, ['go', 'clean', 'trash', 'Limpar temporários'], ['go', 'net', 'wifi', 'Testar a conexão']].map(x => { if (!x) return hmPros(); const [a, k, i, t] = x; return `<button data-${a}="${k}">${ico(i)}<span>${t}</span></button>`; }).join('')}</div>`;
+const hmLinks = ok => `<div class="hmk st">${[ok ? ['go', 'sens', 'ruler', 'Converter sensibilidade'] : ['go', 'mira', 'alvo', 'Aquecer a mira'], null, ['go', 'clean', 'trash', 'Limpar temporários'], ['go', 'net', 'wifi', 'Testar a conexão']].map(x => { if (!x) return hmPros(); const [a, k, i, t] = x; return `<button data-${a}="${k}">${icoAba(k)}<span>${t}</span></button>`; }).join('')}</div>`;
 
 PG.home = () => {
   const f = hmFind(), n = f.todo.length, run = S.hmB && !S.detF, bad = !S.detF && !S.hmB && S.hmErr, play = !S.detF && !S.hmB && !bad && S.hmGame, facts = hmFacts(), mis = facts.filter(x => !x.ok).map(x => tr(x.t)), ok = !run && !bad && !!S.detF && !n, st = play ? 'game' : run || (!S.detF && !bad) ? 'run' : bad ? 'bad' : n ? 'todo' : 'ok';
@@ -116,7 +116,7 @@ const _goHm = go; go = function (p) { const nova = p !== page || !S.hmOn, r = (p
 async function hmFix(el, id) {
   const i = hmFind().todo.concat(hmFind().warn).find(x => x.id === id); if (!i || !i.fix) return; const k = i.fix;
   if (k.k === 'tw') { if (!S.tst) await refreshState(); const n = await reviewApply(el, tr(nOf(k.id)), [k.id], { why: fpsG().why }); if (n) await hmScan(true); return; }
-  if (k.id === 'steam') { toast('Abrindo a Steam...'); return api.fpsOpen('steam'); } if (k.id === 'bios') return biosAna(true);
+  if (k.id === 'steam') { toast('Abrindo a Steam...'); return api.fpsOpen('steam'); } if (k.id === 'bios') return biosAna(true); if (await sisFix(k.id)) await hmScan(true);
 }
 // resolve em ordem: primeiro a lista de ajustes, que a pessoa confere, e depois o monitor, que volta sozinho se ela não confirmar
 async function hmAll(el) {

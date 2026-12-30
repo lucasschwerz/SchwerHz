@@ -2,7 +2,7 @@
 // Só decide; não lê nem muda nada. Testado em test/.
 (function (g, f) { if (typeof module !== 'undefined') module.exports = f(); else g.ACH = f(); })(this, () => {
   // peso de cada achado: [quando é grave, quando é só para conferir]
-  const W = { stability: [100, 100], unplug: [97, 97], cable: [94, 60], hz: [90, 90], tw: [88, 88], xmp: [85, 85], pcie: [80, 45], plan: [78, 50], steam: [76, 76], dvr: [76, 76], ram: [74, 74], cpu: [70, 48], hybrid: [62, 62], mouse: [60, 46], chan: [58, 58], rebar: [44, 44], nv: [42, 42], ac: [35, 35] };
+  const W = { stability: [100, 100], unplug: [97, 97], cable: [94, 60], hz: [90, 90], tw: [88, 88], xmp: [85, 85], pcie: [80, 45], plan: [78, 50], steam: [76, 76], dvr: [76, 76], ram: [74, 74], space: [73, 73], page: [72, 72], cpu: [70, 48], hybrid: [62, 62], mouse: [60, 46], chan: [58, 58], rebar: [44, 44], nv: [42, 42], ac: [35, 35] };
   const l1 = x => [].concat(x);
   // th: ladrões de FPS. health: itens da análise do Windows. tw: [{ id, n }] ajustes de FPS desligados. bios: itens do anti-cheat
   function merge({ th, health, tw, bios } = {}) {

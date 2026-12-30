@@ -9,9 +9,9 @@ const exe = e => typeof e === 'string' && /^[^\\/:*?"<>|]{1,80}\.exe$/i.test(e);
 
 function clean(d, { tweaks, launch }) {
   d = obj(d); const p = obj(d.prefs), m = obj(d.mira), t = obj(p.theme), g = obj(d.game), a = obj(d.auto), r = {};
-  const theme = { mode: t.mode === 'light' ? 'light' : 'dark' }; if (HEX.test(t.hex)) theme.hex = t.hex.toLowerCase(); else { theme.h = Number.isFinite(t.h) ? Math.min(360, Math.max(0, t.h)) : 271; theme.s = Number.isFinite(t.s) ? Math.min(100, Math.max(0, t.s)) : 91; }
+  const theme = { mode: ['auto', 'black', 'gray', 'light'].includes(t.mode) ? t.mode : 'dark' }; if (HEX.test(t.hex)) theme.hex = t.hex.toLowerCase(); else { theme.h = Number.isFinite(t.h) ? Math.min(360, Math.max(0, t.h)) : 271; theme.s = Number.isFinite(t.s) ? Math.min(100, Math.max(0, t.s)) : 91; }
   if (d.prefs) {
-    r.look = { nick: txt(p.nick, 24), lang: ['pt', 'en', 'es'].includes(p.lang) ? p.lang : 'pt', theme, calm: d.calm === true, cols: arr(d.cols).filter(h => typeof h === 'string' && HEX.test(h)).map(h => h.toLowerCase()).slice(0, 8) };
+    r.look = { nick: txt(p.nick, 24), lang: ['pt', 'en', 'es'].includes(p.lang) ? p.lang : 'pt', theme, calm: d.calm === true, ...([.9, 1, 1.1].includes(d.tam) ? { tam: d.tam } : {}), ...(typeof d.intro === 'boolean' ? { intro: d.intro } : {}), cols: arr(d.cols).filter(h => typeof h === 'string' && HEX.test(h)).map(h => h.toLowerCase()).slice(0, 8) };
     const nm = x => typeof x === 'string' ? x.replace(/[^\w-]/g, '').slice(0, 30) : '', s = String(p.sens || '');
     r.cs2 = { cfgName: nm(p.cfgName), tName: nm(p.tName), binds: keys(p.binds, BINDS), tbinds: keys(p.tbinds, TB), opts: { ...flags(p.opts, ['jump', 'radar']), ...(['up', 'down', 'both'].includes(obj(p.opts).jd) ? { jd: p.opts.jd } : {}) }, lo: flags(p.lo, launch) }; if (/^\d+(\.\d+)?$/.test(s) && +s > 0 && +s <= 100) r.cs2.sens = s.slice(0, 10);
     const fav = k => [...new Set(arr(obj(m.fav)[k]).map(x => txt(x, 24)).filter(Boolean))].slice(0, 200);

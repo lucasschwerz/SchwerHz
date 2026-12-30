@@ -262,7 +262,7 @@ module.exports = function (X) {
     const amd = /amd/i.test(cpu.Manufacturer || cpu.Name || ''), intel = /intel/i.test(cpu.Manufacturer || cpu.Name || ''), prof = amd ? 'EXPO/DOCP' : intel ? 'XMP' : 'XMP/EXPO';
     const mods = J((await ps('@(Get-CimInstance Win32_PhysicalMemory|Select-Object Capacity,Speed,ConfiguredClockSpeed,ConfiguredVoltage,SMBIOSMemoryType)|ConvertTo-Json -Compress')).out);
     const rated = Math.max(0, ...mods.map(x => x.Speed || 0)), run = Math.max(0, ...mods.map(x => x.ConfiguredClockSpeed || 0));
-    const type = { 24: 'DDR3', 26: 'DDR4', 34: 'DDR5' }[(mods[0] || {}).SMBIOSMemoryType] || '', jedec = { DDR3: 1600, DDR4: 2666, DDR5: 4800 }[type] || 0, gb = Math.round(mods.reduce((s, x) => s + (x.Capacity || 0), 0) / 2 ** 30), volt = (mods[0] || {}).ConfiguredVoltage;
+    const type = { 24: 'DDR3', 26: 'DDR4', 29: 'LPDDR3', 30: 'LPDDR4', 34: 'DDR5', 35: 'LPDDR5' }[(mods[0] || {}).SMBIOSMemoryType] || '', jedec = { DDR3: 1600, DDR4: 2666, DDR5: 4800 }[type] || 0, gb = Math.round(mods.reduce((s, x) => s + (x.Capacity || 0), 0) / 2 ** 30), volt = (mods[0] || {}).ConfiguredVoltage;
     const vtxt = volt ? ` Tensão configurada: ${(volt / 1000).toFixed(2)} V.` : '';
     if (!mods.length || !rated || !run) add('xmp', `Perfil de memória (${prof})`, 'unknown', 'windows', 'O Windows não retornou a velocidade da memória.');
     else if (run < rated * 0.97) add('xmp', `Perfil de memória (${prof})`, 'off', 'estimate', `Memória ${type} rodando a ${run} MHz, mas o pente informa ${rated} MHz.${vtxt}`, `Ative ${prof} na BIOS para usar a velocidade nominal e depois teste a estabilidade.`);
@@ -276,9 +276,9 @@ module.exports = function (X) {
 
     send(2, 'Placa de vídeo');
     const gpus = J((await ps('@(Get-CimInstance Win32_VideoController|Select-Object Name,CurrentRefreshRate)|ConvertTo-Json -Compress')).out);
-    const dg = gpus.find(g => /rtx|gtx|geforce|radeon rx|radeon pro|\barc\b|quadro|titan/i.test(g.Name || ''));
+    const dg = gpus.find(g => require('./fps').isD(g.Name));
     let bar = 'unknown', barMsg = 'Nenhuma GPU dedicada identificada; não se aplica.', src = 'windows';
-    if (dg && /rtx|gtx|geforce|quadro|titan/i.test(dg.Name)) {
+    if (dg && /nvidia|rtx|gtx|geforce|quadro|titan/i.test(dg.Name)) {
       let t = await out('nvidia-smi', ['-q', '-d', 'MEMORY']); if (!t) t = await out('C:\\Program Files\\NVIDIA Corporation\\NVSMI\\nvidia-smi.exe', ['-q', '-d', 'MEMORY']);
       const b = t.match(/BAR1 Memory Usage[\s\S]*?Total\s*:\s*(\d+)\s*MiB/i);
       if (b) { bar = +b[1] > 256 ? 'on' : 'off'; barMsg = `${dg.Name}: BAR1 = ${b[1]} MiB (256 MiB indica Resizable BAR desligado).`; } else barMsg = `${dg.Name}: não consegui ler o nvidia-smi.`;

@@ -27,7 +27,7 @@ jobs:
           if [ "$(gh release view "v$V" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then echo "::error::A v$V já foi publicada. Aumente a versão no package.json."; exit 1; fi
       - run: npm ci
       - name: Testes
-        run: mkdir -p out && npm test 2>&1 | tee out/unidade.txt
+        run: mkdir -p out && node node_modules/electron/cli.js --version && npm test 2>&1 | tee out/unidade.txt
       - name: Instalador
         run: npx electron-builder --publish never 2>&1 | tee out/instalador-log.txt && ls -la dist
       - name: Atualizar a 1.3.3 e a 1.6.2 instaladas

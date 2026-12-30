@@ -1,0 +1,33 @@
+/* barra.css - barra lateral. A aba aberta é um bloco na cor do programa, com dois cantos cortados como as pontas do logo (--k).
+   html[data-mode] na frente porque telas antigas ainda criam estilo do menu por JavaScript, depois deste arquivo */
+/* tudo cabe sem rolar: a linha sai da altura da janela (20 abas) e o que sobra vira vão entre os 6 blocos. --nf é o que o logo, as bordas e a linha da versão ocupam, --nx é a altura de um título */
+html[data-mode]{--k:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));--nf:118px;--nx:16px;--nl:calc(100vh - var(--nf) - var(--nx)*3);--nh:round(down,clamp(24px,var(--nl)/23.3,34px),1px);--nt:round(down,var(--nh)*.15,1px);--ng:round(down,clamp(6px,(var(--nl) - var(--nh)*20 - var(--nt)*3)/5,var(--nh)*.75),1px)}
+html[data-mode] aside{padding:30px 0 12px;width:224px;gap:0;overflow:visible;z-index:3;box-shadow:none;border-right:1px solid var(--line)}
+html[data-mode] .logo{padding:0 0 0 23px;margin:0 0 24px;gap:5px}html[data-mode] .lgm{width:28px;height:28px}html[data-mode] .wm{width:130px}
+html[data-mode] #nav{gap:0;padding:0 7px 0 0;margin:0 -7px 0 0;overflow:hidden auto}
+html[data-mode] #nav .nvg{display:flex;flex-direction:column;flex:none}html[data-mode] #nav .nvg+.nvg{margin-top:var(--ng)}
+html[data-mode] #nav .ng{flex:none;min-height:0;height:auto;margin:0;padding:0 24px var(--nt);font:600 12px/var(--nx) var(--titulo);color:color-mix(in srgb,var(--mu) 82%,var(--tx));overflow:visible;display:block;opacity:1}
+html[data-mode] #nav .nv{flex:none;height:var(--nh);min-height:0;max-height:none;width:100%;padding:0 20px 0 24px;margin:0;gap:15px;border-radius:0;font:400 14px/18px var(--letra);color:color-mix(in srgb,var(--tx) 84%,var(--bg))}
+html[data-mode] #nav .nv svg.bi{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:miter;stroke-linecap:butt;margin-left:-2px;color:inherit;opacity:.78}
+html[data-mode] #nav .nv .cs2i{width:19px;height:19px;margin:0 -1px 0 -2px;color:inherit;opacity:.9}html[data-mode] #nav .nv .cs2i.vali{height:16px}
+html[data-mode] #nav .nvj{font:600 14px/18px var(--titulo)}
+html[data-mode] #nav .nv:hover{background:none;color:var(--tx)}html[data-mode] #nav .nv:hover svg.bi,html[data-mode] #nav .nv:hover .cs2i{opacity:1}
+html[data-mode] #nav .nv:active .nl{translate:1px 0}
+html[data-mode] #nav .nv.on{color:var(--tx);font-weight:600}html[data-mode] #nav .nv.on svg.bi,html[data-mode] #nav .nv.on .cs2i{opacity:1}
+html[data-mode] #nav .nv:focus-visible{outline:2px solid var(--tx);outline-offset:-2px;border-radius:0}
+/* o que está embaixo do mouse usa o mesmo corte, bem mais fraco */
+html[data-mode] #nav .nv{width:auto;margin:0 12px;padding:0 8px 0 12px}
+html[data-mode] #nav #pill{left:12px;right:19px;border:0;border-radius:0;background:var(--ac);clip-path:var(--k)}
+html[data-mode] body #nav .nv.on,html[data-mode] body #nav .nv.on :is(svg.bi,.cs2i){color:var(--onac)!important}
+html[data-mode] #nav .nv:hover:not(.on){background:color-mix(in srgb,var(--tx) 7.5%,var(--bg))}html[data-mode] #nav .nv:hover:not(.on,:focus-visible){clip-path:var(--k)}
+html[data-mode] #nav .nbot{display:flex;flex-direction:column;border-top:0;padding:var(--ng) 0 0;margin-top:auto}
+/* a versão só é escrita no programa instalado: altura fixa, para a conta de --nf valer com e sem ela */
+html[data-mode] .sfoot{margin-top:8px;height:12px;flex:none;line-height:12px}html[data-mode] .sfoot .vv{line-height:12px}
+@media(max-height:745px){html[data-mode]{--nf:74px;--nx:14px;--nt:1px}html[data-mode] aside{padding-top:12px;padding-bottom:6px}html[data-mode] .logo{margin-bottom:14px}html[data-mode] .sfoot{margin-top:2px;line-height:12px}html[data-mode] #nav .nv{font-size:13px}}
+/* janela mínima com o tamanho Maior: a tela vale 582 px */
+@media(max-height:630px){html[data-mode]{--nh:round(down,clamp(21px,var(--nl)/23.3,24px),1px)}}
+html[data-mode=light] #nav .nvg .ng{color:var(--mu)}
+
+html[data-mode=light] #nav .nv:hover:not(.on){background:color-mix(in srgb,var(--tx) 4%,var(--bg))}
+html[data-mode=light] body aside{box-shadow:none;border-right:1px solid var(--line);background:var(--bg)}
+.hmk svg.bia{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:miter}

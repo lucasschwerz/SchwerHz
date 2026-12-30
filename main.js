@@ -13,8 +13,8 @@ const GITHUB_REPO = 'lucasschwerz/luquinhas-boost'; // usuario/repositorio do Gi
 const DISCORD = ''; // cole aqui o link do seu servidor (ex: https://discord.gg/xxxx)
 
 const run = c => new Promise(r => exec(c, { shell: 'cmd.exe', windowsHide: true }, e => r(!e)));
-const ps = c => new Promise(r => execFile('powershell', ['-NoProfile', '-Command', c], { windowsHide: true, maxBuffer: 1 << 26 },
-  (e, o, se) => r({ ok: !e, out: (o || '').trim(), err: ((se || '') + '').trim().split(/\r?\n/)[0].slice(0, 200) })));
+const ps = c => new Promise(r => execFile('powershell', ['-NoProfile', '-Command', c], { windowsHide: true, maxBuffer: 1 << 26, encoding: 'buffer' },
+  (e, o, se) => r({ ok: !e, out: text(o).trim(), err: text(se).trim().split(/\r?\n/)[0].slice(0, 200) })));
 
 // Reinicia o Explorador. O Windows costuma reabrir sozinho; se não reabrir em 3 s, abre solto, sem ficar preso ao programa
 // ("start explorer.exe" herdava a saída do comando, e o ajuste podia ficar carregando para sempre).
@@ -28,9 +28,9 @@ const runx = c => new Promise(r => exec(c, { shell: 'cmd.exe', windowsHide: true
 const logPath = () => path.join(app.getPath('userData'), 'log.txt');
 const log = msg => { if (load().diag === false) return; try { fs.appendFileSync(logPath(), new Date().toISOString() + ' ' + msg + '\n'); } catch {} };
 const out = (c, a) => new Promise(r => execFile(c, a, { windowsHide: true, maxBuffer: 1 << 24, encoding: 'buffer' }, (e, o) => r(e ? '' : text(o))));
-const regGet = (k, v) => new Promise(r => execFile('reg', ['query', k, '/v', v], { windowsHide: true }, (e, o) => {
+const regGet = (k, v) => new Promise(r => execFile('reg', ['query', k, '/v', v], { windowsHide: true, encoding: 'buffer' }, (e, o) => {
   if (e) return r(null);
-  const x = String(o).match(/REG_(\w+)\s+(.*?)\s*$/m); if (!x) return r(null);
+  const x = text(o).match(/REG_(\w+)\s+(.*?)\s*$/m); if (!x) return r(null);
   r(x[1] === 'DWORD' ? parseInt(x[2], 16) : x[2].trim());
 }));
 const regHas = k => new Promise(r => execFile('reg', ['query', k], { windowsHide: true }, e => r(!e)));
@@ -47,20 +47,15 @@ function migrate() {
   if (ch) save(c);
 }
 
-function wipe(dir, filter = () => true) {
-  try { for (const f of fs.readdirSync(dir)) if (filter(f)) try { fs.rmSync(path.join(dir, f), { recursive: true, force: true }); } catch {} } catch {}
-  return true;
-}
-// verdadeiro se nada ali dentro mudou no último dia
-function stale(p) { try { const s = fs.lstatSync(p); if (Date.now() - s.mtimeMs <= 864e5) return false; return !s.isDirectory() || fs.readdirSync(p).every(f => stale(path.join(p, f))); } catch { return false; } }
+const { wipe, stale, dirStat } = require('./pasta');
 const clean = {
   // old: só o que não muda há mais de 1 dia, para não apagar o que um programa aberto ou uma instalação ainda usa
-  temp: async old => { const f = old !== true ? undefined : d => n => stale(path.join(d, n)); for (const d of [os.tmpdir(), 'C:\\Windows\\Temp']) wipe(d, f && f(d)); return true; },
+  temp: async old => { const f = old !== true ? undefined : d => n => stale(path.join(d, n)); for (const d of [os.tmpdir(), 'C:\\Windows\\Temp']) await wipe(d, f && f(d)); return true; },
   prefetch: async () => wipe('C:\\Windows\\Prefetch'),
   bin: async () => (await ps('Clear-RecycleBin -Force -ErrorAction SilentlyContinue')).ok,
-  wu: async () => { await run('net stop wuauserv'); wipe('C:\\Windows\\SoftwareDistribution\\Download'); return run('net start wuauserv'); },
+  wu: async () => { await run('net stop wuauserv'); await wipe('C:\\Windows\\SoftwareDistribution\\Download'); return run('net start wuauserv'); },
   thumbs: async () => wipe(path.join(process.env.LOCALAPPDATA || '', 'Microsoft\\Windows\\Explorer'), f => /^thumbcache_.*\.db$/i.test(f)),
-  wer: async () => { for (const d of WER()) wipe(d); return true; },
+  wer: async () => { for (const d of WER()) await wipe(d); return true; },
   dopt: async () => (await ps('Delete-DeliveryOptimizationCache -Force -ErrorAction Stop')).ok,
 };
 const WER = () => [process.env.ProgramData || 'C:\\ProgramData', process.env.LOCALAPPDATA || ''].filter(Boolean).flatMap(b => ['ReportArchive', 'ReportQueue'].map(x => path.join(b, 'Microsoft', 'Windows', 'WER', x)));
@@ -174,13 +169,13 @@ const T = [
     compat: async () => (await steamPath()) ? null : 'Steam não encontrada neste PC.',
     chkFn: async () => (await regGet(CU + 'Run', 'Steam')) === null,
     on: ['taskkill /f /im steam.exe & exit 0', 'taskkill /f /im steamwebhelper.exe & exit 0',
-      async () => { for (const d of ['Steam\\htmlcache', 'Steam\\appcache\\httpcache']) wipe(path.join(LAD, d)); const s = await steamPath(); if (s) wipe(path.join(s, 'appcache', 'httpcache')); return { ok: true }; }, D(CU + 'Run', 'Steam')],
+      async () => { for (const d of ['Steam\\htmlcache', 'Steam\\appcache\\httpcache']) await wipe(path.join(LAD, d)); const s = await steamPath(); if (s) await wipe(path.join(s, 'appcache', 'httpcache')); return { ok: true }; }, D(CU + 'Run', 'Steam')],
     off: [async () => { const s = await steamPath(); if (!s) return { ok: false, err: 'Steam não encontrada.' }; return runx(`reg add "${CU}Run" /v Steam /t REG_SZ /d "\\"${s}\\steam.exe\\" -silent" /f`); }] },
   { id: 'discord', n: 'Otimizar Discord', d: 'Desliga a aceleração de hardware, limpa o cache e tira da inicialização.', c: ['Desempenho'],
     compat: () => fs.existsSync(path.join(APPD, 'discord')) ? null : 'Discord não encontrado neste PC.',
     chkFn: async () => { try { return JSON.parse(fs.readFileSync(discordCfg(), 'utf8')).enableHardwareAcceleration === false; } catch { return false; } },
     cap: async () => { const v = discordJson().enableHardwareAcceleration; return { v: v === undefined ? null : v }; }, res: async o => { await runx('taskkill /f /im Discord.exe & exit 0'); return setDiscordHW(o.v); },
-    on: ['taskkill /f /im Discord.exe & exit 0', async () => { const r = setDiscordHW(false); for (const d of ['Cache', 'Code Cache', 'GPUCache']) wipe(path.join(APPD, 'discord', d)); return r; }, D(CU + 'Run', 'Discord')],
+    on: ['taskkill /f /im Discord.exe & exit 0', async () => { const r = setDiscordHW(false); for (const d of ['Cache', 'Code Cache', 'GPUCache']) await wipe(path.join(APPD, 'discord', d)); return r; }, D(CU + 'Run', 'Discord')],
     off: [async () => setDiscordHW(true)] },
   { id: 'onedrive', admin: 1, n: 'Remover OneDrive por Completo', d: 'Desinstala o OneDrive e bloqueia a sincronização. Para desfazer, reinstala pelo winget.', c: ['Crítico'],
     chkFn: async () => !fs.existsSync(path.join(LAD, 'Microsoft', 'OneDrive', 'OneDrive.exe')) && !fs.existsSync('C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe'),
@@ -249,7 +244,7 @@ require('./entrada').wire(T, wt.ps, log);
 // uma leitura só: quem pedir enquanto ela roda espera a mesma. Leitura vazia não fica guardada
 let sysP = null; const sys = () => sysP || (sysP = readSys().then(s => { if (!s.os) sysP = null; return s; }, e => { sysP = null; throw e; }));
 async function readSys() {
-  const r = await ps("$d=Get-CimInstance Win32_DiskDrive|select -First 1;$o=Get-CimInstance Win32_OperatingSystem;$cp=Get-CimInstance Win32_Processor|select -First 1;$v=0;Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}' -ErrorAction SilentlyContinue|ForEach-Object{$m=(Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).'HardwareInformation.qwMemorySize';if($m -is [byte[]]){$m=[BitConverter]::ToInt64($m,0)};if($m -gt $v){$v=$m}};$pd=Get-PhysicalDisk -ErrorAction SilentlyContinue|select -First 1;$dt=if($pd.BusType -eq 'NVMe'){'NVMe'}else{[string]$pd.MediaType};$dv=(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion').DisplayVersion;@{pcores=$cp.NumberOfCores;vram=[math]::Round($v/1GB);dtype=$dt;dver=$dv;gpus=@(Get-CimInstance Win32_VideoController|Select-Object Name);ch=@((Get-CimInstance Win32_SystemEnclosure).ChassisTypes);bat=@(Get-CimInstance Win32_Battery).Count;disk=$d.Model;size=[math]::Round($d.Size/1GB);os=$o.Caption;ver=$o.Version;rams=@(Get-CimInstance Win32_PhysicalMemory|Select-Object SMBIOSMemoryType,Speed,ConfiguredClockSpeed)}|ConvertTo-Json -Depth 3 -Compress");
+  const r = await ps("$n=(Get-Partition -DriveLetter $env:SystemDrive[0] -ErrorAction SilentlyContinue).DiskNumber;$dl=@(Get-CimInstance Win32_DiskDrive);$d=$dl|?{$null -ne $n -and $_.Index -eq $n}|select -First 1;if(!$d){$d=$dl[0]};$o=Get-CimInstance Win32_OperatingSystem;$cp=Get-CimInstance Win32_Processor|select -First 1;$v=0;Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}' -ErrorAction SilentlyContinue|ForEach-Object{$m=(Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).'HardwareInformation.qwMemorySize';if($m -is [byte[]]){$m=[BitConverter]::ToInt64($m,0)};if($m -gt $v){$v=$m}};$pl=@(Get-PhysicalDisk -ErrorAction SilentlyContinue);$pd=$pl|?{$null -ne $n -and $_.DeviceId -eq [string]$n}|select -First 1;if(!$pd){$pd=$pl[0]};$dt=if($pd.BusType -eq 'NVMe'){'NVMe'}else{[string]$pd.MediaType};$dv=(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion').DisplayVersion;@{pcores=$cp.NumberOfCores;vram=[math]::Round($v/1GB);dtype=$dt;dver=$dv;gpus=@(Get-CimInstance Win32_VideoController|Select-Object Name);ch=@((Get-CimInstance Win32_SystemEnclosure).ChassisTypes);bat=@(Get-CimInstance Win32_Battery).Count;disk=$d.Model;size=[math]::Round($d.Size/1GB);os=$o.Caption;ver=$o.Version;rams=@(Get-CimInstance Win32_PhysicalMemory|Select-Object SMBIOSMemoryType,Speed,ConfiguredClockSpeed)}|ConvertTo-Json -Depth 3 -Compress");
   let j = {}; try { j = JSON.parse(r.out); } catch {}
   const rs = [].concat(j.rams || []), TY = { 24: 'DDR3', 26: 'DDR4', 29: 'LPDDR3', 30: 'LPDDR4', 34: 'DDR5', 35: 'LPDDR5' };
   const rated = Math.max(0, ...rs.map(x => x.Speed || 0)), run = Math.max(0, ...rs.map(x => x.ConfiguredClockSpeed || 0)) || rated;
@@ -339,28 +334,6 @@ ipcMain.handle('tweaks', (_e, ids, en) => twSeq(async () => {
   for (const id of ids) if (r.r[id] && !had.includes(id)) { const t = T.find(x => x.id === id); act(t.hw ? 'hw' : 'opt', `${en ? 'Aplicou' : 'Desfez'} o ajuste "${t.n}"`); }
   return r;
 }));
-// Varredura assíncrona (em lotes): não bloqueia o processo principal, então a janela não congela enquanto a Limpeza calcula os tamanhos.
-const fsp = fs.promises, BATCH = 16;
-async function walk(p, st) {
-  let s; try { s = await fsp.lstat(p); } catch { return; }
-  if (s.isDirectory()) {
-    let l; try { l = await fsp.readdir(p); } catch { return; }
-    for (let i = 0; i < l.length; i += BATCH) {
-      if (st.n > 200000) return;
-      const part = l.slice(i, i + BATCH); st.n += part.length;
-      await Promise.all(part.map(f => walk(path.join(p, f), st)));
-    }
-  } else { st.size += s.size; st.count++; }
-}
-async function dirStat(dirs, filter = () => true) {
-  const st = { size: 0, count: 0, n: 0 };
-  for (const d of dirs) {
-    let l; try { l = await fsp.readdir(d); } catch { continue; }
-    l = l.filter(filter);
-    for (let i = 0; i < l.length; i += BATCH) { if (st.n > 200000) break; const part = l.slice(i, i + BATCH); st.n += part.length; await Promise.all(part.map(f => walk(path.join(d, f), st))); }
-  }
-  return { size: st.size, count: st.count };
-}
 // tamanho e quantidade de arquivos de cada item da limpeza (so leitura, nada e apagado)
 let scanP = null; // uma varredura por vez: trocar de aba várias vezes não empilha varreduras
 const cleanScan = () => scanP || (scanP = (async () => {
@@ -401,7 +374,7 @@ ipcMain.handle('apps:uninstall', async (_e, ids) => {
   const res = {};
   for (const id of ids) {
     const a = appCache[id]; if (!a || !a.cmd) { res[id] = false; continue; }
-    res[id] = await run(a.cmd.replace(/MsiExec\.exe\s+\/I/i, 'MsiExec.exe /X'));
+    res[id] = await run(require('./desinstala').comando(a.cmd));
   }
   return res;
 });
@@ -415,7 +388,7 @@ ipcMain.handle('copy', async (_e, t) => { await clipboard.writeText(String(t)); 
 const CFG_OK = ['principal', 'treino'];
 ipcMain.handle('cs2:cfg', (_e, n) => { if (!CFG_OK.includes(n)) return ''; try { return fs.readFileSync(path.join(__dirname, 'cfg', n + '.cfg'), 'utf8'); } catch { return ''; } });
 async function cs2CfgDir() {
-  const q = await new Promise(r => exec('reg query "HKCU\\Software\\Valve\\Steam" /v SteamPath', { windowsHide: true }, (e, o) => r(e ? '' : o)));
+  const q = await out('reg', ['query', 'HKCU\\Software\\Valve\\Steam', '/v', 'SteamPath']);
   const mt = q.match(/SteamPath\s+REG_SZ\s+(.+)/), libs = [];
   if (mt) {
     const root = mt[1].trim().replace(/\//g, '\\'); libs.push(root);
@@ -493,11 +466,11 @@ ipcMain.handle('health', async () => {
   let xmp = 'unknown';
   if (rated && running) xmp = running < rated * 0.97 ? 'off' : (jedec && rated <= jedec ? 'jedec' : 'on');
   const mem = { count: mods.length, gb: Math.round(mods.reduce((s, x) => s + (x.Capacity || 0), 0) / 2 ** 30), type, rated, running, xmp };
-  const dg = gpus.find(g => /rtx|gtx|geforce|radeon rx|radeon pro|\barc\b|quadro|titan/i.test(g.Name || ''));
+  const dg = gpus.find(g => FPS.isD(g.Name));
   const g0 = dg || gpus[0] || {};
   const gpu = { name: g0.Name || '', driver: g0.DriverVersion || '', state: 'none', vendor: '' };
   if (dg) {
-    if (/rtx|gtx|geforce|quadro|titan/i.test(dg.Name)) {
+    if (/nvidia|rtx|gtx|geforce|quadro|titan/i.test(dg.Name)) {
       gpu.vendor = 'nvidia';
       let t = await out('nvidia-smi', ['-q', '-d', 'MEMORY']);
       if (!t) t = await out('C:\\Program Files\\NVIDIA Corporation\\NVSMI\\nvidia-smi.exe', ['-q', '-d', 'MEMORY']);
@@ -611,7 +584,7 @@ else {
     mod = require('./modules')({ fala, act, restorePoint, runx, ps, out, load, save, log, clean, regGet, getJSON, newer, GITHUB_REPO, cs2CfgDir, showWindow: createWindow, isQuitting: () => quitting, monitors: () => novos4.monitors(), energy: async pw => { const p = FPS.profile(await sys()); return p.power !== 'pmode' ? null : { ok: Energia.fine(String(pw), await regGet(Energia.KEY, Energia.VAL), p.kind) }; }, hags: async () => { const s = await hags(); return { ...s, text: Hags.text(s) }; }, isAdmin: () => adminNow, gameRunning: () => game.running() });
     novos = require('./novos')({ fala, game, restartExplorer, act, run, runx, ps, out, load, save, log, regGet, wipe, dirStat, steamPath, sys, isAdmin: () => adminNow, win: () => win }); novos.start(); require('./novos2')({ onLang: () => { if (mod) mod.trayMenu(); }, restartExplorer, report: x => novos6.report(x), gameOn: () => game.running(), run, runx, ps, psx: wt.ps, out, load, save, log, act, regGet, regHas, wipe, dirStat, clean, scan: cleanScan, engine, isAdmin: () => adminNow, win: () => win, clearSys: () => { sysP = null; }, ver: app.getVersion(), logPath, T });
     novos3 = require('./novos3')({ T, psx: wt.ps, load, save, log, act, engine, stateOf, playing: () => game.running(), isAdmin: () => adminNow, win: () => win, notify: n => { try { const x = new (require('electron').Notification)({ title: 'SchwerHz', body: n === 1 ? fala('1 ajuste voltou ao normal. Abra o programa para religar.') : fala('{0} ajustes voltaram ao normal. Abra o programa para religar.', n) }); x.on('click', () => { if (win && !win.isDestroyed()) { win.show(); win.focus(); } }); x.show(); } catch {} } }); novos3.start();
-    novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start(); require('./novos5')({ psx: wt.ps, out, regGet, sys, plan: plan0, steamPath, load, log }); require('./novos7')({ log }); novos8 = require('./novos8')({ log, win: () => win });
+    novos4 = require('./novos4')({ T, psx: wt.ps, load, save, log, act, win: () => win, game, repo: GITHUB_REPO, fetchText: mod.fetchText, ver: app.getVersion(), launch: require('./opcoes').LOPT.map(o => o.id) }); novos4.start(); require('./novos5')({ psx: wt.ps, out, regGet, sys, plan: plan0, steamPath, load, log, act, isAdmin: () => adminNow }); require('./novos7')({ log }); require('./novos9')({ log, act, repo: GITHUB_REPO, fetchText: mod.fetchText }); novos8 = require('./novos8')({ log, win: () => win });
     novos6 = require('./novos6')({ T, fala, psx: wt.ps, out, load, save, log, act, engine, svcCapOf, readReg, sys, game, ver: app.getVersion(), logPath, plan: activePlan, monitors: () => novos4.monitors(), isAdmin: () => adminNow, win: () => win, showWindow: createWindow, send: sendAll }); novos6.start();
     // aba Mouse: a janela só enxerga aparelhos das marcas que a biblioteca conhece, e só a página do próprio programa
     hidn = require('./hidnativo')({ log, out }); const MID = require('./mouse-ids.json'), vids = new Set(MID.vids); require('electron').session.defaultSession.setDevicePermissionHandler(d => d.deviceType === 'hid' && String(d.origin).startsWith('file://') && !!d.device && (vids.has(d.device.vendorId) || (d.device.collections || []).some(c => MID.pages.includes(c.usagePage))));

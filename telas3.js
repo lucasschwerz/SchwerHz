@@ -95,14 +95,12 @@ async function xboxGo() { if (!needAdm()) return; if (!(await modal({ title: ACT
 const srow = (t, d, c) => `<div class="srw"><div><b>${t}</b><small>${d}</small></div><div class="src">${c}</div></div>`, sgrp = (ic, t, h) => osec(ic, t) + `<div class="card sgr st">${h}</div>`;
 FN.lang = v => { S.lang = v; savePrefs(); renderNav(); renderWarn(); go('cfg'); };
 PG.cfg = () => {
-  const a = S.auto || {}, i = S.cfi, m = S.theme.mode === 'light' ? 'light' : 'dark', on = (v, at) => `<span class="sub1">${v ? 'Ativado' : 'Desativado'}</span>${swi(v, at)}`;
+  const a = S.auto || {}, i = S.cfi, on = (v, at) => `<span class="sub1">${v ? 'Ativado' : 'Desativado'}</span>${swi(v, at)}`;
   return head('sl', 'Configurações', 'Deixe o programa do seu jeito')
+    + sgrp('sun', 'APARÊNCIA', apRows(on))
     + sgrp('sliders', 'APLICATIVO',
       srow('Nome de usuário', 'Como o programa chama você na tela inicial.', `<input id="nick" class="inp" maxlength="24" placeholder="Digite seu nome" value="${esc(S.nick || '')}"><button class="btn alt sm" id="nickr">Usar o nome do Windows</button>`)
       + srow('Idioma', 'Muda na hora, em todas as telas.', dd('lang', S.lang, LANGS.map(([k, n]) => [k, n])))
-      + srow('Tema', 'Fundo escuro ou claro.', `<div class="seg mini"><button class="sg ${m === 'dark' ? 'on' : ''}" data-tm="dark">Escuro</button><button class="sg ${m === 'light' ? 'on' : ''}" data-tm="light">Claro</button></div>`)
-      + colorBox()
-      + srow('Animações do app', 'Movimento ao trocar de aba, no menu e nos cartões. Não depende das animações do Windows.', on(!calm0(), 'data-calm'))
       + srow('Vigia de ajustes', `Avisa quando o Windows ou outro programa desfaz um ajuste seu. ${S.watch && S.watch.t ? tf('Última checagem: {0}', when(S.watch.t)) : ''}`, `<button class="btn alt sm" id="wachk">Conferir agora</button>${on(!S.watch || S.watch.on, 'data-waon')}`)
       + srow('Mostrar ícone na bandeja', 'O ícone perto do relógio. Sem ele, fechar a janela encerra o programa, e o relatório da partida para. <span class="yl">Vale ao abrir de novo.</span>', on(i ? i.tray : true, 'data-cft'))
       + srow('Iniciar com o Windows', 'Abre escondido na bandeja quando você entra no Windows, sem permissão de administrador.', on(!!a.startup, 'id="sstart"'))
@@ -128,16 +126,22 @@ const ORD = [...MENU.flatMap(m => m[1].map(x => x[0])), 'cfg'], EXPO = 'cubic-be
 const calm0 = () => document.documentElement.classList.contains('calm'), setCalm = v => { document.documentElement.classList.toggle('calm', v); try { localStorage.setItem('lbCalm', v ? '1' : ''); } catch {} };
 try { document.documentElement.classList.toggle('calm', localStorage.getItem('lbCalm') === '1'); } catch {}
 const eOut = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4);
-let indY = null; // onde a barra está agora, para continuar de lá se você clicar em outra aba no meio do caminho
+let abaY = null; // onde o bloco da aba aberta parou
+const ABAMOLA = 'linear(0,.24 9%,.62 20%,.9 31%,1.03 42%,1.055 50%,1.03 62%,1 76%,.995 87%,1)';
+// o bloco estica na direção da aba nova e assenta como mola; o ícone se traça de novo e o nome desliza junto
 function moveInd(anim) {
-  const n = document.querySelector('.nv.on'), bar = $('#ind'), pill = $('#pill'); if (!n || !bar || !pill) return;
-  const h = Math.min(24, n.offsetHeight - 10), y = n.offsetTop, to = y + (n.offsetHeight - h) / 2, base = $('#nav').getBoundingClientRect().top - $('#nav').scrollTop, r = pill.getBoundingClientRect(), pf = r.height ? r.top - base : y, br = bar.getBoundingClientRect(), from = br.height && indY != null ? br.top - base : to;
-  if (!anim && indY === to && bar.getAnimations().length) return; // a tela só foi redesenhada: deixa a barra terminar o caminho
-  for (const e of [bar, pill]) e.getAnimations().forEach(a => a.cancel());
-  pill.style.height = n.offsetHeight + 'px'; pill.style.transform = `translateY(${y}px)`; bar.style.height = h + 'px'; bar.style.transform = `translateY(${to}px)`; const first = indY == null; indY = to;
-  if (!anim || first || calm0() || Math.abs(from - to) < 1) return;
-  const k = [], d = to - from, cap = 64; for (let i = 0; i <= 24; i++) { const t = i / 24; let a = from + d * eOut(t / .62), b = from + d * eOut((t - .1) / .9); if (Math.abs(a - b) > cap) b = a - Math.sign(d) * cap; k.push({ transform: `translateY(${Math.min(a, b)}px)`, height: h + Math.abs(a - b) + 'px' }); }
-  bar.animate(k, { duration: 460, easing: 'linear' }); pill.animate([{ transform: `translateY(${pf}px)` }, { transform: `translateY(${y}px)` }], { duration: 380, easing: 'cubic-bezier(.2,.9,.25,1)' });
+  const n = document.querySelector('.nv.on'), p = $('#pill'); if (!n || !p) return;
+  const h = n.offsetHeight, y = n.offsetTop, nav = $('#nav'), de = p.getBoundingClientRect().top - nav.getBoundingClientRect().top + nav.scrollTop; // de onde está agora, mesmo no meio do caminho
+  if (!anim && abaY === y && p.getAnimations().length) return; // a tela só foi redesenhada: deixa terminar o caminho
+  p.getAnimations().forEach(a => a.cancel()); p.style.height = h + 'px'; p.style.transform = `translateY(${y}px)`; const pri = abaY == null; abaY = y;
+  if (!anim || pri || calm0() || Math.abs(de - y) < 1) return;
+  const d = y - de, e = Math.min(46, Math.abs(d) * .35), f = Math.min(1, 3 / (Math.abs(d) * .0245)), k = []; // f: passa no máximo 3 px do lugar, mesmo num salto longo
+  for (let i = 0; i < 30; i++) { const t = i / 30, m = Math.exp(-8.6 * t) * Math.cos(5.5 * t), a = y - d * (m < 0 ? m * f : m), s = e * Math.exp(-7 * t) * Math.sin(Math.min(1, t * 5) * Math.PI / 2) * Math.max(0, 1 - t * 1.9); k.push({ transform: `translateY(${d > 0 ? a - s : a}px)`, height: h + s + 'px' }); }
+  k.push({ transform: `translateY(${y}px)`, height: h + 'px' }); p.animate(k, { duration: 520, easing: 'linear' });
+  const g = n.querySelector('svg.bi path'), c = n.querySelector('.cs2i'), l = n.querySelector('.nl');
+  if (g) { g.setAttribute('pathLength', 100); g.animate([{ strokeDasharray: '100 100', strokeDashoffset: 100 }, { strokeDasharray: '100 100', strokeDashoffset: 0 }], { duration: 480, delay: 60, fill: 'backwards', easing: 'cubic-bezier(.4,0,.1,1)' }); }
+  if (c) c.animate([{ transform: 'translateX(-7px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: ABAMOLA });
+  if (l) l.animate([{ transform: 'translateX(-6px)' }, { transform: 'none' }], { duration: 460, easing: ABAMOLA });
 }
 const viewK = () => [page, S.bv || S.clv || S.gv || '']; let vk = null;
 function slideIn(x, y) {

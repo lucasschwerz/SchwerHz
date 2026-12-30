@@ -3,7 +3,14 @@ Object.assign(IC, { flag: 'M5 21V4M5 5h12l-2.500 4L17 13H5', code: 'M8 7l-5 5 5 
 
 // ---------- análise única ----------
 const mons = () => (S.mon && S.mon.list) || (S.detF && S.detF.mons) || [];
-const thNow = () => S.detF ? FPS.thieves({ ...S.detF, mons: mons(), hz: S.mhz }, prof()) : null;
+const thNow = () => S.detF ? FPS.thieves({ ...S.detF, mons: mons(), hz: S.mhz }, prof()).concat(sisTh()) : null;
+// disco do Windows cheio e memória virtual desligada: aparecem no Início e na Análise, mas não são ladrões de FPS
+const sisTh = () => FPS.sistema(S.detF, { mine: !!(S.mine && S.mine.has('pagefile')) });
+async function sisFix(id) { // devolve true quando algo mudou no Windows e vale ler de novo
+  if (id === 'clean') { go('clean'); return false; } if (id !== 'pf') return false;
+  if (!(await modal({ title: 'Ligar a memória virtual?', html: '<p>O Windows volta a cuidar do tamanho dela, que é o padrão. Ela usa alguns GB do disco e vale depois de reiniciar o PC.</p><p>Para desligar outra vez: Configurações avançadas do sistema, Desempenho, Avançado, Memória virtual.</p>', ok: 'Ligar' }))) return false;
+  return say(await api.pfOn().catch(() => null), 'Memória virtual ligada. Reinicie o PC para valer.');
+}
 const found = () => S.hres ? ACH.merge({ th: thNow(), health: S.hres.items, tw: lvlSet().filter(t => S.tst && !twOk(t.id)), bios: S.bios && S.bios.items }) : null;
 // em que pé está cada item lido, com palavras de verdade no lugar de "Ativado" e "Desativado"
 const HST = { xmp: ['Na velocidade certa', 'Abaixo da velocidade'], channels: ['Dois ou mais pentes', 'Um pente só'], refresh: ['Na taxa máxima', 'Abaixo da máxima'], power: ['Certo para jogar', 'Dá para melhorar'], stability: ['Sem erros', 'Com erros'] }, hSt = x => x.state === 'on' ? (HST[x.id] || ['Ligado'])[0] : x.state === 'off' ? (HST[x.id] || [0, 'Desligado'])[1] : x.src === 'bios' ? 'Só na BIOS' : x.id === 'stability' ? 'Sem erros' : 'O Windows não informa';
@@ -39,7 +46,7 @@ async function foundFix(el) {
   const f = found(), i = f && [...f.todo, ...f.ask].find(x => x.id === el.dataset.afx); if (!i || !i.fix) return; const k = i.fix.k;
   if (k === 'rec') return applyRecommended(el);
   if (k === 'tw') { if (!S.tst) await refreshState(); S.tst[i.fix.id] = false; const n = await reviewApply(el, tr(nOf(i.fix.id)), [i.fix.id], { why: fpsPack().why }); return n ? reScan() : redraw(page); }
-  if (i.fix.id === 'steam') { toast('Abrindo a Steam...'); return api.fpsOpen('steam'); } if (i.fix.id === 'mon') { S.hwt = 'mon'; return go('hw'); } if (i.fix.id === 'ver') { S.bv = 'ver'; S.bvt = ''; return go('bios'); } if (i.fix.id === 'bios') return biosAna(true);
+  if (i.fix.id === 'steam') { toast('Abrindo a Steam...'); return api.fpsOpen('steam'); } if (i.fix.id === 'mon') { S.hwt = 'mon'; return go('hw'); } if (i.fix.id === 'ver') { S.bv = 'ver'; S.bvt = ''; return go('bios'); } if (i.fix.id === 'bios') return biosAna(true); if (await sisFix(i.fix.id)) return reScan();
 }
 
 // ---------- lembretes da tela inicial ----------

@@ -1,0 +1,10 @@
+- **Limpeza:** em alguns PCs, os temporários apareciam na conta e não eram apagados. Corrigido, e a janela não trava mais enquanto apaga.
+- **Teste de mouse:** em Testar periféricos, veja cada botão, a rodinha, se o clique dobra sozinho e quantos cliques por segundo você faz.
+- **Cartão do PC:** na Análise do PC, uma imagem com as suas peças e o nível delas para jogos. É estimativa, e nada é enviado.
+- **Conexão com a internet em uso:** mostra quanto o seu ping sobe enquanto alguém baixa ou envia. O programa só observa.
+- **Início:** avisa se o disco do Windows está quase cheio ou se a memória virtual está desligada.
+- **Aparência, em Configurações:** cinco temas (Automático, Escuro, Preto, Grafite e Claro), tamanho da interface e abertura animada opcional.
+- **Menu lateral novo:** abas separadas em Jogar, Windows e PC, com CS2 e VALORANT em destaque. "Testes" agora se chama "Testar periféricos".
+- **Abertura nova**, mais curta.
+- **Temperatura da placa:** com o driver novo da NVIDIA, aparecia com casas decimais. Corrigido.
+- **Outras correções:** desinstalar funciona em mais programas, "Parar" vale desde o começo do teste de conexão, e o disco mostrado é o do Windows.

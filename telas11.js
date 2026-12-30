@@ -38,7 +38,7 @@ async function micOn() {
   S.micE = null; const C = new AudioContext(), an = C.createAnalyser(); an.fftSize = 2048; C.createMediaStreamSource(st).connect(an); const m = TS.mic = { st, C, an, h: Array(56).fill(0), pk: 0, b: new Float32Array(2048) }; S.tsOn = 1; st.getTracks()[0].onended = () => { if (TS.mic === m) { micOff(); redraw('test'); } };
   await tsDevs(); redraw('test'); let last = 0; const loop = t => { if (TS.mic !== m) return; m.raf = requestAnimationFrame(loop); an.getFloatTimeDomainData(m.b); let p = 0; for (const v of m.b) { const x = Math.abs(v); if (x > p) p = x; } m.top = Math.max(m.top || 0, p); if (m.rec) m.pk = Math.max(m.pk, p); if (t - last < 60) return; last = t; m.h.push(m.top); m.h.shift(); const w = $('#mcw'); if (w) [...w.children].forEach((e, i) => { const l = Math.max(.04, Math.min(1, (db(m.h[i]) + 60) / 60)); e.style.transform = `scaleY(${l.toFixed(3)})`; e.className = m.h[i] >= .985 ? 'x' : ''; }); m.top = 0; }; m.raf = requestAnimationFrame(loop);
 }
-const micOff = () => { const m = TS.mic; TS.mic = null; if (m) { cancelAnimationFrame(m.raf); clearTimeout(m.t); clearInterval(m.iv); if (m.rec && m.rec.state !== 'inactive') { m.rec.onstop = null; m.rec.stop(); } m.st.getTracks().forEach(t => { t.onended = null; t.stop(); }); m.C.close().catch(() => {}); } if (TS.au) { TS.au.pause(); TS.au = null; } if (!TS.tk) S.tsOn = 0; };
+const micOff = () => { const m = TS.mic; TS.mic = null; if (m) { cancelAnimationFrame(m.raf); clearTimeout(m.t); clearInterval(m.iv); if (m.rec && m.rec.state !== 'inactive') { m.rec.onstop = null; m.rec.stop(); } m.st.getTracks().forEach(t => { t.onended = null; t.stop(); }); m.C.close().catch(() => {}); } if (TS.au) { TS.au.pause(); TS.au = null; } if (!TS.tk && !TS.rt) S.tsOn = 0; };
 const micDrop = () => { if (S.micU) { URL.revokeObjectURL(S.micU); S.micU = null; } S.micR = null; };
 function micRec() {
   const m = TS.mic; if (!m || m.rec) return; micDrop(); if (TS.au) { TS.au.pause(); TS.au = null; } const r = m.rec = new MediaRecorder(m.st), l = []; m.pk = 0; r.ondataavailable = e => { if (e.data.size) l.push(e.data); };
@@ -99,13 +99,13 @@ const telaP = () => `<div class="g2 scg">${SCR.map(([k, t, d, ic], i) => `<butto
 
 // ---------- a aba ----------
 const TSP = { fone: foneP, mic: micP, tec: tecP, tela: telaP };
-PG.test = () => { if (!TSP[S.tt]) S.tt = 'fone'; return head('headset', 'Testes', 'Veja se fone, microfone, teclado e monitor estão bons para jogar') + `<div class="hwt h4 st">${TST.map(([k, t, ic, m]) => `<button class="hwb ${k === S.tt ? 'on' : ''}" style="--mc:${m}" data-tst="${k}">${ico(ic)}${t}</button>`).join('')}</div>${TSP[S.tt]()}`; };
-MENU[2][1].splice(MENU[2][1].findIndex(x => x[0] === 'utils'), 0, ['test', 'Testes', 'headset']); ORD.splice(ORD.indexOf('utils'), 0, 'test');
-PLACES.push(['test', 'headset', 'Testes', 'testar fone headset microfone teclado monitor pixel morto som lado esquerdo direito ghosting tecla falhando', () => go('test')]);
+PG.test = () => { if (!TSP[S.tt]) S.tt = 'fone'; return head('headset', 'Testar periféricos', 'Veja se fone, microfone, teclado, mouse e monitor estão bons para jogar') + `<div class="hwt h4 st">${TST.map(([k, t, ic, m]) => `<button class="hwb ${k === S.tt ? 'on' : ''}" style="--mc:${m}" data-tst="${k}">${ico(ic)}${t}</button>`).join('')}</div>${TSP[S.tt]()}`; };
+MENU[2][1].splice(MENU[2][1].findIndex(x => x[0] === 'utils'), 0, ['test', 'Testar periféricos', 'headset']); ORD.splice(ORD.indexOf('utils'), 0, 'test');
+PLACES.push(['test', 'headset', 'Testes', 'testar fone headset microfone teclado mouse clique duplo dobrando rodinha monitor pixel morto som lado esquerdo direito ghosting tecla falhando', () => go('test')]);
 // saiu da aba, trocou de teste ou minimizou: som, microfone e teclado param
-const tsStop = k => { if (k !== 'fone') tsHush(); if (k !== 'mic') { micOff(); micDrop(); } if (k !== 'tec') kStop(); };
+const tsStop = k => { if (k !== 'fone') tsHush(); if (k !== 'mic') { micOff(); micDrop(); } if (k !== 'tec') kStop(); if (k !== 'mouse') rPara(); };
 const _go12 = go; go = function (p) { tsStop(p === 'test' ? S.tt || 'fone' : ''); tsOuve(p === 'test'); const r = _go12(p); if (p === 'test' && S.tt === 'tela' && !S.scB) telaHz(); if (p === 'test' && !TS.devs) tsDevs().then(() => { if ((S.tt === 'fone' && !TS.src.length) || (S.tt === 'mic' && !TS.mic)) redraw('test'); }); return r; };
-document.addEventListener('visibilitychange', () => { if (document.hidden && page === 'test') { const on = TS.mic || TS.tk; tsHush(); micOff(); kStop(); if (on) redraw('test'); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && page === 'test') { const on = TS.mic || TS.tk || TS.rt; tsHush(); micOff(); kStop(); rPara(); if (on) redraw('test'); } });
 // ligou ou tirou um fone. Só escuta isso com a aba aberta: escutar faz o Windows manter um processo de áudio do programa ligado o tempo todo
 const tsTroca = () => tsDevs().then(() => { if (page === 'test' && !TS.mic && !TS.tk && !TS.src.length && (S.tt === 'fone' || S.tt === 'mic')) redraw('test'); }), tsOuve = on => { if (!navigator.mediaDevices || on === !!TS.ouv) return; TS.ouv = on; navigator.mediaDevices[on ? 'addEventListener' : 'removeEventListener']('devicechange', tsTroca); if (!on) TS.devs = null; };
 FN.tsout = v => { TS.sink = v; }; FN.tsin = v => { TS.inp = v; if (TS.mic) micOn(); };

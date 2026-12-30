@@ -2,7 +2,7 @@
 // Só lógica, sem Windows e sem tela. Usado pelo main.js e pela interface, e testado em test/fps.test.js.
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.FPS = make(); })(this, function () {
   // ---------- que PC é este ----------
-  const IG = /uhd|iris|\bhd graphics|radeon(\(tm\))? (r\d )?graphics|vega \d{1,2} graphics|radeon(\(tm\))? \d{3}m|arc(\(tm\))? (graphics|\d{3}[vt])/i, DG = /rtx|gtx|geforce|quadro|titan|radeon (rx|pro|vii)|\brx \d{3,4}|\barc(\(tm\))? (pro )?[ab]\d{2,3}/i;
+  const IG = /uhd|iris|\bhd graphics|radeon(\(tm\))? (r\d )?graphics|vega \d{1,2} graphics|radeon(\(tm\))? \d{3}m|radeon(\(tm\))? 80\d0s|arc(\(tm\))? (graphics|\d{3}[vt]|b3[79]0)/i, DG = /rtx|gtx|geforce|quadro|titan|nvidia t\d{3,4}|radeon(\(tm\))? (rx|pro|vii|r[579] (m?\d{3}|fury|nano)|hd [5-7][5-9]\d\d\b)|\brx \d{3,4}|\barc(\(tm\))? (pro )?[ab]\d{2,3}/i;
   const isD = n => DG.test(n || '') && !IG.test(n || ''), isI = n => IG.test(n || '');
   const LAPC = new Set([8, 9, 10, 11, 12, 14, 18, 21, 30, 31, 32]), DESK = new Set([3, 4, 5, 6, 7, 13, 15, 16, 24, 35]); // com nobreak USB, um PC de mesa também informa bateria
   // 'x3d2' Ryzen X3D de dois chips; 'duo' Ryzen 9000 de dois chips; 'hyb' Intel com núcleos rápidos e econômicos; 'uni' o resto
@@ -117,6 +117,14 @@
     if (f.hz) { if (f.hz >= 3000) add('mouse', f.hz >= 6000 ? 'bad' : 'warn', ['O mouse envia cerca de {0} sinais por segundo', f.hz], 'Cada sinal passa pelo processador. Em um teste pesado no CS2, os piores momentos caíram perto de 16% a 8000 Hz e 6% a 4000 Hz. Em processador fraco, dá para sentir.', 'No programa do mouse, use 1000 ou 2000 Hz.'); else add('mouse', 'ok', ['Mouse em cerca de {0} Hz', f.hz], 'Se o programa do mouse mostrar um número maior, vale o dele: o Windows às vezes junta sinais.'); }
     const R = { bad: 0, warn: 1, ask: 2, ok: 3 }; return o.map((x, i) => [x, i]).sort((a, b) => R[a[0].lv] - R[b[0].lv] || a[1] - b[1]).map(x => x[0]);
   }
+  // o que atrapalha o PC inteiro e não é ladrão de FPS: disco do Windows quase cheio e memória virtual desligada.
+  // mine: foi este programa que desligou a memória virtual, e o aviso disso já fica no topo
+  function sistema(f, { mine } = {}) {
+    const o = [], d = f && f.disk, G = 2 ** 30;
+    if (d && d.total > 0 && d.free / d.total < .1 && d.free < 20 * G) o.push({ id: 'space', lv: 'bad', t: ['O disco do Windows está quase cheio'], d: ['Sobram {0} GB de {1} GB. Sem espaço, o PC pode travar e o Windows e os jogos podem não atualizar.', Math.floor(d.free / G), Math.round(d.total / G)], how: null, fix: { k: 'go', id: 'clean', t: 'Abrir a Limpeza' } });
+    if (f && f.pf === 0 && !mine) o.push({ id: 'page', lv: 'bad', t: ['A memória virtual está desligada'], d: ['Quando a RAM enche, o jogo pode fechar sozinho, sem aviso.'], how: null, fix: { k: 'go', id: 'pf', t: 'Ligar de novo' } });
+    return o;
+  }
   // taxa do mouse a partir dos instantes (ms) de cada sinal. Usa o trecho mais rápido: ninguém mexe o mouse rápido o tempo todo.
   // O Windows marca o instante de milissegundo em milissegundo, então vários sinais com o mesmo instante são normais e contam
   const STEP = [125, 250, 500, 1000, 2000, 4000, 8000];
@@ -144,5 +152,5 @@
     const vs = [avg.v, low && low.v], v = vs.includes('up') && vs.includes('down') ? 'mix' : vs.includes('up') ? 'up' : vs.includes('down') ? 'down' : 'same';
     return { avg, low, v, few: Math.min(b.length, a.length) < 3 };
   }
-  return { profile, cpuKind, plain, pack, groups, avoid, fit, thieves, mouseHz, parseBench, compare, isD, isI };
+  return { profile, cpuKind, plain, pack, groups, avoid, fit, thieves, sistema, mouseHz, parseBench, compare, isD, isI };
 });

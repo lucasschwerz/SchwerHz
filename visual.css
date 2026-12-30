@@ -1,7 +1,7 @@
 /* visual.css - 1.6.1: a aparência do programa inteiro, em um lugar só. Superfície lisa, linha fina e uma cor de destaque, que aparece apenas em três casos:
    o botão principal, o que está ligado e o item aberto no menu. Sem brilho, sem degradê, sem sombra colorida. Sombra só no que flutua (menu e janela). */
-:root{--bg:#0c0c0d;--card:#141416;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.16);--tx:#f4f4f5;--mu:#98989f;--hov:rgba(255,255,255,.045);--hov2:rgba(255,255,255,.03);--alt:#222225;--sel:#2b2b2f;--sw:#3b3b41;--inset:#0f0f11;--elev:#19191c;--shadow:rgba(0,0,0,.5);--r:10px;--rs:8px;--t:.14s cubic-bezier(.2,.6,.3,1)}
-html[data-mode=light]{--bg:#f6f6f7;--card:#fff;--line:rgba(20,20,28,.1);--line2:rgba(20,20,28,.22);--tx:#18181b;--mu:#62626b;--hov:rgba(20,20,28,.045);--hov2:rgba(20,20,28,.03);--alt:#ececef;--sel:#fff;--sw:#c6c6cd;--inset:#f1f1f3;--elev:#fff;--shadow:rgba(20,20,30,.16)}
+:root,.tmv{--bg:#0c0c0d;--card:#141416;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.16);--tx:#f4f4f5;--mu:#98989f;--hov:rgba(255,255,255,.045);--hov2:rgba(255,255,255,.03);--alt:#222225;--sel:#2b2b2f;--sw:#3b3b41;--inset:#0f0f11;--elev:#19191c;--shadow:rgba(0,0,0,.5);--r:10px;--rs:8px;--t:.14s cubic-bezier(.2,.6,.3,1)}
+html[data-mode=light],.tmv.light{--bg:#f6f6f7;--card:#fff;--line:rgba(20,20,28,.1);--line2:rgba(20,20,28,.22);--tx:#18181b;--mu:#62626b;--hov:rgba(20,20,28,.045);--hov2:rgba(20,20,28,.03);--alt:#ececef;--sel:#fff;--sw:#c6c6cd;--inset:#f1f1f3;--elev:#fff;--shadow:rgba(20,20,30,.16)}
 body{font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
 body h1,body h2,body h3,.amb h2,.hh h1{font-family:'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;font-weight:600;letter-spacing:-.012em;font-variation-settings:normal}
 .opT h1{font-size:24px;line-height:1.2}.opT p{font-size:13.5px}b,strong{font-weight:600}

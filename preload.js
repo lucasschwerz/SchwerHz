@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer: r } = require('electron');
+const { contextBridge, ipcRenderer: r, webFrame } = require('electron');
 contextBridge.exposeInMainWorld('api', {
   init: () => r.invoke('init'), miraAbre: o => r.invoke('mira:abre', o), miraNotas: () => r.invoke('mira:notas'), miraZera: () => r.invoke('mira:zera'), onMiraFim: f => r.on('mira:fim', (_e, d) => f(d)),
   tweaks: (ids, en) => r.invoke('tweaks', ids, en),
@@ -13,7 +13,7 @@ contextBridge.exposeInMainWorld('api', {
   update: () => r.invoke('update'),
   open: u => r.invoke('open', u), mouseAbrir: u => r.invoke('mouse:abrir', u),
   elevate: k => r.invoke('elevate', k),
-  theme: o => r.invoke('theme', o),
+  theme: o => r.invoke('theme', o), zoom: n => webFrame.setZoomFactor([.9, 1.1].includes(n) ? n : 1),
   health: () => r.invoke('health'),
   bloatList: () => r.invoke('bloat:list'),
   bloatRemove: ids => r.invoke('bloat:remove', ids),
@@ -31,7 +31,7 @@ contextBridge.exposeInMainWorld('api', {
   libList: () => r.invoke('lib:list'), libCovers: k => r.invoke('lib:covers', k), libExe: (k, p) => r.invoke('lib:exe', k, p), libTweak: (k, i, w) => r.invoke('lib:tweak', k, i, w), libMine: () => r.invoke('lib:mine'), libUndo: e => r.invoke('lib:undo', e), libAdd: () => r.invoke('lib:add'), libPlay: (k, b) => r.invoke('lib:play', k, b), libInfo: k => r.invoke('lib:info', k), libSize: k => r.invoke('lib:size', k), libFolder: k => r.invoke('lib:folder', k), libMode: (k, w) => r.invoke('lib:mode', k, w),
   watchGet: () => r.invoke('watch:get'), watchCheck: () => r.invoke('watch:check'), watchSet: v => r.invoke('watch:set', v), watchFix: () => r.invoke('watch:fix'), watchForget: () => r.invoke('watch:forget'), onWatch: f => r.on('watch:change', (_e, d) => f(d)),
   startList: () => r.invoke('start:list'), startIcons: i => r.invoke('start:icons', i), startSet: (i, w) => r.invoke('start:set', i, w),
-  netTest: l => r.invoke('net:test', l), netStop: () => r.invoke('net:stop'), netHist: () => r.invoke('net:hist'), onNet: f => r.on('net:tick', (_e, d) => f(d)),
+  netTest: l => r.invoke('net:test', l), netStop: () => r.invoke('net:stop'), cardGet: () => r.invoke('card:get'), cardSave: d => r.invoke('card:save', d), cardCopy: d => r.invoke('card:copy', d), netLoad: () => r.invoke('net:load'), netEnd: () => r.invoke('net:end'), netLast: () => r.invoke('net:last'), onNetLoad: f => r.on('net:load', (_e, d) => f(d)), netHist: () => r.invoke('net:hist'), onNet: f => r.on('net:tick', (_e, d) => f(d)),
   advScan: () => r.invoke('adv:scan'), advClean: i => r.invoke('adv:clean', i), histClean: i => r.invoke('hist:clean', i), histFolder: () => r.invoke('hist:folder'),
   dnsGet: () => r.invoke('dns:get'), dnsSet: k => r.invoke('dns:set', k), utilRun: i => r.invoke('util:run', i), timerGet: () => r.invoke('timer:get'), timerSet: w => r.invoke('timer:set', w), gpuInfo: () => r.invoke('gpu:info'),
   actList: () => r.invoke('act:list'), actClear: () => r.invoke('act:clear'), actAdd: (k, m) => r.invoke('act:add', k, m), rpList: () => r.invoke('rp:list'), rpGo: n => r.invoke('rp:go', n),
@@ -47,5 +47,5 @@ contextBridge.exposeInMainWorld('api', {
   repList: () => r.invoke('rep:list'), repDel: at => r.invoke('rep:del', at), onRep: f => r.on('rep:new', (_e, d) => f(d)), goPend: () => r.invoke('go:pend'), onGoTo: f => r.on('go:to', (_e, d) => f(d)),
   hidList: () => r.invoke('hid:list'), hidOpen: id => r.invoke('hid:open', id), hidClose: id => r.invoke('hid:close', id), hidSet: (id, n, b) => r.invoke('hid:set', id, n, b), hidGet: (id, n) => r.invoke('hid:get', id, n), mouseProgs: () => r.invoke('mouse:progs'),
   setOpen: k => r.invoke('set:open', k),
-  fpsScan: () => r.invoke('fps:scan'), fpsOpen: k => r.invoke('fps:open', k),
+  fpsScan: () => r.invoke('fps:scan'), fpsOpen: k => r.invoke('fps:open', k), pfOn: () => r.invoke('pf:on'),
 });

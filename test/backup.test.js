@@ -28,6 +28,10 @@ test('backup: vai e volta igual', () => {
   assert.deepEqual(x.mira, { cs2: 'ropz', val: 'aspas', fav: { cs2: ['donk'], val: [] } }); assert.deepEqual(x.presets, [{ n: 'Meu', d: '', ids: ['telemetry'] }]); assert.deepEqual(x.tweaks, ['telemetry', 'visualfx']);
   assert.deepEqual(x.auto, { freq: 'weekly', items: ['temp'], background: true }); // a Lixeira nunca volta sozinha
 });
+test('backup: tema, tamanho e abertura voltam, e valor estranho não entra', () => {
+  const v = x => Copia.clean({ prefs: { theme: { mode: x.mode, hex: '#ef2b36' } }, ...x }, OPT).look; for (const mode of ['auto', 'dark', 'black', 'gray', 'light']) assert.equal(v({ mode }).theme.mode, mode);
+  assert.equal(v({ mode: 'rosa' }).theme.mode, 'dark'); const a = v({ tam: 1.1, intro: false }); assert.equal(a.tam, 1.1); assert.equal(a.intro, false); const b = v({ tam: 7, intro: 'x' }); assert.ok(!('tam' in b) && !('intro' in b));
+});
 test('backup: arquivo de outra pessoa não traz comando, tecla nem ajuste estranho', () => {
   const evil = { prefs: { nick: '<img src=x onerror=1>', cfgName: '../../x"; quit', sens: '1"; quit', binds: { he: '"; quit; "', voice: 'v', outro: 'v' }, theme: { hex: 'red;}', h: 'a' }, lo: { con: 'sim', x: true }, lang: 'xx' }, cols: ['red', 5], presets: [{ n: 'a', ids: ['naoexiste'] }, null, { n: '<b>b</b>', ids: ['telemetry', 7] }], tweaks: ['format', 'telemetry', 'telemetry'], game: { auto: 'x', extra: [{ exe: '..\\cmd.exe' }, { exe: 'a.exe', n: '<i>' }] } };
   const x = Copia.open(Copia.pack(evil, 'x', NOW), OPT).data; assert.doesNotMatch(JSON.stringify(x), /; quit|[<>]|naoexiste|format|cmd\.exe/); assert.deepEqual(x.cs2.binds, { voice: 'v' }); assert.equal(x.cs2.sens, undefined); assert.equal(x.cs2.cfgName, 'xquit'); assert.deepEqual(x.cs2.lo, {}); assert.deepEqual(x.tweaks, ['telemetry']); assert.equal(x.look.lang, 'pt'); assert.deepEqual(x.game, { extra: [{ exe: 'a.exe', n: 'i' }] });

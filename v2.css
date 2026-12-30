@@ -190,3 +190,8 @@ html[data-mode] .vsb.g,html[data-mode] .bhero .meta .tg2,html[data-mode] .str>.t
 input::placeholder{color:var(--mu);opacity:1}
 /* quem não respondeu ao ping: aviso discreto, sem o peso de um número */
 .nvw .nvp strong.sr,.nvw li strong.sr{color:var(--mu);font-family:inherit;font-size:14px;font-weight:500;line-height:26px}.nvw li strong.sr{font-size:13px;top:-4px}
+
+/* carregando: o círculo toma o lugar do texto, no meio do botão e na cor dele. O botão não muda de tamanho */
+.ld:not(.sw){position:relative;-webkit-text-fill-color:transparent}.ld:not(.sw)>svg{opacity:0}
+.ld:not(.sw)::after{inset:0;margin:auto;box-sizing:border-box;width:16px;height:16px;border:2px solid color-mix(in srgb,currentColor 28%,transparent);border-top-color:currentColor}
+span.ld:not(.sw){display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-3px}
