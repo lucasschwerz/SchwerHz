@@ -16,3 +16,6 @@ test('visual: a soma da Limpeza não redesenha a página (isso já travou o Iní
   const s = le('ui2.js'), p = s.slice(s.indexOf('function paintScan'), s.indexOf('async function loadCleanScan')); assert.match(p, /clTop\(\)/); assert.doesNotMatch(p, /redraw|\bgo\(/);
   assert.match(s, /S\.cscanX = 1/); // se a leitura falha, a tela diz que falhou
 });
+test('visual: título de seção sem ícone não pede um desenho vazio', () => {
+  const l = le('telas.js').match(/const osec = (.+);\r?\n/)[1], f = new Function('ico', `return ${l}`)(n => `<svg d="${{ mon: 'M1' }[n]}">`); assert.doesNotMatch(f('', 'O que a análise confere'), /svg|undefined/); assert.match(f('mon', 'x'), /M1/);
+});

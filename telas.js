@@ -11,7 +11,7 @@ const heroB = (kick, t, d, meta, acts, ic) => `<div class="bhero hx1 st"><div cl
 const faixa = (d, meta, acts) => `<div class="bhero hx1 ln st"><div class="bhx"><p>${d}</p>${meta ? `<div class="meta">${meta}</div>` : ''}</div><div class="acts">${acts}</div></div>`; // tela parada: uma linha com o que faz e o botão. O bloco grande (heroB) fica só para resultado
 const oque = (t, l) => osec('', t) + `<div class="lsr st">${l.map(([a, b]) => `<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>`;
 const hexs = (n, t) => `<i class="hxs" aria-hidden="true">${Array.from({ length: t }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</i>`;
-const osec = (ic, t, n, right = '') => `<div class="osec st"><span class="oh">${ico(ic)}${t}${n != null ? ` <em>${n}</em>` : ''}</span>${right}</div>`;
+const osec = (ic, t, n, right = '') => `<div class="osec st"><span class="oh">${ic ? ico(ic) : ''}${t}${n != null ? ` <em>${n}</em>` : ''}</span>${right}</div>`;
 const say = (r, ok) => { toast(r && r.ok ? ok : (r && r.err) || 'Não foi possível concluir.', r && r.ok ? '' : 'err'); return r && r.ok; };
 
 // ---------- menu ----------
