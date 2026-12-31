@@ -1,0 +1,5 @@
+
+PASS pacote: o .exe montado abre a janela do treino 
+PASS pacote: perfil separado 
+fim pacote 0
+saiu com 0

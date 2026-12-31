@@ -1,0 +1,16 @@
+dist:
+total 120660
+drwxr-xr-x 1 runneradmin 197121         0 Dec 30 23:43 .
+drwxr-xr-x 1 runneradmin 197121         0 Dec 30 23:43 ..
+-rwxr-xr-x 1 runneradmin 197121 123380762 Dec 30 23:43 SchwerHz Setup 1.6.6.exe
+-rw-r--r-- 1 runneradmin 197121    130312 Dec 30 23:43 SchwerHz Setup 1.6.6.exe.blockmap
+-rw-r--r-- 1 runneradmin 197121      7974 Dec 30 23:43 builder-debug.yml
+drwxr-xr-x 1 runneradmin 197121         0 Dec 30 23:43 win-unpacked
+
+dist/win-unpacked/resources:
+total 7716
+drwxr-xr-x 1 runneradmin 197121       0 Dec 30 23:43 .
+drwxr-xr-x 1 runneradmin 197121       0 Dec 30 23:43 ..
+-rw-r--r-- 1 runneradmin 197121 7785820 Dec 30 23:43 app.asar
+drwxr-xr-x 1 runneradmin 197121       0 Dec 30 23:43 app.asar.unpacked
+-rwxr-xr-x 1 runneradmin 197121  107520 Jun 17  2019 elevate.exe

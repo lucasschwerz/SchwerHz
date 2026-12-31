@@ -1,0 +1,4 @@
+inicio D:\a\SchwerHz\v133
+tela pronta em 3092 ms
+PASS 1.3.3 ligou os ajustes dela {}
+fim 0

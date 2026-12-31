@@ -1,0 +1,2 @@
+2026-12-30T23:49:26.252Z mira: saiu com 1
+2026-12-30T23:50:15.066Z memcomp aplicar FALHOU: O Windows recusou. O serviço SysMain precisa estar ligado para mudar isto. Nada ficou alterado.

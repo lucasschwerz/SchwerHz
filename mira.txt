@@ -1,0 +1,62 @@
+PASS pacote: o .exe montado abre a janela do treino 
+PASS pacote: perfil separado 
+fim pacote 0
+tela {"x":0,"y":0,"width":1024,"height":768} escala 1 64 Hz, janela {"x":0,"y":0,"width":1024,"height":768} 1024,768,1
+PASS livre: antes de começar 
+PASS livre: cobre a tela inteira 
+PASS livre: resolução do treino 
+PASS livre: clique de verdade começa 
+PASS livre: mouse preso e leitura crua 
+PASS livre: 400 movimentos de 3,0 chegam inteiros 
+PASS livre: 400 movimentos de -3,0 chegam inteiros 
+PASS livre: 300 movimentos de 25,-4 chegam inteiros 
+PASS livre: 300 movimentos de -25,4 chegam inteiros 
+PASS livre: 2000 movimentos de 1,0 chegam inteiros 
+PASS livre: 2000 movimentos de -1,0 chegam inteiros 
+PASS livre: giro igual ao do CS2 
+  giro: 4000 contagens = 105.600 graus, CS2 em 1.2 = 105.600
+  medidas {"fps":63.745019920318725,"pior":30.0187617260788,"atraso":0.625,"atraso99":8.125,"hz":990,"n":539,"m":402}
+PASS livre: mouse chega no quadro seguinte 
+PASS livre: livre não fica abaixo do monitor 
+PASS livre: cada clique é um tiro 
+PASS livre: Esc pausa 
+PASS livre: mouse solto na pausa 
+PASS livre: Continuar volta ao jogo 
+PASS livre: treino termina sozinho 
+PASS livre: nota gravada 
+   Neste treino: 63 FPS, 1% mais lentos em 31, e 0,6 ms do mouse até o quadro.
+PASS livre: Espaço vai para o próximo 
+PASS livre: Espaço começa 
+PASS livre: botão segurado 
+PASS livre: R recomeça 
+PASS livre: segundo Esc fecha o treino
+fim livre 0
+tela {"x":0,"y":0,"width":1024,"height":768} escala 1 64 Hz, janela {"x":0,"y":0,"width":1024,"height":768} 1024,768,1
+PASS monitor: antes de começar 
+PASS monitor: cobre a tela inteira 
+PASS monitor: resolução do treino 
+PASS monitor: clique de verdade começa 
+PASS monitor: mouse preso e leitura crua 
+PASS monitor: 400 movimentos de 3,0 chegam inteiros 
+PASS monitor: 400 movimentos de -3,0 chegam inteiros 
+PASS monitor: 300 movimentos de 25,-4 chegam inteiros 
+PASS monitor: 300 movimentos de -25,4 chegam inteiros 
+PASS monitor: 2000 movimentos de 1,0 chegam inteiros 
+PASS monitor: 2000 movimentos de -1,0 chegam inteiros 
+PASS monitor: giro igual ao do CS2 
+  giro: 4000 contagens = 105.600 graus, CS2 em 1.2 = 105.600
+  medidas {"fps":61.77606177606177,"pior":60.286360211002254,"atraso":3.2750000000000004,"atraso99":5.625,"hz":1001,"n":507,"m":401}
+PASS monitor: mouse chega no quadro seguinte 
+PASS monitor: cada clique é um tiro 
+PASS monitor: Esc pausa 
+PASS monitor: mouse solto na pausa 
+PASS monitor: Continuar volta ao jogo 
+PASS monitor: treino termina sozinho 
+PASS monitor: nota gravada 
+   Neste treino: 62 FPS, 1% mais lentos em 60, e 3,3 ms do mouse até o quadro.
+PASS monitor: Espaço vai para o próximo 
+PASS monitor: Espaço começa 
+PASS monitor: botão segurado 
+PASS monitor: R recomeça 
+PASS monitor: segundo Esc fecha o treino
+fim monitor 0

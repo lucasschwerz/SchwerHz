@@ -1,0 +1,18 @@
+instalou 1.3.3 na tentativa 1, espera de 0 s, codigo 0
+antes (1.3.3): atalhos [Luquinhas Boost.lnk > Luquinhas Boost.exe | Luquinhas Boost.lnk > Luquinhas Boost.exe] inicio [] programas [Luquinhas Boost 1.3.3]
+instalou 1.6.6 na tentativa 1, espera de 0 s, codigo 0
+PASS exe antigo saiu 
+PASS atalhos so com o nome novo SchwerHz.lnk > SchwerHz.exe | SchwerHz.lnk > SchwerHz.exe
+PASS um programa so na lista do Windows SchwerHz 1.6.6
+PASS inicia com o Windows pelo exe novo com.luquinhas.boost = "C:\Users\runneradmin\AppData\Local\Programs\luquinhas-boost\SchwerHz.exe" --hidden
+PASS dados continuam na mesma pasta 
+PASS plano de energia com o nome novo 𝙎𝙘𝙝𝙬𝙚𝙧𝙃𝙯 🧙‍♂️
+instalou 1.6.2 na tentativa 1, espera de 0 s, codigo 0
+antes (1.6.2): atalhos [Luquinhas Boost.lnk > Luquinhas Boost.exe | Luquinhas Boost.lnk > Luquinhas Boost.exe] inicio [com.luquinhas.boost = "C:\Users\runneradmin\AppData\Local\Programs\luquinhas-boost\Luquinhas Boost.exe" --hidden] programas [Luquinhas Boost 1.6.2]
+instalou 1.6.6 na tentativa 1, espera de 0 s, codigo 0
+PASS exe antigo saiu 
+PASS atalhos so com o nome novo SchwerHz.lnk > SchwerHz.exe | SchwerHz.lnk > SchwerHz.exe
+PASS um programa so na lista do Windows SchwerHz 1.6.6
+PASS inicia com o Windows pelo exe novo com.luquinhas.boost = "C:\Users\runneradmin\AppData\Local\Programs\luquinhas-boost\SchwerHz.exe" --hidden
+PASS dados continuam na mesma pasta 
+PASS plano de energia com o nome novo 𝙎𝙘𝙝𝙬𝙚𝙧𝙃𝙯 🧙‍♂️
