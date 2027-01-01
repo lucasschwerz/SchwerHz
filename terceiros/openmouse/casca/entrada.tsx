@@ -9,6 +9,7 @@ import { instalarHid } from "./hid.ts";
 import { dizer, ouvir, pedir } from "./pai.ts";
 import { DESENHO } from "./imagens.ts";
 import "./info.tsx";
+import "./movimento.ts";
 import { botoes } from "./pergunta.ts";
 import { T } from "./textos.ts";
 import firmware from "./firmware.json";

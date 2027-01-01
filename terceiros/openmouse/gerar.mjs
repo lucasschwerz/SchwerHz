@@ -51,7 +51,7 @@ const casca = { name: 'casca', setup(b) {
 } };
 mkdirSync(SAIDA, { recursive: true });
 const r = await build({ entryPoints: { app: join(AQUI, 'casca/entrada.tsx') }, outdir: SAIDA, bundle: true, format: 'iife', platform: 'browser', target: 'chrome140', jsx: 'automatic', jsxImportSource: 'preact', minify: !TESTE, legalComments: 'none', charset: 'utf8', metafile: true, logLevel: 'warning', nodePaths: [join(RAIZ, 'node_modules')],
-  alias: { react: 'preact/compat', 'react-dom': 'preact/compat' }, loader: { '.txt': 'text', '.svg': 'dataurl', '.ttf': 'empty', '.woff2': 'empty' }, external: ['/fonts/*'],
+  alias: { react: 'preact/compat', 'react-dom': 'preact/compat' }, loader: { '.txt': 'text', '.svg': 'dataurl', '.ttf': 'empty', '.woff2': 'empty' }, external: ['/fonts/*', '../fontes/*'],
   define: { __APP_VERSION__: '"2.0.0"', __BUILD_CHANNEL__: TESTE ? '"insiders"' : '"beta"', __BUILD_ID__: '""', 'import.meta.env.DEV': 'false', 'import.meta.env.PROD': 'true', 'import.meta.env': '{}' },
   banner: { js: '/* Interface e biblioteca do OpenMouse (AGPL-3.0), https://github.com/OpenMouse-Project. Código em terceiros/openmouse. */' }, plugins: [casca] });
 if (usados.size !== REMENDOS.length) throw new Error('faltou aplicar um remendo');
